@@ -1,0 +1,718 @@
+{
+ "syncedAt": "2026-12-04T15:49:29Z",
+ "briefings": [
+  {
+   "date": "2026-12-04",
+   "generatedAt": "2026-12-04T06:50:18+01:00",
+   "lede": "The Philippine Coast Guard said a China Coast Guard ship has joined a Chinese research vessel working without permission inside the Philippine EEZ off Ilocos Norte, and Manila sent its largest cutter to challenge them. Tokyo rejected Beijing's claim that Japanese provocations prompted this week's Chinese bomber patrols, and Taiwan reported 10 PLA aircraft crossing the median line. Kim Jong Un returned home from China as Washington and Beijing traded new economic measures.",
+   "sections": [
+    {
+     "headline": "Chinese coast guard ship joins survey vessel off Luzon; Manila sends a cutter",
+     "points": [
+      "The Philippine Coast Guard said on Dec 3 that China Coast Guard ship 4304 had joined the research vessel Tan Suo Er Hao about 105 nautical miles northwest of Burgos, Ilocos Norte, inside the Philippine EEZ.",
+      "The PCG said it sent its largest cutter, BRP Teresa Magbanua, to challenge both ships; spokesperson Jay Tarriela said the coast-guard escort shows the survey is state-backed.",
+      "Manila says the research ship has operated there without permission since Nov 26 and that the foreign ministry received no request for marine research. China has not publicly responded.",
+      "The Philippine military said it tracked about 66 Chinese navy and coast guard ships at four key features in November, down from 80 in October, with the most (22) at Scarborough Shoal.",
+      "The PLA Southern Theater Command announced combat-readiness patrols around Scarborough Shoal on Nov 29."
+     ],
+     "region": "scs",
+     "sources": [
+      {
+       "name": "GMA News (via KioskNews)",
+       "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+      },
+      {
+       "name": "SunStar / PNA",
+       "url": "https://www.sunstar.com.ph/manila/66-ships-detected-in-4-key-wps-features-in-november-afp"
+      },
+      {
+       "name": "Asia Daily",
+       "url": "https://asiadaily.org/news/21702"
+      }
+     ]
+    },
+    {
+     "headline": "Tokyo rejects Beijing's reason for bomber patrols near Japan",
+     "points": [
+      "China's Eastern Theater Command said on Dec 2 it had flown combat-readiness air patrols over the East China Sea in response to unspecified Japanese provocations, and that its forces remain on high alert.",
+      "Japan's Defence Ministry scrambled fighters after an H-6 bomber and two Y-9 intelligence aircraft flew over the sea; it said the bomber came within about 150 km of Japanese territory.",
+      "On Dec 3 Chief Cabinet Secretary Minoru Kihara rejected China's claim, saying the Self-Defense Forces act lawfully and professionally. Beijing's foreign ministry told Japan to stop provocative actions.",
+      "Relations have soured since Prime Minister Sanae Takaichi said last year that an attack on Taiwan could prompt a Japanese military response."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "Taipei Times / Reuters",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+      },
+      {
+       "name": "BusinessWorld / Reuters",
+       "url": "https://bworldonline.com/world/2026/12/03/798567/japan-says-it-will-stay-alert-after-china-cites-provocations-for-air-patrols/"
+      }
+     ]
+    },
+    {
+     "headline": "Most PLA aircraft cross the median line in latest count",
+     "points": [
+      "Taiwan's Defence Ministry reported 11 PLA aircraft sorties, 7 navy ships and 1 'official' ship in the 24 hours to 6 a.m. on Dec 4; it said 10 of the aircraft crossed the median line.",
+      "That follows 7 sorties, 6 of them across the median line, with 8 ships reported on Dec 3.",
+      "PLA Tracker counts 2,575 sorties so far in 2026, about half the number at this point in 2025, while coast-guard and naval activity has held steady."
+     ],
+     "region": "taiwan",
+     "sources": [
+      {
+       "name": "Taiwan MND (via Defcon Level)",
+       "url": "https://www.defconlevel.com/alert/2026-12-04-11-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+      },
+      {
+       "name": "PLA Tracker",
+       "url": "https://pla-tracker.skyfaring.net/en/"
+      }
+     ]
+    },
+    {
+     "headline": "Kim Jong Un returns home from his first state visit to China",
+     "points": [
+      "KCNA said Kim returned to North Korea early on Dec 4 by private train after touring Tianjin; Politburo Standing Committee member Wang Huning saw him off.",
+      "KCNA called the visit, which included talks with Xi Jinping in Beijing, a historic event that lifts ties to a higher stage. It was the first state visit by a North Korean leader since 1982.",
+      "NK Pro satellite imagery shows fast construction at a new facility beside the main reactor at the Yongbyon nuclear complex.",
+      "South Korea passed a record $55 billion defence budget."
+     ],
+     "region": "korea",
+     "sources": [
+      {
+       "name": "Korea Times / Yonhap",
+       "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
+      },
+      {
+       "name": "NK News",
+       "url": "https://www.nknews.org/"
+      }
+     ]
+    },
+    {
+     "headline": "Trade measures pile up ahead of the Trump–Xi G20 meeting",
+     "points": [
+      "A joint Nov 30 advisory from the US State Department, DHS and USTR warned that Chinese decrees let Beijing penalise firms for complying with US sanctions and export controls.",
+      "China's commerce ministry called the advisory malicious interference and said its rules are defensive; Beijing also put new global export controls on advanced robots.",
+      "The current trade truce lapses on Jan 10, and Trump is due to host Xi at the G20 in Miami in mid-December."
+     ],
+     "region": "uschina",
+     "sources": [
+      {
+       "name": "IntelliNews (via Yahoo Finance)",
+       "url": "https://finance.yahoo.com/economy/policy/articles/beijing-threatens-punish-firms-playing-073626596.html"
+      },
+      {
+       "name": "Japan Times / Bloomberg",
+       "url": "https://www.japantimes.co.jp/business/2026/12/02/tech/xi-robot-curbs-trump-china/"
+      }
+     ]
+    },
+    {
+     "headline": "Purge of Shanghai party chief rattles officials",
+     "points": [
+      "Shanghai party secretary Chen Jining, once seen as a contender for the top leadership, is under investigation. He is the fourth member of the current Politburo to fall.",
+      "The Wall Street Journal, cited by Seoul Economic Daily, reports that the purges are making officials hide bad news and avoid decisions."
+     ],
+     "region": "china",
+     "sources": [
+      {
+       "name": "Foreign Policy",
+       "url": "https://foreignpolicy.com/2026/12/03/xi-chen-jining-shanghai-purge/"
+      },
+      {
+       "name": "Seoul Economic Daily",
+       "url": "https://en.sedaily.com/world/2026/12/01/xis-purges-chill-chinas-bureaucracy-weakening-governance"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "11 sorties, 10 across median line",
+     "region": "taiwan"
+    },
+    {
+     "level": "tense",
+     "line": "CCG escorts survey ship off Luzon; PCG responds",
+     "region": "scs"
+    },
+    {
+     "level": "escalating",
+     "line": "Tokyo rejects China's reason for bomber patrols",
+     "region": "ecs"
+    },
+    {
+     "level": "tense",
+     "line": "Kim home from China; building at Yongbyon",
+     "region": "korea"
+    },
+    {
+     "level": "tense",
+     "line": "Business warnings and robot curbs before G20",
+     "region": "uschina"
+    },
+    {
+     "level": "tense",
+     "line": "Shanghai party chief purge chills officials",
+     "region": "china"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-02",
+     "region": "ecs",
+     "text": "China announces East China Sea air patrols; Japan scrambles jets"
+    },
+    {
+     "date": "2026-12-03",
+     "region": "ecs",
+     "text": "Japan's Kihara rejects China's claim of Japanese provocations"
+    },
+    {
+     "date": "2026-12-03",
+     "region": "scs",
+     "text": "PCG: CCG 4304 joins research ship off Ilocos Norte; BRP Teresa Magbanua sent"
+    },
+    {
+     "date": "2026-12-03",
+     "region": "korea",
+     "text": "Kim Jong Un leaves Tianjin after state visit to China"
+    },
+    {
+     "date": "2026-12-04",
+     "region": "taiwan",
+     "text": "Taiwan MND: 11 PLA sorties, 10 across median line, 7 navy ships"
+    }
+   ],
+   "title": "Chinese coast guard ship joins survey vessel off Luzon as Manila sends a cutter",
+   "type": "daily",
+   "watch": [
+    "Whether the Philippine and Chinese coast guard ships off Ilocos Norte confront each other",
+    "Whether China keeps up bomber patrols near Japan",
+    "Trade moves before Trump and Xi meet at the G20 in Miami",
+    "What the new construction at Yongbyon turns out to be"
+   ],
+   "id": "daily-2026-12-04"
+  },
+  {
+   "date": "2026-11-30",
+   "from": "2026-11-01",
+   "generatedAt": "2026-12-04T01:55:00+01:00",
+   "lede": "Early in November, China massed more than 100 navy and coast guard ships across the Western Pacific with two carriers at sea, and Taiwan's Defence Ministry logged its highest monthly count of PLA flights this year. Trump and Xi met for the third time in 2026 at APEC in Shenzhen, but left tariffs, rare earths and Taiwan unresolved, and new tariff threats followed within a week. Taiwan's DPP doubled its local governments in the Nov 28 elections while the KMT kept Taipei. North Korea kept testing missiles, and Xi's purge reached Shanghai party chief Chen Jining.",
+   "month": "2026-11",
+   "sections": [
+    {
+     "headline": "A 'silent exercise' larger than Justice Mission 2025",
+     "points": [
+      "On Nov 3, Taiwan's National Security Council chief Joseph Wu said more than 100 PLA Navy and China Coast Guard ships were deployed across the Western Pacific. The carrier Liaoning was in the Philippine Sea and the Fujian in the South China Sea.",
+      "A senior Taiwanese official called it a 'silent exercise' larger than Justice Mission 2025, because Beijing never announced it; Taiwan's defence minister described it as area-denial drills.",
+      "Taiwan's Defence Ministry logged 294 PLA flights around the island in November, a 2026 monthly high and 27% more than in October, though still well below last year's pace.",
+      "In the Nov 28 local elections, the DPP went from 5 to 10 local governments, including Taichung; the KMT held Taipei, New Taipei and Taoyuan."
+     ],
+     "region": "taiwan",
+     "sources": [
+      {
+       "name": "The Diplomat",
+       "url": "https://thediplomat.com/2026/11/beyond-a-taiwan-blockade-the-strategic-implications-behind-the-plas-silent-military-exercise/"
+      },
+      {
+       "name": "Taiwan Security Monitor",
+       "url": "https://taiwansecuritymonitor.substack.com/p/strait-snapshot-november-2026-update"
+      },
+      {
+       "name": "Taiwan News",
+       "url": "https://www.taiwannews.com.tw/news/6482209"
+      },
+      {
+       "name": "Velina Tchakarova",
+       "url": "https://velinatchakarova.substack.com/p/taiwans-november-28-2026-local-elections"
+      }
+     ]
+    },
+    {
+     "headline": "Shenzhen summit, then fresh pressure",
+     "points": [
+      "Trump and Xi met on Nov 19 at APEC in Shenzhen, their third meeting this year. Xi warned again on Taiwan, and Chinese state media said Trump told him the US does not support Taiwan independence.",
+      "Analysts saw few concrete results: tariffs, rare earths and tech controls stayed unresolved, and the trade truce still expires on Jan 10, 2027. A first Xi–Trump–Putin meeting was held the same day.",
+      "On Nov 25 Washington proposed new tariffs on 14 trading partners, including 20% on China that could rise to 40%, and 25% on Taiwan."
+     ],
+     "region": "uschina",
+     "sources": [
+      {
+       "name": "Nikkei Asia",
+       "url": "https://asia.nikkei.com/politics/international-relations/apec/xi-tells-trump-to-do-right-thing-on-taiwan-as-trade-truce-remains-in-flux"
+      },
+      {
+       "name": "CNBC",
+       "url": "https://www.cnbc.com/2026/11/20/apec-summit-trump-xi-china-trade-taiwan.html"
+      },
+      {
+       "name": "China Briefing",
+       "url": "https://www.china-briefing.com/news/apec-2026-in-shenzhen-what-the-leaders-meeting-and-trump-xi-talks-mean-for-business/"
+      },
+      {
+       "name": "Liveuamap Taiwan",
+       "url": "https://taiwan.liveuamap.com/en/2026/1-december-01-taiwans-mondefense-reports-pla-aircraft-and"
+      }
+     ]
+    },
+    {
+     "headline": "Scarborough becomes the main flashpoint",
+     "points": [
+      "In early November the Philippine Coast Guard investigated a Chinese vessel carrying unidentified equipment inside the Scarborough lagoon.",
+      "Through the month, China sent warships, fighters, drones and bombers to Scarborough, and on Nov 29 it published a monthly review of intercepts of Philippine aircraft and patrol boats there. It also announced new combat-readiness patrols that day.",
+      "A Chinese research ship operated in the Philippine EEZ off northern Luzon from Nov 26 without permission, according to Manila. The South China Sea code of conduct remains unfinished."
+     ],
+     "region": "scs",
+     "sources": [
+      {
+       "name": "The Defense Post",
+       "url": "https://thedefensepost.com/2026/11/03/philippines-probes-chinese-vessel-shoal/"
+      },
+      {
+       "name": "USNI News",
+       "url": "https://news.usni.org/2026/11/30/chinese-fighters-bombers-patrol-at-scarborough-shoal-near-philippine-forces"
+      },
+      {
+       "name": "Asia Daily",
+       "url": "https://asiadaily.org/news/21702"
+      }
+     ]
+    },
+    {
+     "headline": "Japan–China relations stay frozen",
+     "points": [
+      "Japan scrambled jets on Nov 4 after a suspected Chinese drone flew between Yonaguni and Taiwan.",
+      "Xi and Prime Minister Takaichi shook hands at APEC but held no formal talks; Takaichi said Japan's position on Taiwan had not changed.",
+      "On Nov 26 China's Defence Ministry criticised Japan for supplying radars and drones to the Philippines, and Manila rejected the criticism. The dispute set the stage for China's air patrols near Japan in early December."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "Liveuamap Taiwan",
+       "url": "https://taiwan.liveuamap.com/en/2026/1-december-01-taiwans-mondefense-reports-pla-aircraft-and"
+      },
+      {
+       "name": "Nikkei Asia",
+       "url": "https://asia.nikkei.com/politics/international-relations/apec/xi-tells-trump-to-do-right-thing-on-taiwan-as-trade-truce-remains-in-flux"
+      },
+      {
+       "name": "Asia Daily",
+       "url": "https://asiadaily.org/news/21702"
+      }
+     ]
+    },
+    {
+     "headline": "More launches, no talks",
+     "points": [
+      "North Korea fired several missiles from the Sondok area on Nov 4, Seoul said, its fourth launch in a month. It came after Kim Jong Un visited a shipyard building a destroyer.",
+      "Kim Yo Jong again ruled out talks with Washington unless it drops what she calls its hostile policy.",
+      "On Nov 30 state media showed Kim beside a Russian-made Su-25K carrying missiles that resemble the US Hellfire. The month ended as Kim began his first state visit to China."
+     ],
+     "region": "korea",
+     "sources": [
+      {
+       "name": "UPI",
+       "url": "https://www.upi.com/Top_News/World-News/2026/11/04/North-Korea-missiles-Kim-Yo-Jong/2191793774995/"
+      },
+      {
+       "name": "Army Recognition",
+       "url": "https://www.armyrecognition.com/news/aerospace-news/2026/north-korea-reveals-su-25k-attack-aircraft-carrying-suspected-u-s-hellfire-lookalike-missiles"
+      }
+     ]
+    },
+    {
+     "headline": "The purge reaches Shanghai",
+     "points": [
+      "On Nov 24, Xinhua announced an investigation into Shanghai party secretary Chen Jining for suspected serious violations of discipline and law. He is the fourth Politburo member to be investigated since 2025.",
+      "Most Shanghai party chiefs have gone on to the Politburo Standing Committee, which makes this a signal ahead of the 2027 Party Congress.",
+      "After October's plenum, only two of the seven seats on the Central Military Commission, the PLA's top command, are filled, one of them by Xi."
+     ],
+     "region": "china",
+     "sources": [
+      {
+       "name": "Al Jazeera",
+       "url": "https://aljazeera.com/news/2026/11/24/xis-anti-corruption-campaign-targets-shanghai-party-chief-chen-jining"
+      },
+      {
+       "name": "ABC News (Australia)",
+       "url": "https://www.abc.net.au/news/2026-11-01/chinese-communist-party-plenum-purge-xi-jinping-anti-corruption/107323648"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "2026-high 294 PLA sorties; 100-ship drill early on",
+     "region": "taiwan"
+    },
+    {
+     "level": "tense",
+     "line": "PLA patrols and intercepts around Scarborough",
+     "region": "scs"
+    },
+    {
+     "level": "tense",
+     "line": "Japan–China frost persists despite APEC handshake",
+     "region": "ecs"
+    },
+    {
+     "level": "tense",
+     "line": "Fourth launch in a month; Pyongyang rejects talks",
+     "region": "korea"
+    },
+    {
+     "level": "tense",
+     "line": "Summit warmth, then new tariff threats",
+     "region": "uschina"
+    },
+    {
+     "level": "tense",
+     "line": "Shanghai party chief purged",
+     "region": "china"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-02",
+     "region": "taiwan",
+     "text": "Taiwan MND detects 49 PLA sorties in a day, 36 south of the island"
+    },
+    {
+     "date": "2026-11-03",
+     "region": "taiwan",
+     "text": "Taiwan says 100+ PLA and coast guard ships are deployed, with two carriers at sea"
+    },
+    {
+     "date": "2026-11-04",
+     "region": "korea",
+     "text": "North Korea fires several missiles from Sondok, its fourth launch in a month"
+    },
+    {
+     "date": "2026-11-04",
+     "region": "ecs",
+     "text": "Japan scrambles jets after a suspected Chinese drone flies between Yonaguni and Taiwan"
+    },
+    {
+     "date": "2026-11-19",
+     "region": "uschina",
+     "text": "Trump and Xi meet at APEC Shenzhen, followed by a first Xi–Trump–Putin meeting"
+    },
+    {
+     "date": "2026-11-24",
+     "region": "china",
+     "text": "Shanghai party secretary Chen Jining placed under investigation"
+    },
+    {
+     "date": "2026-11-25",
+     "region": "uschina",
+     "text": "US proposes new tariffs, including 20% on China (up to 40%)"
+    },
+    {
+     "date": "2026-11-26",
+     "region": "ecs",
+     "text": "China's Defence Ministry criticises Japan for supplying radars and drones to the Philippines"
+    },
+    {
+     "date": "2026-11-28",
+     "region": "taiwan",
+     "text": "Taiwan local elections: DPP wins 10 local governments, KMT holds Taipei"
+    },
+    {
+     "date": "2026-11-29",
+     "region": "scs",
+     "text": "PLA announces combat-readiness patrols at Scarborough Shoal"
+    }
+   ],
+   "title": "November: a 100-ship 'silent exercise', a Shenzhen summit and a mixed vote in Taiwan",
+   "type": "monthly",
+   "watch": [
+    "Trump–Xi meeting at the G20 in Miami and the Jan 10 expiry of the trade truce",
+    "Whether China's air patrols near Japan become routine",
+    "Further PLA massing at sea around Taiwan after the 100-ship drill",
+    "Who replaces Chen Jining in Shanghai, and further purges before the 2027 Party Congress"
+   ],
+   "id": "monthly-2026-11"
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-04",
+   "lat": 23.9,
+   "lon": 119.6,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 11 PLA sorties, 10 across the median line; 7 navy ships and 1 official ship",
+   "url": "https://www.defconlevel.com/alert/2026-12-04-11-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 40.1,
+   "lon": 124.4,
+   "region": "korea",
+   "source": "Yonhap",
+   "title": "KCNA: Kim Jong Un returns to North Korea by train after state visit to China",
+   "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 19.7,
+   "lon": 119.4,
+   "region": "scs",
+   "source": "GMA News",
+   "title": "PCG: China Coast Guard ship 4304 joins research vessel off Ilocos Norte; PCG sends BRP Teresa Magbanua",
+   "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 35.68,
+   "lon": 139.75,
+   "region": "ecs",
+   "source": "Reuters",
+   "title": "Japan's Kihara rejects China's claim that Japanese provocations prompted bomber patrols",
+   "url": "https://bworldonline.com/world/2026/12/03/798567/japan-says-it-will-stay-alert-after-china-cites-provocations-for-air-patrols/"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 24.3,
+   "lon": 119.7,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 39.8,
+   "lon": 125.75,
+   "region": "korea",
+   "source": "NK News",
+   "title": "Satellite imagery: new construction at Yongbyon nuclear complex (NK Pro)"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 37.53,
+   "lon": 126.92,
+   "region": "korea",
+   "source": "NK News",
+   "title": "Seoul passes record $55B defence budget"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 28.6,
+   "lon": 126.2,
+   "region": "ecs",
+   "source": "Reuters",
+   "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 39.92,
+   "lon": 116.38,
+   "region": "korea",
+   "source": "SBS News",
+   "title": "Kim Jong Un meets Xi Jinping for a second day in Beijing"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 34.3,
+   "lon": 129.6,
+   "region": "ecs",
+   "source": "PLA Tracker",
+   "title": "PLA Navy ships transit the Tsushima Strait (Japan Joint Staff)"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 23.4,
+   "lon": 119.3,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 6 PLA sorties, 7 navy ships and 1 official ship"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 39.9,
+   "lon": 116.42,
+   "region": "uschina",
+   "source": "Bloomberg",
+   "title": "Beijing imposes global export controls on advanced robots"
+  },
+  {
+   "date": "2026-11-29",
+   "lat": 15.35,
+   "lon": 117.55,
+   "region": "scs",
+   "source": "Asia Daily",
+   "title": "PLA announces air and sea combat-readiness patrols at Scarborough Shoal"
+  },
+  {
+   "date": "2026-11-28",
+   "lat": 19.1,
+   "lon": 120.1,
+   "region": "scs",
+   "source": "Asia Daily",
+   "title": "Chinese research ship Tan Suo Er Hao found in Philippine EEZ off Ilocos Norte"
+  }
+ ],
+ "mapdata": {
+  "features": [
+   {
+    "big": 1,
+    "holder": "china",
+    "lat": 15.15,
+    "lon": 117.76,
+    "name": "Scarborough Shoal",
+    "note": "China controls since 2012; Philippines claims"
+   },
+   {
+    "big": 1,
+    "holder": "philippines",
+    "lat": 9.73,
+    "lon": 115.87,
+    "name": "Second Thomas Shoal",
+    "note": "Philippine outpost on a grounded ship; resupply standoffs"
+   },
+   {
+    "holder": "contested",
+    "lat": 9.75,
+    "lon": 116.47,
+    "name": "Sabina Shoal",
+    "note": "Coast-guard standoffs"
+   },
+   {
+    "holder": "china",
+    "lat": 9.9,
+    "lon": 115.53,
+    "name": "Mischief Reef",
+    "note": "Chinese artificial island, military base"
+   },
+   {
+    "holder": "china",
+    "lat": 9.55,
+    "lon": 112.89,
+    "name": "Fiery Cross Reef",
+    "note": "Chinese artificial island with runway"
+   },
+   {
+    "holder": "china",
+    "lat": 10.92,
+    "lon": 114.08,
+    "name": "Subi Reef",
+    "note": "Chinese artificial island with runway"
+   },
+   {
+    "holder": "philippines",
+    "lat": 11.05,
+    "lon": 114.28,
+    "name": "Thitu (Pag-asa)",
+    "note": "Philippine-held island; new coast guard base"
+   },
+   {
+    "holder": "taiwan",
+    "lat": 10.38,
+    "lon": 114.36,
+    "name": "Itu Aba (Taiping)",
+    "note": "Largest natural Spratly island"
+   },
+   {
+    "holder": "vietnam",
+    "lat": 8.64,
+    "lon": 111.92,
+    "name": "Spratly Island",
+    "note": "Vietnam's main Spratly outpost"
+   },
+   {
+    "holder": "malaysia",
+    "lat": 7.37,
+    "lon": 113.84,
+    "name": "Swallow Reef",
+    "note": "Malaysian-held reef with airstrip"
+   },
+   {
+    "big": 1,
+    "holder": "china",
+    "lat": 16.83,
+    "lon": 112.34,
+    "name": "Woody Island",
+    "note": "China's Paracels base; Vietnam claims"
+   },
+   {
+    "holder": "taiwan",
+    "lat": 20.7,
+    "lon": 116.72,
+    "name": "Pratas",
+    "note": "Taiwan-held atoll"
+   },
+   {
+    "holder": "taiwan",
+    "lat": 24.45,
+    "lon": 118.38,
+    "name": "Kinmen",
+    "note": "Taiwan-held, a few km off Xiamen"
+   },
+   {
+    "holder": "taiwan",
+    "lat": 26.16,
+    "lon": 119.95,
+    "name": "Matsu",
+    "note": "Taiwan-held islands off Fuzhou"
+   },
+   {
+    "big": 1,
+    "holder": "japan",
+    "lat": 25.74,
+    "lon": 123.47,
+    "name": "Senkaku / Diaoyu",
+    "note": "Japan administers; China and Taiwan claim"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AMTI (CSIS)",
+    "url": "https://amti.csis.org/"
+   },
+   {
+    "name": "GMA News (via KioskNews)",
+    "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+   },
+   {
+    "name": "Taipei Times / Reuters",
+    "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+   },
+   {
+    "name": "Asia Daily",
+    "url": "https://asiadaily.org/news/21702"
+   }
+  ],
+  "standoffs": [
+   {
+    "date": "2026-12-03",
+    "label": "PCG cutter shadows CCG ship and survey vessel (PCG, 3 Dec)",
+    "lat": 19.7,
+    "lon": 119.4,
+    "source": "GMA News",
+    "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+   },
+   {
+    "date": "2026-12-02",
+    "label": "Japan scrambles jets on H-6 bomber patrol (Japan MOD, 2 Dec)",
+    "lat": 28.6,
+    "lon": 126.2,
+    "source": "Reuters",
+    "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+   },
+   {
+    "date": "2026-11-29",
+    "label": "PLA combat-readiness patrols (PLA, 29 Nov)",
+    "lat": 15.4,
+    "lon": 117.45,
+    "source": "Asia Daily",
+    "url": "https://asiadaily.org/news/21702"
+   }
+  ],
+  "updated": "2026-12-04"
+ }
+}
