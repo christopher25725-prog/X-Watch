@@ -19,7 +19,7 @@ LOADER = r'''(async()=>{
       events=Array.isArray(d.events)?d.events:[];
       MAPD=d.mapdata&&typeof d.mapdata==="object"?d.mapdata:null;
       /*MARKETS*/
-      refresh();drawMap();
+      refresh();drawMap();setTimeout(()=>dispatchEvent(new Event("resize")),50);
       if(d.syncedAt)$("updated").textContent+=" · SYNCED "+fmtTime(d.syncedAt);
     }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA"}
   };
