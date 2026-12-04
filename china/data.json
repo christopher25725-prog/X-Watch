@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-04T15:49:29Z",
+ "syncedAt": "2026-12-04T19:09:17Z",
  "briefings": [
   {
    "date": "2026-12-04",
@@ -460,12 +460,28 @@
   },
   {
    "date": "2026-12-03",
+   "lat": 24.3,
+   "lon": 119.7,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
+  },
+  {
+   "date": "2026-12-03",
    "lat": 19.7,
    "lon": 119.4,
    "region": "scs",
    "source": "GMA News",
    "title": "PCG: China Coast Guard ship 4304 joins research vessel off Ilocos Norte; PCG sends BRP Teresa Magbanua",
    "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 37.53,
+   "lon": 126.92,
+   "region": "korea",
+   "source": "NK News",
+   "title": "Seoul passes record $55B defence budget"
   },
   {
    "date": "2026-12-03",
@@ -478,35 +494,11 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 24.3,
-   "lon": 119.7,
-   "region": "taiwan",
-   "source": "Taiwan MND",
-   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
-  },
-  {
-   "date": "2026-12-03",
    "lat": 39.8,
    "lon": 125.75,
    "region": "korea",
    "source": "NK News",
    "title": "Satellite imagery: new construction at Yongbyon nuclear complex (NK Pro)"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 37.53,
-   "lon": 126.92,
-   "region": "korea",
-   "source": "NK News",
-   "title": "Seoul passes record $55B defence budget"
-  },
-  {
-   "date": "2026-12-02",
-   "lat": 28.6,
-   "lon": 126.2,
-   "region": "ecs",
-   "source": "Reuters",
-   "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
   },
   {
    "date": "2026-12-02",
@@ -515,6 +507,14 @@
    "region": "korea",
    "source": "SBS News",
    "title": "Kim Jong Un meets Xi Jinping for a second day in Beijing"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 28.6,
+   "lon": 126.2,
+   "region": "ecs",
+   "source": "Reuters",
+   "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
   },
   {
    "date": "2026-12-01",
@@ -714,5 +714,700 @@
    }
   ],
   "updated": "2026-12-04"
+ },
+ "stats": {
+  "dates": {
+   "items": [
+    {
+     "date": "2026-12-14",
+     "end": "2026-12-15",
+     "label": "G20 summit in Miami; a Trump–Xi meeting is expected",
+     "note": "Trump National Doral",
+     "region": "uschina"
+    },
+    {
+     "date": "2027-01-10",
+     "label": "US–China trade truce expires",
+     "note": "unless extended again",
+     "region": "uschina"
+    },
+    {
+     "date": "2027-03-01",
+     "label": "China's National People's Congress sets the 2027 defence budget",
+     "note": "usually opens on 5 March",
+     "region": "china",
+     "when": "EARLY MARCH"
+    },
+    {
+     "date": "2027-03-02",
+     "label": "US–South Korea Freedom Shield exercise",
+     "note": "held each spring; North Korea usually responds with launches",
+     "region": "korea",
+     "when": "MARCH"
+    },
+    {
+     "date": "2027-08-01",
+     "label": "PLA's 100th anniversary",
+     "note": "the year US officials say Xi wants the PLA able to take Taiwan",
+     "region": "china"
+    },
+    {
+     "date": "2027-09-01",
+     "label": "Communist Party's 21st Congress: new leadership line-up",
+     "note": "date not yet set",
+     "region": "china",
+     "when": "H2 2027"
+    }
+   ],
+   "updated": "2026-12-04"
+  },
+  "nk": {
+   "launches": [
+    {
+     "date": "2026-11-04",
+     "note": "South Korea's JCS reported missiles, not ballistic missiles; KCNA said it tested a new air-defence missile and a long-range cruise missile.",
+     "site": "Sondok",
+     "what": "Several missiles"
+    },
+    {
+     "date": "2026-10-29",
+     "distance": "~250 km",
+     "site": "Wonsan",
+     "what": "About a dozen KN-25 short-range ballistic missiles"
+    },
+    {
+     "date": "2026-10-12",
+     "distance": "220 & 910 km",
+     "site": "Pyongyang area",
+     "what": "At least 2 ballistic missiles"
+    },
+    {
+     "date": "2026-10-02",
+     "distance": "680 km",
+     "site": "Wonsan",
+     "what": "1 ballistic missile"
+    },
+    {
+     "date": "2026-09-20",
+     "distance": "440 & 590 km",
+     "site": "Wonsan",
+     "what": "2 ballistic missiles"
+    },
+    {
+     "date": "2026-09-11",
+     "distance": "250 km",
+     "site": "Wonsan",
+     "what": "2 ballistic missiles"
+    },
+    {
+     "date": "2026-08-20",
+     "distance": "~320 km",
+     "note": "Fired during the US–South Korean Ulchi Freedom Shield drills.",
+     "site": "Pyongyang area",
+     "what": "About 10 KN-25 short-range ballistic missiles"
+    },
+    {
+     "date": "2026-08-12",
+     "distance": "~700 km",
+     "site": "Wonsan",
+     "what": "1 ballistic missile"
+    },
+    {
+     "date": "2026-08-06",
+     "site": "Wonsan",
+     "what": "1 short-range ballistic missile"
+    },
+    {
+     "date": "2026-06-24",
+     "distance": "72 km",
+     "site": "Ragwon County",
+     "what": "Hwasong-11D short-range ballistic missile"
+    },
+    {
+     "date": "2026-05-26",
+     "distance": "80 km",
+     "site": "Jongju",
+     "what": "Short-range ballistic missile"
+    },
+    {
+     "date": "2026-04-18",
+     "distance": "140 km",
+     "note": "North Korea said the test involved cluster warheads.",
+     "site": "Sinpo",
+     "what": "5 Hwasong-11D short-range ballistic missiles"
+    },
+    {
+     "date": "2026-04-08",
+     "distance": "700 km",
+     "site": "Wonsan",
+     "what": "1 ballistic missile"
+    },
+    {
+     "date": "2026-04-07",
+     "distance": "240 km",
+     "site": "Wonsan / Pyongyang",
+     "what": "2 Hwasong-11A missiles, plus one apparent failure"
+    },
+    {
+     "date": "2026-03-14",
+     "distance": "~340 km",
+     "site": "Pyongyang",
+     "what": "About 10–12 KN-25 short-range ballistic missiles"
+    },
+    {
+     "date": "2026-01-27",
+     "distance": "~340 km",
+     "site": "Pyongyang",
+     "what": "2 KN-25 short-range ballistic missiles"
+    },
+    {
+     "date": "2026-01-04",
+     "distance": "~900 km",
+     "note": "First launch of 2026.",
+     "site": "Ryokpo, near Pyongyang",
+     "what": "2 Hwasong-11E ballistic missiles"
+    }
+   ],
+   "sources": [
+    {
+     "name": "CNS missile test database (via savenorthkorea.org)",
+     "url": "https://savenorthkorea.org/missiles/list"
+    },
+    {
+     "name": "SBS / Yonhap (4 Nov)",
+     "url": "https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008830231"
+    }
+   ],
+   "updated": "2026-12-04"
+  },
+  "people": {
+   "people": [
+    {
+     "name": "Xi Jinping",
+     "note": "in his third term; the 2027 Party Congress will decide whether he stays on",
+     "region": "china",
+     "role": "Party general secretary, president, chair of the Central Military Commission"
+    },
+    {
+     "name": "Zhang Shengmin",
+     "note": "Rocket Force general and former military anti-graft chief; the only CMC member left besides Xi; joined the Politburo in Oct 2026",
+     "region": "china",
+     "role": "Vice chair of the Central Military Commission"
+    },
+    {
+     "name": "Wang Huning",
+     "note": "oversees Taiwan policy; saw Kim Jong Un off in December",
+     "region": "china",
+     "role": "Politburo Standing Committee member, top political adviser body chair"
+    },
+    {
+     "name": "Lai Ching-te",
+     "note": "in office since May 2024; Beijing calls him a separatist",
+     "region": "taiwan",
+     "role": "President of Taiwan (DPP)"
+    },
+    {
+     "name": "Cheng Li-wun",
+     "note": "favours closer ties with Beijing; the KMT and TPP control the legislature",
+     "region": "taiwan",
+     "role": "Chair of the KMT, Taiwan's main opposition party"
+    },
+    {
+     "name": "Ferdinand Marcos Jr.",
+     "note": "has pushed back openly against Chinese pressure at sea",
+     "region": "scs",
+     "role": "President of the Philippines"
+    },
+    {
+     "name": "Jay Tarriela",
+     "note": "publishes most reports of incidents with Chinese ships",
+     "region": "scs",
+     "role": "Philippine Coast Guard spokesperson for the West Philippine Sea"
+    },
+    {
+     "name": "Roy Vincent Trinidad",
+     "note": "releases the monthly Chinese ship counts",
+     "region": "scs",
+     "role": "Philippine military spokesperson for the West Philippine Sea"
+    },
+    {
+     "name": "Sanae Takaichi",
+     "note": "said a Taiwan crisis could lead Japan to respond militarily, which froze ties with Beijing",
+     "region": "ecs",
+     "role": "Prime Minister of Japan"
+    },
+    {
+     "name": "Minoru Kihara",
+     "note": "the government's main spokesperson",
+     "region": "ecs",
+     "role": "Japan's Chief Cabinet Secretary"
+    },
+    {
+     "name": "Kim Jong Un",
+     "note": "made his first state visit to China in Nov–Dec 2026",
+     "region": "korea",
+     "role": "Leader of North Korea"
+    },
+    {
+     "name": "Kim Yo Jong",
+     "note": "issues Pyongyang's statements on talks with Washington and Seoul",
+     "region": "korea",
+     "role": "Senior Workers' Party official, Kim Jong Un's sister"
+    },
+    {
+     "name": "Lee Jae-myung",
+     "note": "in office since June 2025; favours dialogue with the North",
+     "region": "korea",
+     "role": "President of South Korea"
+    },
+    {
+     "name": "Donald Trump",
+     "note": "met Xi three times in 2026; hosts the G20 in Miami",
+     "region": "uschina",
+     "role": "President of the United States"
+    },
+    {
+     "name": "Scott Bessent",
+     "note": "leads trade talks with Beijing",
+     "region": "uschina",
+     "role": "US Treasury Secretary"
+    }
+   ],
+   "purges": [
+    {
+     "date": "2026-11-24",
+     "name": "Chen Jining",
+     "role": "Shanghai party secretary, Politburo member",
+     "status": "Placed under investigation for suspected serious violations of discipline and law"
+    },
+    {
+     "date": "2026-01-24",
+     "name": "Zhang Youxia and Liu Zhenli",
+     "role": "First CMC vice chair; chief of the CMC Joint Staff",
+     "status": "Placed under investigation; leaves the CMC with only Xi and Zhang Shengmin"
+    },
+    {
+     "date": "2025-10-17",
+     "name": "He Weidong, Miao Hua and seven other generals",
+     "role": "CMC vice chair; CMC member for political work",
+     "status": "Expelled from the party and the military"
+    },
+    {
+     "date": "2024-06-27",
+     "name": "Li Shangfu",
+     "role": "Former defence minister",
+     "status": "Expelled from the party"
+    }
+   ],
+   "updated": "2026-12-04"
+  },
+  "pla": {
+   "days": [
+    {
+     "aircraft": 32,
+     "crossed": 26,
+     "date": "2026-11-01",
+     "official": 2,
+     "ships": 7
+    },
+    {
+     "aircraft": 19,
+     "crossed": 4,
+     "date": "2026-11-02",
+     "official": 6,
+     "ships": 7
+    },
+    {
+     "aircraft": 49,
+     "crossed": 31,
+     "date": "2026-11-03",
+     "official": 6,
+     "ships": 6
+    },
+    {
+     "aircraft": 22,
+     "crossed": 14,
+     "date": "2026-11-04",
+     "official": 5,
+     "ships": 7
+    },
+    {
+     "aircraft": 21,
+     "crossed": 19,
+     "date": "2026-11-05",
+     "official": 8,
+     "ships": 8
+    },
+    {
+     "aircraft": 3,
+     "crossed": 2,
+     "date": "2026-11-06",
+     "official": 8,
+     "ships": 9
+    },
+    {
+     "aircraft": 11,
+     "crossed": 9,
+     "date": "2026-11-07",
+     "official": 3,
+     "ships": 10
+    },
+    {
+     "aircraft": 4,
+     "crossed": 2,
+     "date": "2026-11-08",
+     "official": 2,
+     "ships": 6
+    },
+    {
+     "aircraft": 1,
+     "crossed": 1,
+     "date": "2026-11-09",
+     "official": 1,
+     "ships": 7
+    },
+    {
+     "aircraft": 4,
+     "crossed": null,
+     "date": "2026-11-10",
+     "official": 1,
+     "ships": 8
+    },
+    {
+     "aircraft": 4,
+     "crossed": 2,
+     "date": "2026-11-11",
+     "official": 3,
+     "ships": 7
+    },
+    {
+     "aircraft": 7,
+     "crossed": 3,
+     "date": "2026-11-12",
+     "official": 2,
+     "ships": 6
+    },
+    {
+     "aircraft": 30,
+     "crossed": 23,
+     "date": "2026-11-13",
+     "official": 3,
+     "ships": 8
+    },
+    {
+     "aircraft": 10,
+     "crossed": 4,
+     "date": "2026-11-14",
+     "official": 3,
+     "ships": 8
+    },
+    {
+     "aircraft": 1,
+     "crossed": 1,
+     "date": "2026-11-15",
+     "official": 3,
+     "ships": 8
+    },
+    {
+     "aircraft": 4,
+     "crossed": 4,
+     "date": "2026-11-16",
+     "official": 3,
+     "ships": 7
+    },
+    {
+     "aircraft": 5,
+     "crossed": 5,
+     "date": "2026-11-17",
+     "official": 2,
+     "ships": 6
+    },
+    {
+     "aircraft": 9,
+     "crossed": 8,
+     "date": "2026-11-18",
+     "official": 2,
+     "ships": 6
+    },
+    {
+     "aircraft": 1,
+     "crossed": 1,
+     "date": "2026-11-19",
+     "official": 2,
+     "ships": 7
+    },
+    {
+     "aircraft": 8,
+     "crossed": 6,
+     "date": "2026-11-20",
+     "official": 2,
+     "ships": 7
+    },
+    {
+     "aircraft": 2,
+     "crossed": 2,
+     "date": "2026-11-21",
+     "official": 1,
+     "ships": 6
+    },
+    {
+     "aircraft": 24,
+     "crossed": 17,
+     "date": "2026-11-22",
+     "official": 1,
+     "ships": 11
+    },
+    {
+     "aircraft": 6,
+     "crossed": 5,
+     "date": "2026-11-23",
+     "official": null,
+     "ships": 12
+    },
+    {
+     "aircraft": 3,
+     "crossed": 3,
+     "date": "2026-11-24",
+     "official": null,
+     "ships": 9
+    },
+    {
+     "aircraft": 1,
+     "crossed": 1,
+     "date": "2026-11-25",
+     "official": null,
+     "ships": 9
+    },
+    {
+     "aircraft": 2,
+     "crossed": 1,
+     "date": "2026-11-26",
+     "official": null,
+     "ships": 6
+    },
+    {
+     "aircraft": 1,
+     "crossed": 1,
+     "date": "2026-11-27",
+     "official": null,
+     "ships": 7
+    },
+    {
+     "aircraft": 33,
+     "crossed": 27,
+     "date": "2026-11-28",
+     "official": 4,
+     "ships": 8
+    },
+    {
+     "aircraft": 0,
+     "crossed": 0,
+     "date": "2026-11-29",
+     "official": 4,
+     "ships": 9
+    },
+    {
+     "aircraft": 3,
+     "crossed": 2,
+     "date": "2026-11-30",
+     "official": 3,
+     "ships": 7
+    },
+    {
+     "aircraft": 6,
+     "crossed": 4,
+     "date": "2026-12-01",
+     "official": 1,
+     "ships": 7
+    },
+    {
+     "aircraft": 7,
+     "crossed": 6,
+     "date": "2026-12-02",
+     "official": 1,
+     "ships": 8
+    },
+    {
+     "aircraft": 7,
+     "crossed": 6,
+     "date": "2026-12-03",
+     "official": 1,
+     "ships": 7
+    },
+    {
+     "aircraft": 11,
+     "crossed": 10,
+     "date": "2026-12-04",
+     "official": 1,
+     "ships": 7
+    }
+   ],
+   "note": "Bulletin date; each count covers the 24 hours to 6 a.m. (UTC+8). 'crossed' = sorties that crossed the median line or entered the ADIZ.",
+   "sources": [
+    {
+     "name": "Taiwan MND (Air Force Command)",
+     "url": "https://air.mnd.gov.tw/EN/News/News_List.aspx?CID=214"
+    }
+   ],
+   "updated": "2026-12-04"
+  },
+  "ships": {
+   "months": [
+    {
+     "month": "2026-03",
+     "scarborough": 49,
+     "secondThomas": 14,
+     "thitu": 15,
+     "total": 90
+    },
+    {
+     "month": "2026-04",
+     "thitu": 9,
+     "total": 62
+    },
+    {
+     "month": "2026-05",
+     "sabina": 10,
+     "scarborough": 39,
+     "secondThomas": 17,
+     "thitu": 16,
+     "total": 82
+    },
+    {
+     "month": "2026-06",
+     "sabina": 8,
+     "secondThomas": 16,
+     "thitu": 9,
+     "total": 74
+    },
+    {
+     "month": "2026-07",
+     "sabina": 4,
+     "scarborough": 22,
+     "secondThomas": 14,
+     "thitu": 8,
+     "total": 48
+    },
+    {
+     "month": "2026-08",
+     "sabina": 9,
+     "thitu": 6,
+     "total": 56
+    },
+    {
+     "month": "2026-09",
+     "sabina": 11,
+     "scarborough": 39,
+     "secondThomas": 23,
+     "thitu": 28,
+     "total": 101
+    },
+    {
+     "month": "2026-10",
+     "sabina": 11,
+     "scarborough": 41,
+     "secondThomas": 24,
+     "thitu": 4,
+     "total": 80
+    },
+    {
+     "month": "2026-11",
+     "sabina": 9,
+     "scarborough": 22,
+     "secondThomas": 17,
+     "thitu": 18,
+     "total": 66
+    }
+   ],
+   "note": "PLA Navy plus China Coast Guard ships counted by the Armed Forces of the Philippines at Scarborough (Bajo de Masinloc), Second Thomas (Ayungin), Sabina (Escoda) and Thitu (Pag-asa).",
+   "sources": [
+    {
+     "name": "SunStar / PNA (Nov)",
+     "url": "https://www.sunstar.com.ph/manila/66-ships-detected-in-4-key-wps-features-in-november-afp"
+    },
+    {
+     "name": "Daily Tribune (Oct)",
+     "url": "https://tribune.net.ph/2026/11/03/afp-monitors-80-chinese-vessels-in-west-philippine-sea-in-october"
+    },
+    {
+     "name": "Inquirer (Sep)",
+     "url": "https://www.inquirer.net/491996/101-chinese-vessels-monitored-in-west-philippine-sea-in-september-afp/"
+    },
+    {
+     "name": "GMA (Jul, May, Mar)",
+     "url": "https://www.gmanetwork.com/news/topstories/nation/997257/afp-48-chinese-vessels-spotted-in-west-philippine-sea-in-july-2026/story/"
+    }
+   ],
+   "updated": "2026-12-04"
+  },
+  "trade": {
+   "controls": [
+    {
+     "date": "2026-12-01",
+     "side": "china",
+     "text": "Beijing puts global export controls on advanced robots."
+    },
+    {
+     "date": "2026-11-30",
+     "side": "us",
+     "text": "US State Department, DHS and USTR warn firms that Chinese rules let Beijing punish companies for complying with US sanctions and export controls; China calls the advisory malicious interference."
+    },
+    {
+     "date": "2026-11-25",
+     "side": "us",
+     "text": "Washington proposes new tariffs on 14 trading partners, including 20% on China (up to 40%) and 25% on Taiwan."
+    },
+    {
+     "date": "2026-11-19",
+     "side": "other",
+     "text": "Trump and Xi meet at APEC in Shenzhen; tariffs, rare earths and tech controls stay unresolved."
+    },
+    {
+     "date": "2026-11-09",
+     "side": "china",
+     "text": "China extends the suspension of its extra 24% tariff on US goods by two months, keeping a 10% duty, in line with the truce extension to 10 Jan."
+    }
+   ],
+   "sources": [
+    {
+     "name": "CRS: US-China tariff actions",
+     "url": "https://www.everycrsreport.com/reports/IF12990.html"
+    },
+    {
+     "name": "Bloomberg Government",
+     "url": "https://news.bgov.com/international-trade/china-extends-pause-on-us-tariffs-and-trade-curbs-for-two-months"
+    },
+    {
+     "name": "Japan Times / Bloomberg",
+     "url": "https://www.japantimes.co.jp/business/2026/12/02/tech/xi-robot-curbs-trump-china/"
+    },
+    {
+     "name": "IntelliNews",
+     "url": "https://finance.yahoo.com/economy/policy/articles/beijing-threatens-punish-firms-playing-073626596.html"
+    }
+   ],
+   "tariffs": [
+    {
+     "note": "Average rate as of July 2026, after a Section 301 tariff replaced the struck-down IEEPA duties (CRS)",
+     "rate": "≈36.5%",
+     "who": "US on Chinese goods"
+    },
+    {
+     "note": "Average rate as of July 2026 (CRS); the extra 24% stays suspended under the truce",
+     "rate": "≈31%",
+     "who": "China on US goods"
+    },
+    {
+     "note": "Proposed on 25 Nov for China, possibly rising to 40%; Taiwan would face 25%",
+     "rate": "20% → 40%",
+     "who": "Proposed US tariff"
+    }
+   ],
+   "truce": {
+    "note": "The October 2025 truce pauses China's extra 24% tariff and its rare-earth curbs. Both sides extended it in November; Trump and Xi are expected to meet at the G20 in Miami before it lapses.",
+    "until": "2027-01-10"
+   },
+   "updated": "2026-12-04"
+  }
  }
 }

@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-04T15:49:29Z",
+ "syncedAt": "2026-12-04T19:09:17Z",
  "briefings": [
   {
    "date": "2026-12-04",
@@ -711,30 +711,12 @@
  "events": [
   {
    "date": "2026-12-03",
-   "lat": 24.69,
-   "lon": 46.685,
-   "region": "saudi",
-   "source": "Al Jazeera",
-   "title": "Debris from intercepted Houthi cruise missile hits Riyadh office tower, four hurt, Saudi Civil Defence says",
-   "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 17.2,
-   "lon": 42.9,
-   "region": "saudi",
-   "source": "Drop Site News / AP",
-   "title": "Syrian officers killed at southern Saudi camp; Riyadh and Damascus cite exercise error, Houthis claim attack",
-   "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 26.45,
-   "lon": 56.5,
-   "region": "iran",
-   "source": "The Nation (Reuters)",
-   "title": "IRGC claims tanker hit a mine leaving Hormuz on an unauthorised route (unverified)",
-   "url": "https://www.nationthailand.com/news/world/40074244"
+   "lat": 33.85,
+   "lon": 35.5,
+   "region": "levant",
+   "source": "Gulf News",
+   "title": "Hezbollah supporters protest for second day in Beirut and Tyre; army says seven arrested",
+   "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
   },
   {
    "date": "2026-12-03",
@@ -756,21 +738,30 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 33.85,
-   "lon": 35.5,
-   "region": "levant",
-   "source": "Gulf News",
-   "title": "Hezbollah supporters protest for second day in Beirut and Tyre; army says seven arrested",
-   "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
+   "lat": 26.45,
+   "lon": 56.5,
+   "region": "iran",
+   "source": "The Nation (Reuters)",
+   "title": "IRGC claims tanker hit a mine leaving Hormuz on an unauthorised route (unverified)",
+   "url": "https://www.nationthailand.com/news/world/40074244"
   },
   {
-   "date": "2026-12-02",
-   "lat": 26.05,
-   "lon": 56.6,
-   "region": "iran",
-   "source": "Unbiased Headlines",
-   "title": "Iran's navy says a tanker burned after hitting a mine in eastern Hormuz (unconfirmed)",
-   "url": "https://unbiasedheadlines.com/article/hormuz-attack-reports-hit-wartime-high-as-irgc-details-overnight-mine-strikes"
+   "date": "2026-12-03",
+   "lat": 24.69,
+   "lon": 46.685,
+   "region": "saudi",
+   "source": "Al Jazeera",
+   "title": "Debris from intercepted Houthi cruise missile hits Riyadh office tower, four hurt, Saudi Civil Defence says",
+   "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 17.2,
+   "lon": 42.9,
+   "region": "saudi",
+   "source": "Drop Site News / AP",
+   "title": "Syrian officers killed at southern Saudi camp; Riyadh and Damascus cite exercise error, Houthis claim attack",
+   "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
   },
   {
    "date": "2026-12-02",
@@ -780,15 +771,6 @@
    "source": "Al Jazeera",
    "title": "Saudi Arabia and Qatar sign defence cooperation agreement in Riyadh",
    "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement"
-  },
-  {
-   "date": "2026-12-02",
-   "lat": 32.05,
-   "lon": 35.29,
-   "region": "israel",
-   "source": "Times of Israel",
-   "title": "IDF says Border Police acted against six illegal outposts near Shiloh; 13 arrested, group says",
-   "url": "https://www.timesofisrael.com/liveblog-december-02-2026/"
   },
   {
    "date": "2026-12-02",
@@ -809,31 +791,31 @@
    "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
   },
   {
-   "date": "2026-12-01",
-   "lat": 31.35,
-   "lon": 34.3,
-   "region": "israel",
-   "source": "Reuters",
-   "title": "Israeli strikes kill at least five around Khan Younis, health officials say",
-   "url": "https://www.usnews.com/news/world/articles/2026-12-01/israeli-fire-kills-four-in-gaza-despite-deal-to-send-in-foreign-peacekeepers"
+   "date": "2026-12-02",
+   "lat": 26.05,
+   "lon": 56.6,
+   "region": "iran",
+   "source": "Unbiased Headlines",
+   "title": "Iran's navy says a tanker burned after hitting a mine in eastern Hormuz (unconfirmed)",
+   "url": "https://unbiasedheadlines.com/article/hormuz-attack-reports-hit-wartime-high-as-irgc-details-overnight-mine-strikes"
   },
   {
-   "date": "2026-12-01",
-   "lat": 31.78,
-   "lon": 35.21,
+   "date": "2026-12-02",
+   "lat": 32.05,
+   "lon": 35.29,
    "region": "israel",
    "source": "Times of Israel",
-   "title": "Eisenkot completes coalition deals with all change-bloc parties",
-   "url": "https://www.timesofisrael.com/liveblog-december-1-2026/"
+   "title": "IDF says Border Police acted against six illegal outposts near Shiloh; 13 arrested, group says",
+   "url": "https://www.timesofisrael.com/liveblog-december-02-2026/"
   },
   {
    "date": "2026-12-01",
-   "lat": 18.3,
-   "lon": 42.73,
-   "region": "saudi",
-   "source": "Al Jazeera",
-   "title": "Houthis claim drone strike on Khamis Mushait gas station; coalition says fire limited, no casualties",
-   "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000"
+   "lat": 33.89,
+   "lon": 35.5,
+   "region": "levant",
+   "source": "CBS News",
+   "title": "UN report finds grounds to believe Israel and Hezbollah committed war crimes in Lebanon war",
+   "url": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
   },
   {
    "date": "2026-12-01",
@@ -846,30 +828,12 @@
   },
   {
    "date": "2026-12-01",
-   "lat": 31.95,
-   "lon": 35.3,
+   "lat": 31.78,
+   "lon": 35.21,
    "region": "israel",
-   "source": "ABC News (Australia)",
-   "title": "Church officials blame settlers for arson at Taybeh church; Aboud and Faran also targeted",
-   "url": "https://abc.net.au/news/2026-12-02/israeli-settlers-attack-catholic-churches-in-west-bank/107449848"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 13.58,
-   "lon": 44.02,
-   "region": "yemen",
-   "source": "Al Jazeera",
-   "title": "Coalition jets strike Houthi positions near Taiz; government says it repelled Houthi offensives",
-   "url": "https://www.aljazeera.com/news/2026/12/1/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 12.66,
-   "lon": 43.42,
-   "region": "yemen",
-   "source": "TWZ",
-   "title": "Satellite images show hangars destroyed on Houthi-held Perim Island; attacker unknown",
-   "url": "https://twz.com/news-features/hangars-on-key-bab-al-mandeb-strait-island-airfield-obliterated"
+   "source": "Times of Israel",
+   "title": "Eisenkot completes coalition deals with all change-bloc parties",
+   "url": "https://www.timesofisrael.com/liveblog-december-1-2026/"
   },
   {
    "date": "2026-12-01",
@@ -882,12 +846,48 @@
   },
   {
    "date": "2026-12-01",
-   "lat": 33.89,
-   "lon": 35.5,
-   "region": "levant",
-   "source": "CBS News",
-   "title": "UN report finds grounds to believe Israel and Hezbollah committed war crimes in Lebanon war",
-   "url": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
+   "lat": 13.58,
+   "lon": 44.02,
+   "region": "yemen",
+   "source": "Al Jazeera",
+   "title": "Coalition jets strike Houthi positions near Taiz; government says it repelled Houthi offensives",
+   "url": "https://www.aljazeera.com/news/2026/12/1/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 18.3,
+   "lon": 42.73,
+   "region": "saudi",
+   "source": "Al Jazeera",
+   "title": "Houthis claim drone strike on Khamis Mushait gas station; coalition says fire limited, no casualties",
+   "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 12.66,
+   "lon": 43.42,
+   "region": "yemen",
+   "source": "TWZ",
+   "title": "Satellite images show hangars destroyed on Houthi-held Perim Island; attacker unknown",
+   "url": "https://twz.com/news-features/hangars-on-key-bab-al-mandeb-strait-island-airfield-obliterated"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 31.95,
+   "lon": 35.3,
+   "region": "israel",
+   "source": "ABC News (Australia)",
+   "title": "Church officials blame settlers for arson at Taybeh church; Aboud and Faran also targeted",
+   "url": "https://abc.net.au/news/2026-12-02/israeli-settlers-attack-catholic-churches-in-west-bank/107449848"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 31.35,
+   "lon": 34.3,
+   "region": "israel",
+   "source": "Reuters",
+   "title": "Israeli strikes kill at least five around Khan Younis, health officials say",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-01/israeli-fire-kills-four-in-gaza-despite-deal-to-send-in-foreign-peacekeepers"
   },
   {
    "date": "2026-11-30",
@@ -918,21 +918,21 @@
   },
   {
    "date": "2026-11-29",
-   "lat": 26.45,
-   "lon": 56.15,
-   "region": "iran",
-   "source": "Jerusalem Post",
-   "title": "CENTCOM destroys Iranian sea drone laying mines in Hormuz",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-916548"
-  },
-  {
-   "date": "2026-11-29",
    "lat": 24.7,
    "lon": 46.7,
    "region": "saudi",
    "source": "House of Saud",
    "title": "Coalition spokesman: Aden is a red line for Saudi Arabia",
    "url": "https://houseofsaud.com/coalition-aden-red-line/"
+  },
+  {
+   "date": "2026-11-29",
+   "lat": 26.45,
+   "lon": 56.15,
+   "region": "iran",
+   "source": "Jerusalem Post",
+   "title": "CENTCOM destroys Iranian sea drone laying mines in Hormuz",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-916548"
   }
  ],
  "mapdata": {
@@ -1086,5 +1086,54 @@
     }
    ]
   }
- ]
+ ],
+ "dates": {
+  "items": [
+   {
+    "date": "2026-12-06",
+    "label": "Eisenkot's deadline to form an Israeli government",
+    "note": "can be extended to 20 Dec",
+    "region": "israel"
+   },
+   {
+    "date": "2026-12-31",
+    "label": "Annual GCC summit (47th), hosted by Saudi Arabia",
+    "note": "date not yet announced",
+    "region": "saudi",
+    "when": "DECEMBER"
+   },
+   {
+    "date": "2027-01-01",
+    "label": "First international stabilisation troops deploy in Gaza",
+    "note": "Moroccan and Ugandan units, Rafah",
+    "region": "israel",
+    "when": "JANUARY"
+   },
+   {
+    "date": "2027-06-06",
+    "label": "OPEC+ ministers decide 2027 oil output levels",
+    "note": "or sooner if markets require",
+    "region": "saudi"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Jewish News",
+    "url": "https://www.jewishnews.co.uk/eisenkot-pushes-to-meet-6-december-deadline-to-form-government-as-netanyahu-unity-talks-falter/"
+   },
+   {
+    "name": "Arab News",
+    "url": "https://arabnews.com/node/2624997/middle-east"
+   },
+   {
+    "name": "Times of Israel",
+    "url": "https://www.timesofisrael.com/israel-approves-initial-deployment-of-international-force-in-gaza-after-us-pressure/"
+   },
+   {
+    "name": "Proactive Investors",
+    "url": "https://www.proactiveinvestors.com/companies/news/1102648/opec-keeps-oil-targets-steady-with-2027-quotas-unresolved-1102648.html"
+   }
+  ],
+  "updated": "2026-12-04"
+ }
 }
