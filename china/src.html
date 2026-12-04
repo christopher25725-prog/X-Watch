@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* China Watch — Ops Room. Dark situation room: map at the centre, briefing beside it, archive below. */
+:root{color-scheme:dark;--bg:#0c1316;--panel:#11181b;--line:#232d31;--line2:#2c383d;--ink:#e6ebe8;--ink2:#c3ceca;--mute:#8a9ba0;--red:#ff4d5e;--amber:#ff9f1c;--green:#3ecf8e;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.blip{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 5px rgba(255,77,94,.2);animation:blip 2s ease-in-out infinite}
+@keyframes blip{50%{box-shadow:0 0 0 9px rgba(255,77,94,0)}}
+@media(prefers-reduced-motion:reduce){.blip{animation:none}}
+.brand b{font-weight:800;font-size:22px;letter-spacing:3px}
+.brand span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:13px;color:var(--ink2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.ticker{display:flex;gap:14px;align-items:center;padding:10px 28px;background:var(--red);color:#1a0306;font-family:var(--mono);font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.ticker b{flex:none}
+.ticker .run{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.ticker .run span{display:inline-block;padding-left:0;animation:tick 60s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .run span{animation:none}}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;padding:16px 28px}
+.st{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:var(--panel);border:1px solid var(--line)}
+.st .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st .top b{font-size:15px}
+.st .lvl{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:4px}
+.tr{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.st p{margin:0;font-size:13px;color:#a9b6b3;line-height:1.4}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:4px 28px 28px}
+.mapcol{flex:999 1 640px;display:flex;flex-direction:column;gap:14px}
+.mapcol{align-self:flex-start}
+@media(min-width:1100px){
+main{flex-wrap:nowrap;align-items:flex-start}
+aside.brief{position:sticky;top:12px;align-self:flex-start;height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c383d transparent;overscroll-behavior:contain;flex:0 1 480px;padding:0 14px 0 18px;border-left:1px solid var(--line)}
+.brief .kick:first-child{position:sticky;top:0;background:var(--bg);padding:4px 0 8px;z-index:1}
+}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:9px 14px;min-height:40px;background:none;border:0;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{font-family:var(--mono);font-size:12px;padding:8px 12px;min-height:38px;background:none;border:1px solid var(--line2);color:var(--ink2);cursor:pointer}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;border:1px solid var(--line);overflow:hidden}
+.fig>svg{display:block;width:100%;height:auto}
+.fig .hud{position:absolute;right:12px;top:12px;pointer-events:none}
+.hud span{font-family:var(--mono);font-size:11px;color:#a9b6b3;background:rgba(8,16,20,.88);padding:7px 10px;border:1px solid var(--line)}
+#moverlay{position:absolute;inset:0;pointer-events:none}
+.mcard{position:absolute;width:min(200px,26%);transform:translate(-50%,-50%);background:rgba(8,16,20,.92);border:1px solid var(--line2);border-top:3px solid;padding:8px 10px;line-height:1.3;display:flex;flex-direction:column;gap:3px}
+.mcard.l{transform:translate(0,-50%)}
+.mcard .mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mcard .mh b{font-size:13px}.mcard .mh span{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.mcard .mt svg{flex:none}.mcard .mt{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px}
+.mcard .ml{font-size:11.5px;color:#b8c4c1}
+@media(max-width:760px){.mcard .ml,.mcard .mt{display:none}.mcard{padding:5px 7px}.mcard .mh{flex-direction:column;gap:1px}.fig .hud{display:none}}
+.mapleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#a9b6b3;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg .dot{width:10px;height:10px}.lg .sq{width:22px;height:14px;display:inline-block}.lg.note{font-family:var(--mono);font-size:11px;color:#6f8085}
+.mapsrc{margin:0;font-family:var(--mono);font-size:11px;color:#6f8085}
+.evlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px 20px}
+.evlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#c9d3d0;padding:6px 4px;font-size:13px;line-height:1.4;cursor:pointer}
+.evlist button[aria-pressed=true]{background:#18242a;color:var(--ink)}
+.num{font-family:var(--mono);flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--bg);font-weight:700;font-size:11px}
+.evlist small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:2px}
+.evlist small a{color:var(--mute)}
+.evlist .fi{display:flex;gap:10px;align-items:baseline;color:#c9d3d0;padding:6px 4px;font-size:13px;line-height:1.4}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn{font-family:var(--mono);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lbtn:hover{border-color:var(--ink2)}
+aside.brief{flex:1 1 420px;display:flex;flex-direction:column}
+.kick{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:1.5px;text-transform:uppercase}
+.brief h1{margin:8px 0 10px;font-size:30px;line-height:1.12;font-weight:800}
+.lede{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.sec{display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:1px solid var(--line)}
+.sec .rg{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.sec h3{font-size:19px;line-height:1.25;font-weight:700}
+.sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.src{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.src a{margin-right:8px}
+.watch{margin-top:6px;padding:16px;background:#1a1408;border:1px solid #4a3612}
+.watch .kick{color:var(--amber)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:70px 10px 1fr;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink2)}
+.tl time{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.watch ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.empty{color:var(--mute);padding:20px 0}
+section.band{padding:24px 28px 32px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.band h2{font-size:22px;font-weight:800;letter-spacing:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:0 12px;min-height:44px;flex:0 1 380px;color:var(--mute)}
+.search input{flex:1;font-size:14px;background:transparent;border:0;color:var(--ink);outline:none;min-height:42px}
+.search input::placeholder{color:var(--mute)}
+.sr{position:absolute;left:-9999px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:8px 14px;min-height:40px;border:1px solid var(--line2);background:transparent;color:#c9d3d0;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+tr.arow{border-top:1px solid var(--line);cursor:pointer}
+tr.arow:hover,tr.arow.on{background:#141d21}
+td{padding:12px 10px;vertical-align:middle}
+td.d{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+td.k{font-family:var(--mono);font-size:11px;text-transform:uppercase}
+td.t button{background:none;border:0;color:var(--ink);font-size:14px;text-align:left;padding:0;cursor:pointer}
+td.r span{display:flex;gap:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+textarea{width:100%;font-size:15px;padding:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);min-height:88px;resize:vertical}
+.btn{font-family:var(--mono);font-size:13px;border:1px solid var(--line2);background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{margin:0;color:var(--mute);font-size:14px}
+.answer{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:16px;max-width:80ch;display:none;font-size:15px;line-height:1.55}
+.answer.on{display:block}
+.since{position:relative;margin:12px 28px 0;padding:12px 44px 12px 16px;background:#101a1e;border:1px solid #2c4a52;display:flex;flex-direction:column;gap:6px}
+.sincerow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;align-items:baseline}
+.slink{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;font-size:14px}
+.chg{font-size:14px}
+.sclose{position:absolute;right:6px;top:6px;width:36px;height:36px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+em.new{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:1px;background:#2c4a52;color:#bfe9ff;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.replay{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.replay .btn{display:inline-flex;gap:6px;align-items:center}
+.replay input[type=range]{flex:1 1 220px;accent-color:#ff9f1c;min-height:32px}
+.market{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.mstat{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);background:var(--bg)}
+.mstat b{font-size:24px;font-weight:800}.mstat .mono{font-size:11px;color:var(--mute)}.mstat small{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.mchart{width:100%;height:auto;display:block}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted #8a9ba0;cursor:help}
+.term:hover{color:var(--ink);border-bottom-color:var(--amber)}
+#gloss{position:absolute;z-index:20;background:#0c1418;border:1px solid #3a4a50;border-top:3px solid var(--amber);padding:12px 40px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.45}
+#gloss p{margin:6px 0 0;color:var(--ink2)}#gloss .gclose{position:absolute;right:4px;top:4px;width:32px;height:32px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+details summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wholist{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px 24px}
+.wholist dt{font-weight:700;font-size:14px}.wholist dd{margin:2px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:640px){.since{margin:10px 14px 0}}
+footer{padding:18px 28px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:640px){header,.status,main,section.band,footer,.ticker{padding-left:14px;padding-right:14px}.brief h1{font-size:25px}}
+.figtip{display:none;margin:0;font-size:12.5px}
+@media(max-width:760px){
+ .figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px;scrollbar-width:thin}
+ .figwrap .fig{min-width:700px}
+ .figtip{display:block}
+ .status{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:12px}
+ .status .st{flex:0 0 78%;scroll-snap-align:start}
+ main{flex-direction:column;flex-wrap:nowrap}.mapcol,aside.brief{align-self:stretch;flex:none}
+ aside.brief{order:-1}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 40%;white-space:nowrap}
+ .tbl table{min-width:0}
+ .tbl tr.arow{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;padding:12px 4px}
+ .tbl td{padding:0}.tbl td.t{grid-column:1 / -1;order:-1}.tbl td.t button{font-size:15px;padding:4px 0;min-height:36px;text-align:left}
+ .tbl td.r{justify-self:end}
+ nav a{padding:10px 12px}
+ .slink{padding:8px 0}
+ .replay input[type=range]{min-height:44px}
+ .lbtn{flex:1 1 auto;justify-content:center}
+}
+/* wallpaper mode: open with #wall */
+html.wall{--mw:min(calc(var(--mh,800px)*var(--ar,1)),62vw)}
+html.wall,html.wall body{height:100%;overflow:hidden}
+html.wall nav,html.wall .since,html.wall section.band,html.wall footer,html.wall .mapbar,html.wall .mchips,html.wall .replay,html.wall .evlist,html.wall .links,html.wall .mapsrc,html.wall .market,html.wall .figtip,html.wall .mapleg{display:none!important}
+html.wall main{flex-wrap:nowrap!important;flex-direction:row!important;align-items:flex-start;padding-bottom:0}
+html.wall .mapcol{flex:none!important;width:var(--mw);align-self:flex-start}
+html.wall .figwrap{overflow:visible;margin:0;padding:0}
+html.wall .figwrap .fig{min-width:0;height:calc(var(--mw)/var(--ar,1))}
+html.wall .fig>svg{height:100%}
+html.wall aside.brief{position:static;order:0;flex:1 1 auto!important;height:var(--mh,800px)!important;overflow:hidden!important;padding:0 8px 0 24px;border-left:1px solid var(--line)}
+html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);letter-spacing:1px}
+</style></head>
+<body>
+<header>
+  <div class="brand"><span class="blip" aria-hidden="true"></span><b>CHINA WATCH</b><span id="updated">CONNECTING…</span></div>
+  <nav aria-label="Views"><a href="#today" data-v="today">TODAY</a><a href="#week" data-v="week">WEEK</a><a href="#month" data-v="month">MONTH</a><a href="#archive" data-v="archive">ARCHIVE</a><a href="#ask" data-v="ask">ASK CLAUDE</a></nav>
+</header>
+<div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
+<section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+
+<main>
+  <section class="mapcol" aria-label="Incident map">
+    <div class="mapbar">
+      <div class="seg" id="mmode" role="group" aria-label="Map layer"><button data-m="incidents" aria-pressed="true">INCIDENTS</button><button data-m="situation" aria-pressed="false">SITUATION</button><button data-m="claims" aria-pressed="false">CLAIMS &amp; STANDOFFS</button></div>
+      <div class="seg" role="group" aria-label="Time range"><button id="r2" aria-pressed="true">48H</button><button id="r7" aria-pressed="false">7 DAYS</button></div>
+    </div>
+    <div class="mchips" id="mfocus" role="group" aria-label="Map focus"><button data-f="region" aria-pressed="true">REGION</button><button data-f="taiwan" aria-pressed="false">TAIWAN STRAIT</button><button data-f="scs" aria-pressed="false">SOUTH CHINA SEA</button><button data-f="ecs" aria-pressed="false">JAPAN &amp; KOREAS</button></div>
+    <div class="figwrap"><div class="fig">
+      <svg id="map" viewBox="0 0 960 963" role="img" aria-label="Map of East Asia with recent incidents"></svg>
+      <div id="moverlay"></div>
+      <div class="hud"><span id="hudtxt">INCIDENTS</span></div>
+    </div></div>
+    <p class="note figtip">Swipe the map sideways to see all of it, or pick an area above to zoom in.</p>
+<div class="mapleg" id="mapleg"></div>
+    <ol class="evlist" id="evlist"></ol>
+    <p class="mapsrc">Borders and coasts: Natural Earth 1:50m · incident positions are approximate; China's claim line is drawn schematically; who holds each disputed feature is checked in each daily briefing</p>
+    <div class="links">
+      <a class="lbtn" href="https://amti.csis.org/" target="_blank" rel="noopener">AMTI (CSIS) ↗</a>
+      <a class="lbtn" href="https://www.mnd.gov.tw/English/" target="_blank" rel="noopener">TAIWAN MND ↗</a>
+      <a class="lbtn" href="https://www.seasight.org/" target="_blank" rel="noopener">SEALIGHT ↗</a>
+      <a class="lbtn" href="https://www.nknews.org/" target="_blank" rel="noopener">NK NEWS ↗</a>
+    </div>
+  </section>
+  <aside class="brief" id="brief"><p class="empty">Loading…</p></aside>
+</main>
+
+<section class="band" id="archive-sec" aria-labelledby="archh">
+  <div class="row"><h2 id="archh">ARCHIVE</h2>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr">Search briefings</span><input id="aq" type="search" placeholder="Search briefings — e.g. Scarborough, PLA drills, tariffs"></label>
+  </div>
+  <div class="chips" id="achips" role="group" aria-label="Filter by region"></div>
+  <div class="tbl"><table><tbody id="arch"></tbody></table></div>
+  <p class="empty" id="archempty" hidden>No briefings match.</p>
+</section>
+
+<section class="band" id="ask" aria-labelledby="askh">
+  <h2 id="askh">ASK CLAUDE</h2>
+  <p class="note">Claude answers from the briefings and incidents saved here (it doesn't browse the web from this page). Reports from parties to a conflict are claims, and the answers treat them as such.</p>
+  <div class="presets" id="presets"></div>
+  <textarea id="q" aria-label="Your question" placeholder="e.g. Why does Second Thomas Shoal keep coming up?"></textarea>
+  <div class="row" style="justify-content:flex-start"><button class="btn primary" id="go">ASK</button><button class="btn" id="stop" disabled>STOP</button><span id="askmsg" class="note"></span></div>
+  <div class="answer" id="ans" aria-live="polite"></div>
+</section>
+<footer>Briefings are written by Claude each morning (daily), on Sundays (weekly) and on the 1st of each month (month in review) from news searches; every section lists its sources. Trend arrows compare each region with the previous briefing. Statements by governments and militaries are reported as claims. Map is schematic.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:null;
+const REG={taiwan:["Taiwan Strait","#ff4d5e"],scs:["South China Sea","#ff9f1c"],ecs:["Japan & East China Sea","#4d9fff"],korea:["Korean Peninsula","#c084fc"],uschina:["US–China","#3ecf8e"],china:["Inside China","#d7c49e"],other:["Region","#9aa8ad"]};
+const REGKEYS=["taiwan","scs","ecs","korea","uschina","china"];
+const regName=k=>(REG[k]||[k||"Region"])[0];
+const regCol=k=>(REG[k]||REG.other)[1];
+const LV={escalating:["#ff4d5e","88%",3],tense:["#ff9f1c","56%",2],stable:["#3ecf8e","24%",1]};
+const ARW={up:'<path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/>',down:'<path d="M7 2v10M2.5 7.5 7 12l4.5-4.5"/>',same:'<path d="M2 7h10M8 3l4 4-4 4"/>',new:'<circle cx="7" cy="7" r="3.5" fill="currentColor" stroke="none"/>'};
+const TRN={up:["Worse than last briefing","#ff4d5e"],down:["Better than last briefing","#3ecf8e"],same:["Same as last briefing","#9aa8ad"],new:["New this briefing","#c084fc"]};
+const arrow=t=>`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ARW[t]}</svg>`;
+let briefs=[],events=[],view="today",current=null,range=2,selEv=-1,aReg="all";
+
+function fmtDate(d){if(!d)return"";const [y,m,da]=String(d).split("-").map(Number);if(!y)return esc(d);return new Date(y,m-1,da).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function fmtTime(iso){const t=new Date(iso);if(isNaN(t))return"";return t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"})+" CET"}
+const KIND={daily:["Daily","Daily briefing","#9aa8ad"],weekly:["Weekly","Weekly recap","#ff9f1c"],monthly:["Monthly","Month in review","#4cc3ad"]};
+const kindLabel=b=>(KIND[b.type]||KIND.daily)[1];
+function shortDate(d){const [y,m,da]=String(d).split("-").map(Number);if(!y||!m||!da)return String(d??"");return new Date(y,m-1,da).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function monthName(b){const [y,m]=String(b.month||b.from||b.date).split("-").map(Number);if(!y||!m)return esc(b.date);return new Date(y,m-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
+function dateLabel(b){if(b.type==="monthly")return monthName(b);if(b.type==="weekly"&&b.from)return fmtDate(b.from).replace(/ \d{4}$/,"")+" – "+fmtDate(b.date);return fmtDate(b.date)}
+function latest(type){return briefs.find(b=>b.type===type)||null}
+function previous(b){return briefs.find(x=>x.type===b.type&&String(x.date)<String(b.date))||null}
+
+/* ---- status strip with trend vs previous briefing of the same kind ---- */
+function renderStatus(b){
+  const s=(b&&Array.isArray(b.status))?b.status:[];
+  const prev=b?previous(b):null;const pmap={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pmap[x.region]=x.level);
+  $("status").innerHTML=s.map(x=>{
+    const lv=LV[x.level]||LV.tense;
+    let t="new";if(prev&&pmap[x.region]){const a=(LV[x.level]||LV.tense)[2],p=(LV[pmap[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}
+    if(!prev)t=null;
+    return `<div class="st"><div class="top"><b>${esc(regName(x.region))}</b><span class="lvl" style="color:${lv[0]}">${esc(x.level)}</span></div><div class="bar"><i style="width:${lv[1]};background:${lv[0]}"></i></div>${t?`<span class="tr" style="color:${TRN[t][1]}">${arrow(t)}${TRN[t][0]}</span>`:""}<p>${esc(x.line)}</p></div>`}).join("");
+}
+function renderTicker(b){
+  const heads=(b&&b.sections||[]).map(s=>s.headline).filter(Boolean);
+  $("ticker").hidden=!heads.length;
+  const txt=heads.map(esc).join("  ·  ");
+  $("tickrun").innerHTML=heads.length?`${txt}  ·  ${txt}  ·  `:"";
+}
+function headLabel(b){const k=b.type==="weekly"?"WEEKLY":b.type==="monthly"?"MONTH IN REVIEW":"DAILY";const d=b.type==="monthly"?monthName(b):b.type==="weekly"&&b.from?shortDate(b.from)+" – "+shortDate(b.date):fmtDate(b.date);return `${k} · ${d}`.toUpperCase()+(b.generatedAt?" · "+fmtTime(b.generatedAt):"")}
+function renderBrief(b){
+  const el=$("brief");
+  if(briefs.length)$("updated").textContent=b?headLabel(b):view==="week"?"NO WEEKLY RECAP YET":view==="month"?"NO MONTH IN REVIEW YET":"WAITING FOR FIRST BRIEFING";
+  if(!b){el.innerHTML=`<p class="empty">${view==="week"?"No weekly recap yet. The next one arrives on Sunday.":view==="month"?"No month in review yet. It is written on the 1st of each month.":"No briefing yet."}</p>`;renderStatus(null);return}
+  current=b;el.scrollTop=0;const seenT=new Set();
+  const secs=(b.sections||[]).map(s=>`<article class="sec"><span class="rg" style="color:${regCol(s.region)}">${esc(regName(s.region))}</span><h3>${esc(s.headline)}</h3><ul>${(s.points||[]).map(p=>`<li>${termify(p,seenT)}</li>`).join("")}</ul>${(s.sources||[]).length?`<span class="src">SRC · ${(s.sources||[]).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join("")}</span>`:""}</article>`).join("");
+  const tl=(b.timeline||[]).length?`<div class="sec"><span class="kick">Key dates</span><ol class="tl">${b.timeline.map(t=>`<li><time>${esc(shortDate(t.date))}</time><span class="dot" style="background:${regCol(t.region)}"></span><span>${esc(t.text)}</span></li>`).join("")}</ol></div>`:"";
+  const watch=(b.watch||[]).length?`<div class="watch"><span class="kick">Watch next</span><ul>${b.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  el.innerHTML=`<span class="kick">${kindLabel(b)} · ${dateLabel(b)}</span><h1>${esc(b.title)}</h1><p class="lede">${termify(b.lede,seenT)}</p>${tl}${secs}${watch}`;
+  renderStatus(b);renderTicker(b);if(typeof drawMap==='function')drawMap();
+  document.querySelectorAll("tr.arow").forEach(r=>r.classList.toggle("on",briefs[+r.dataset.i]===b));
+}
+
+/* ---- archive: search + region filter ---- */
+const hay=b=>[b.title,b.lede,...(b.sections||[]).flatMap(s=>[s.headline,...(s.points||[])]),...(b.watch||[])].join(" ").toLowerCase();
+const regsOf=b=>[...new Set((b.sections||[]).map(s=>s.region).filter(Boolean))];
+function renderChips(){
+  const keys=["all",...REGKEYS];
+  $("achips").innerHTML=keys.map(k=>`<button class="chip" data-r="${k}" aria-pressed="${aReg===k}">${k==="all"?"All regions":`<span class="dot" style="background:${regCol(k)}"></span>${esc(regName(k))}`}</button>`).join("");
+}
+function renderArchive(){
+  const q=$("aq").value.trim().toLowerCase();
+  const rows=briefs.map((b,i)=>({b,i})).filter(({b})=>(aReg==="all"||regsOf(b).includes(aReg))&&(!q||q.split(/\s+/).every(w=>hay(b).includes(w))));
+  $("arch").innerHTML=rows.map(({b,i})=>`<tr class="arow${b===current?" on":""}" data-i="${i}"><td class="d">${dateLabel(b)}</td><td class="k" style="color:${(KIND[b.type]||KIND.daily)[2]}">${(KIND[b.type]||KIND.daily)[0]}</td><td class="t"><button data-i="${i}">${esc(b.title)}</button>${isNewBrief(b)?'<em class="new">NEW</em>':""}</td><td class="r"><span aria-label="Regions: ${esc(regsOf(b).map(regName).join(", "))}">${regsOf(b).map(r=>`<span class="dot" style="background:${regCol(r)}"></span>`).join("")}</span></td></tr>`).join("");
+  $("archempty").hidden=!!rows.length||!briefs.length;
+  if(!briefs.length)$("arch").innerHTML=`<tr><td class="empty">No briefings yet.</td></tr>`;
+}
+$("achips").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;aReg=b.dataset.r;renderChips();renderArchive()});
+$("aq").addEventListener("input",renderArchive);
+$("arch").addEventListener("click",e=>{const r=e.target.closest("[data-i]");if(!r)return;const b=briefs[+r.dataset.i];if(b){renderBrief(b);$("brief").scrollIntoView({behavior:"smooth",block:"start"})}});
+
+/* ---- map: real outlines (Natural Earth 1:50m via world-atlas), switchable layer / focus / range ---- */
+const GEO={"c":{"VNM":"5203,520 0,-17 -5,9 -6,7 11,1|5399,1075 -9,0 -20,-11 -2,-11 -10,-6 -24,3 4,-13 -10,-11 -2,-12 -18,-14 -9,-3 -18,-49 13,-23 31,-28 -1,-11 -6,2 74,-72 9,1 28,-38 12,-10 13,-33 11,-43 -1,-5 -2,5 2,-29 7,-16 1,-18 -5,8 -6,-6 4,-12 -5,1 3,-23 -2,3 -3,-5 2,-10 -3,-6 -5,0 -3,-13 -8,-1 -27,-19 -9,-2 -5,-9 -37,-16 -9,5 -4,8 -3,-13 -11,7 -6,-4 7,-1 1,-7 -15,0 16,-9 -9,-13 -23,18 18,-20 4,-9 -5,-4 -5,0 -27,22 16,-20 0,-10 -33,-15 -19,-24 -17,-1 6,7 -4,3 1,40 3,11 10,4 -1,5 -14,10 -7,-1 -12,12 7,5 14,1 10,8 0,11 14,-4 4,6 18,1 5,-6 15,-3 0,12 -15,13 0,17 7,6 20,-4 1,13 14,2 26,16 9,-2 5,5 3,9 -4,25 6,20 -14,34 2,12 9,15 -3,16 9,14 -25,27 12,8 0,4 -23,16 -4,8 -10,-1 -6,8 -2,15 -40,39 -12,21 -15,9 -4,6 3,10 -21,7 -41,25 8,9 -1,10 27,-3 17,20 -4,9 -7,0 -4,9 -13,3 11,10 -24,15 -23,-12 -27,10 -12,18 4,21 -6,6 -8,-6 -4,11 -23,24 17,19 26,-16 17,17 9,-10 6,10 16,-12 10,13 12,-5 15,6 6,5 3,11 21,10 13,-13 15,-8 15,2 7,-5 13,2 12,-6 -11,-14 5,-26 15,-3 20,-16 20,3 11,-8","THA":"4920,395 -5,-6 0,18 7,-3 -2,-9|5006,1016 1,-4 9,7 10,-10 -6,-21 6,-10 5,-3 17,6 13,-4 3,-28 -12,-27 5,-15 -12,-28 3,-2 10,-2 26,20 5,7 16,9 23,-13 5,-7 20,10 11,19 33,-4 24,-31 16,-12 4,-8 -4,-21 4,-21 11,-15 18,-9 0,-8 12,-8 -7,-20 2,-16 -3,-20 -20,-16 -6,7 -9,3 -40,-3 -19,3 -20,-4 -15,-10 -18,-28 -11,-2 9,-44 13,-12 -1,-16 10,-20 -17,25 -3,-5 -14,15 -2,-3 -19,15 -47,1 3,39 -18,6 -29,-10 -2,-6 6,-10 -7,-17 1,-26 -18,-36 -7,-29 -16,-28 0,-29 6,-16 -1,-8 7,-2 22,3 7,-35 9,-7 0,3 4,-4 2,-8 13,-52 -5,3 -3,13 -5,1 2,8 -3,3 -5,-3 0,-6 13,-21 8,0 22,-16 24,0 15,-19 15,-12 -11,-21 -10,-2 -6,6 -15,-5 -7,-8 -7,7 5,9 -1,14 -9,0 -6,11 -21,5 -4,6 -4,0 -3,-12 -21,22 1,11 -8,6 2,7 -12,1 -5,12 -4,5 -5,0 -2,8 -12,9 -5,10 -6,4 -11,-8 -6,12 0,17 23,72 3,23 21,22 22,34 -11,38 -9,10 -5,15 1,34 -10,17 -18,15 -19,31 0,11 18,8 2,34 11,7 3,9 -2,3 -9,-4 -11,32 -37,41 2,7 -5,18 -9,3 -4,8 18,3 -2,18 5,9 1,17 10,14 18,-3 27,5 8,16 13,-1 7,4 -1,10 13,-2 9,5 11,-5","TWN":"6050,1131 -5,-12 -3,-23 -5,2 -8,20 -13,9 -12,31 3,25 35,53 10,16 24,12 17,-9 3,-6 -5,-8 0,-14 -10,-24 -11,-44 -20,-28|5920,1226 2,-5 -7,1 5,4","KOR":"6332,1889 1,7 22,18 47,1 7,3 10,13 12,-22 36,-45 7,-27 -4,-34 9,0 -8,-28 -10,-16 -12,-4 -23,0 -5,-4 1,-8 -17,4 -3,4 -16,-3 -4,-4 4,-8 -4,-2 -6,8 -6,-1 4,-10 -8,-8 -7,4 3,11 -11,-8 -6,-8 -7,4 -11,-10 -3,9 -11,9 13,1 -2,3 6,3 -9,0 -6,17 10,17 6,4 -7,3 12,6 2,6 -6,2 3,5 -8,7 -3,27 -15,0 -1,4 16,11 15,-3 5,-6 5,6 -5,2 -7,11 3,5 -7,7 -5,14 4,3|6316,1661 -7,3 1,4 25,9 10,-1 -1,-9 -28,-6","RUS":"6534,2115 -8,12 3,4 -8,5 32,9 10,24 -4,16 4,19 -14,38 23,7 21,17 54,-15 9,6 3,18 13,5 4,14 17,18 0,13 17,31 -2,9 22,11 8,10 -9,14 -83,0 -11,-3 -11,-11 -35,-2 -39,1 -12,15 440,0 -9,-6 -19,-25 -21,-16 -12,-26 -33,-36 -44,-32 -33,-35 -13,-5 -20,-27 -17,-16 -57,-29 -42,-12 -23,9 -20,0 1,22 -23,-11 8,9 -4,1 -11,-5 -28,-29 -23,2 7,-7 -8,-11|7128,2400 1,-16 18,-18 12,-24 15,-4 5,-20 -7,-17 -4,23 -4,4 -12,2 -23,5 -9,-7 -16,-32 -6,5 -7,22 11,34 -4,22 11,21|7484,2282 -12,-2 11,12 35,19 10,-1 -44,-28|7430,2266 -17,-5 -17,-11 -13,-1 -23,-21 -15,-8 4,8 8,5 1,5 20,15 16,8 2,8 7,-6 13,1 23,12 3,-8 -12,-2|7310,2225 18,-3 -2,-3 -30,-14 -17,-13 -1,-9 -6,4 1,7 14,10 19,21 4,0","PHL":"6055,931 37,-16 10,1 5,8 6,-1 3,-7 -7,-13 -1,-20 12,-24 6,-3 -19,-47 -27,-12 0,-14 -10,-17 14,-28 -3,-9 7,-21 8,-7 15,-4 3,3 -4,7 14,9 7,0 16,-7 8,-22 7,0 3,5 -2,7 3,4 25,-11 -1,-6 -13,-4 14,-19 -2,-7 18,-4 0,-12 -4,-12 -9,6 3,12 -10,-1 -21,7 -8,20 -31,24 -4,-2 2,-11 8,-13 1,-7 -4,-3 -11,16 -30,21 -14,-5 -8,-10 -12,2 -13,10 -6,1 -4,-5 -1,19 15,16 1,7 -18,12 0,-20 -7,-1 -9,17 -9,3 -10,51 -6,6 1,13 2,3 17,-14 10,3 -3,27 5,16 1,21 -3,13 12,43 25,6|5866,422 -5,-4 0,5 6,13 27,26 12,5 45,51 10,6 5,10 -3,8 12,25 2,-12 7,-30 -16,-9 -8,-13 -21,-7 0,-8 -17,-25 -15,-8 -8,-11 -33,-22|6125,581 17,-1 5,-4 -2,-4 13,5 -2,-13 -5,-8 -11,-7 -1,-8 -36,-15 -5,-4 -1,3 8,59 -10,6 1,3 5,2 24,-14|6157,453 -7,0 -7,13 -15,8 -7,11 3,13 19,6 -2,21 7,17 15,8 13,-4 2,-7 -20,-46 -1,-13 9,-16 -9,-11|6229,567 18,2 4,-8 0,-22 7,-7 5,-17 -6,-1 0,-5 -8,9 2,-12 0,-4 -12,6 -2,36 -4,4 -11,-2 -7,28 4,2 10,-9|6262,626 4,-10 11,-6 -4,-12 2,-18 6,-14 -2,-4 8,-8 -15,2 -10,1 -10,10 -6,11 4,10 -6,1 -10,12 -12,7 -7,20 47,-2|6035,674 11,1 10,-6 4,3 17,-18 -3,-7 3,-15 -7,-17 -12,-3 -18,25 -6,20 -11,13 -6,1 3,5 15,-2|6300,466 10,-2 0,-8 5,-8 1,-6 -9,-12 11,-6 5,-14 -1,-18 7,-8 0,-22 -7,-11 -12,-8 0,-28 -19,52 -7,-4 -15,-29 10,-11 5,-12 -1,-12 -10,-16 -9,-1 -2,21 -13,-10 -38,19 -7,8 -5,26 11,24 -12,13 -15,8 -9,-3 -5,-18 -10,6 -4,9 -6,-8 -7,-1 -2,10 -9,2 -7,-6 -17,-35 -6,-1 -6,8 1,6 6,8 5,23 10,10 29,7 9,16 12,5 5,6 12,-4 9,-9 1,-13 -6,-6 20,7 12,20 11,-4 6,2 6,21 14,-6 4,8 14,0 2,6 -6,26 3,5 20,-12 6,-10|6169,472 -3,2 3,24 16,26 17,40 -2,-44 -15,-14 -16,-34|6058,304 13,-6 -6,-4 -4,3 -14,-2 -3,3 8,7 6,-1|6005,608 6,3 5,-10 -11,-1 -7,3 -5,7 2,6 10,-8|6230,489 -12,-7 -21,-1 -6,10 4,5 14,11 8,1 12,-7 1,-12|6013,263 -3,-5 -4,3 -12,-8 -3,4 17,10 5,-4|6105,321 -7,0 -8,10 6,3 7,3 13,-7 -11,-9|6284,496 -9,10 5,13 3,3 1,-2 0,-24|6096,677 10,-4 -4,-11 -10,4 1,12 3,-1|6105,618 -4,-13 -5,12 3,5 1,8 7,3 -2,-15|6164,643 4,-8 -20,18 4,3 12,-13|6186,614 16,-16 0,-10 -28,23 -16,-15 5,24 -1,9 16,-7 8,-8|6218,682 -9,-5 -6,3 5,21 3,3 10,-10 -3,-12|6102,750 -3,-17 -3,3 -4,16 10,-2","PRK":"6419,1931 -10,-13 -7,-3 -47,-1 -22,-18 -1,-7 -13,5 -13,-7 -4,6 -14,6 -20,-13 -2,6 -17,5 11,7 -25,2 9,6 0,5 9,11 25,6 -20,6 12,24 -2,12 -29,12 -7,-7 -4,8 -11,6 2,10 26,18 41,20 13,2 25,23 6,14 6,4 9,3 8,-5 6,-7 48,-8 7,11 -11,13 -1,6 44,3 14,9 6,10 19,1 10,28 17,-5 0,-8 13,-8 9,-14 -11,0 -11,-6 -24,-23 -4,-6 4,-15 -3,-22 -18,-7 -12,-11 -20,-9 -9,-9 -28,-7 -20,-11 -2,-20 -5,0 -1,-9 19,-6 30,-23","MNG":"4600,2400 1177,0 18,-16 17,9 26,0 30,-10 20,16 37,0 13,-11 16,-5 32,-25 9,-15 -2,-9 -26,-3 -25,7 -6,-3 -32,-2 -17,-7 -15,3 -5,-11 -24,1 -15,-5 -15,-16 -3,-11 -26,-14 -56,-3 -24,-21 -25,-12 -44,7 -14,9 -26,0 -7,-4 -18,-31 22,-21 5,-11 -20,-11 -27,-8 -30,-28 -53,-17 -58,0 -70,-8 -79,-27 -11,-7 -24,3 0,11 -39,-6 -32,12 -46,8 -33,19 -76,7 -26,-6 -113,11 -41,-3 -4,10 -22,18 -17,34 -10,4 1,12 -15,-1 -16,5 -60,29 -76,6","MYS":"5006,322 3,12 4,0 4,-6 21,-5 6,-11 9,0 1,-14 -5,-9 7,-7 7,8 15,5 6,-6 10,2 11,21 12,-3 10,-16 28,-23 16,-27 3,-23 -6,-32 4,-25 2,-21 17,-13 20,-43 3,-15 -5,-3 -10,13 1,-8 -15,0 -11,-7 -6,11 -32,16 -71,51 3,7 -3,12 -29,35 4,3 -9,18 0,14 -13,46 -1,20 -11,23|5879,209 -24,8 -63,0 -8,-7 -5,-13 -1,-25 -5,-20 -11,-1 -6,-6 -2,-13 5,-6 -20,-13 3,-14 -15,-26 -32,-1 -14,-10 -31,10 -3,6 -23,0 -15,-6 -5,-15 -16,-7 -33,3 -30,-10 -9,7 -33,31 -6,14 5,6 11,-13 25,-2 43,-16 -9,8 11,29 -3,12 2,3 10,-3 0,13 14,11 63,15 47,54 5,17 7,-3 8,-13 17,-11 9,18 -5,16 14,9 4,-25 11,-2 -9,27 12,2 9,8 1,5 -6,3 -2,8 9,9 7,-3 7,4 13,25 18,20 14,23 3,-8 -3,-11 7,3 10,15 7,-2 2,-12 17,-10 0,-24 -7,-6 25,9 6,-10 -9,-4 2,-4 19,5 8,-4 4,-6 33,-12 -1,-8 -5,-5 -23,-7 -21,1 -4,-8 19,-16 -1,-6 -27,-6 -15,4 -6,-8|5570,121 -4,1 -1,15 3,1 2,-17","LAO":"5106,1119 23,-24 4,-11 8,6 6,-6 -4,-21 12,-18 27,-10 23,12 24,-15 -11,-10 13,-3 4,-9 7,0 4,-9 -17,-20 -27,3 1,-10 -8,-9 41,-25 21,-7 -3,-10 4,-6 15,-9 12,-21 40,-39 2,-15 6,-8 10,1 4,-8 23,-16 0,-4 -12,-8 25,-27 -9,-14 2,-14 -5,-7 -6,2 -9,-9 -15,-5 -16,13 -7,-6 -7,1 -3,-5 -9,-2 7,-15 -3,-6 -8,0 -18,12 -10,-3 -8,11 8,5 8,9 2,17 -2,16 7,20 -12,8 0,8 -18,9 -11,15 -4,21 4,21 -4,8 -16,12 -24,31 -33,4 -11,-19 -20,-10 -5,7 -23,13 -16,-9 -5,-7 -26,-20 -13,4 12,28 -5,15 12,27 -3,28 -13,4 -17,-6 -10,7 -1,6 7,19 -11,12 -10,-6 3,16 7,11 15,3 -5,3 9,17 22,15 5,-18 15,2 8,-4 5,3 -4,5 1,25 -11,22 11,12 5,-6 9,3 5,-3","JPN":"6917,1891 -6,0 5,7 -4,2 3,8 10,8 -2,-12 6,-1 -4,-8 -8,-4|6548,1520 -4,-1 0,3 8,19 1,-9 -5,-12|6469,1718 -1,-3 -5,4 3,11 7,4 1,-7 -5,-9|7191,2206 45,-10 33,20 -13,-23 1,-10 10,-18 25,4 -17,-10 -29,-9 -36,-1 -11,-5 -27,-23 -10,-21 -69,29 -23,-2 -21,-10 -14,11 -11,0 -7,-6 -1,-7 10,-8 11,-1 21,-16 -4,-2 -21,3 -14,-15 -15,-4 -4,7 5,17 -2,7 -11,11 -1,8 4,10 27,16 2,5 -4,12 37,-6 12,5 1,18 12,19 6,23 1,12 -10,22 4,12 14,5 47,-42 47,-27|6559,1680 9,-1 11,4 6,-3 0,-5 -8,-11 18,-1 -3,-7 8,-10 -17,-23 -16,-53 -13,2 1,-9 -21,-12 6,12 -5,16 5,5 -7,2 -5,-8 -1,-8 5,-7 -3,-4 -19,6 -3,5 8,3 1,7 -7,8 1,10 0,7 10,6 12,20 -7,2 2,9 -8,13 -7,4 -6,-4 3,-12 7,0 1,-8 -14,4 -15,-10 3,7 -7,8 0,9 7,-8 9,-2 -5,8 -16,11 2,5 11,-1 -1,6 27,10 6,10 12,4 12,-2 11,-14|6718,1713 14,-2 2,-19 3,-1 -18,-11 -10,-18 -11,10 -16,4 -18,-8 -15,-26 -9,-4 -8,0 3,7 -10,1 -4,7 5,10 -6,4 1,5 -19,-5 30,17 7,16 8,5 13,-8 19,4 1,11 17,5 21,-4|7061,2069 12,1 -2,-34 19,-21 10,-25 -1,-19 -4,-15 -12,-7 -6,-11 -4,-18 -18,-3 -7,-10 2,-51 -13,-19 -8,-25 15,-26 -12,-3 -9,-7 -5,-17 -22,-14 -6,3 1,17 14,14 -6,4 -7,0 -9,-13 4,-7 -3,-6 -10,8 -11,-1 -6,-6 -3,-16 -9,-11 -7,4 2,14 5,2 -9,5 -7,-2 -20,-24 -32,3 -24,-4 11,6 0,4 -12,-1 -4,4 -2,-7 -1,17 -5,1 -5,-4 -8,-15 17,-12 -1,-6 -26,-7 -21,-31 -11,-4 -12,4 -17,22 -1,14 10,7 6,10 -19,1 -23,7 -19,-4 -12,-9 -59,-13 -23,3 -9,-24 -20,11 -25,-6 -8,4 -8,-2 -2,14 4,4 20,4 45,30 22,20 11,5 17,2 6,-5 30,2 60,12 4,-1 -1,-6 4,-4 24,1 15,11 -5,11 3,7 32,31 1,23 6,9 24,7 1,-4 -22,-16 5,-5 1,-9 11,-4 14,10 40,13 16,13 12,18 26,15 6,18 14,19 13,37 -3,12 -13,3 8,5 6,12 -5,14 2,7 16,8 5,19 12,-1 6,-19 10,6 9,-3 5,5 1,11 -22,-3 0,6 7,12 14,-6|6413,1333 -20,-11 2,-6 -8,-11 -5,3 4,14 10,6 -1,7 10,-2 8,11 4,-3 -4,-8|6473,1410 -5,-4 -10,7 21,10 5,3 2,-4 -13,-12","IDN":"4874,73 23,-24 -6,-21 -7,2 -4,12 -10,5 -16,24 8,0 6,6 6,-4|4958,-89 -14,6 -14,23 4,12 9,2 5,-7 15,-28 1,-6 -6,-2|5302,-83 16,-40 23,-6 -10,-16 2,-9 -33,13 -5,9 2,7 -7,10 -5,8 -20,1 -8,4 0,3 12,8 2,10 8,5 6,-11 1,10 5,2 8,-2 3,-6|5416,184 -11,1 7,6 -8,2 -4,6 12,12 8,-12 -4,-15|5410,-150 -7,-11 -10,7 -2,-4 -10,-2 -1,7 -2,7 5,18 9,1 19,-8 4,-7 -5,-8|6769,-33 26,-3 24,-19 -13,-6 -10,2 -9,18 -5,-3 -10,6 -3,5|6774,-80 67,-8 4,-2 -14,-4 -20,-1 -37,12 0,3|6541,0 23,-8 3,-7 -6,-4 -11,1 -16,14 -2,-3 10,-8 3,-6 -7,-1 -3,7 -8,-3 -2,5 -13,3 6,6 23,4|6423,103 -8,-1 -4,13 5,8 12,7 6,-6 -3,-13 -8,-8|6408,-83 -30,-3 -8,7 3,6 9,6 13,-5 13,-11|6303,-123 -4,2 -5,19 6,1 3,-22|6301,-89 13,-4 -42,-4 -3,5 3,2 29,1|6248,-85 9,0 9,-6 0,-3 -9,0 -36,-6 -5,7 5,10 27,-2|6550,-66 -8,0 -9,17 12,5 7,-2 -2,-20|4825,261 17,3 35,-4 18,-16 5,-11 12,-12 3,-16 72,-46 39,-50 18,-12 -3,15 11,1 13,-12 9,-16 15,-4 16,-13 7,-18 8,-8 27,-9 6,-8 -3,-4 -23,-10 18,3 22,12 7,-2 15,-22 -18,-12 -1,-8 6,-5 -4,-6 5,-9 9,-6 24,-9 8,1 8,-39 14,-11 2,-7 -10,-12 1,-9 16,11 21,0 9,-6 23,-30 1,-6 -11,-20 4,-11 -2,-8 -174,0 -14,20 -27,22 -14,22 -18,19 -5,10 1,10 -19,32 -9,24 -22,25 -10,18 -25,16 -18,57 -10,18 -45,25 -5,24 -11,7 -21,30 -8,6 -18,6 -47,47 -15,26 4,16 23,-1 20,-14 18,-4|6245,50 -24,-26 -33,-9 -25,1 -13,9 -99,-3 -22,4 -14,-6 -11,-18 -2,-24 10,-21 14,-9 7,-17 19,-1 6,3 21,26 8,-5 12,-1 15,9 30,0 -3,5 17,4 11,-3 3,-7 -3,-11 -8,0 -8,6 -8,-1 -32,-33 -20,-7 -10,-10 -15,1 11,-14 9,-4 16,-25 11,-8 5,-15 -4,-4 -3,-17 18,-19 -60,1 -25,21 -1,8 8,12 0,14 -3,10 -6,2 -11,-1 -20,-14 9,-38 -4,-15 -37,0 -7,13 -1,11 -5,3 -18,-4 -7,7 -2,12 2,12 -4,10 16,12 4,17 7,11 2,34 7,17 11,11 6,-9 -6,39 6,3 -1,13 22,37 8,-7 9,1 13,20 11,3 16,-4 10,-9 42,-2 20,-9 11,5 39,-5 22,9 35,34 9,-3 4,-7 -17,-25|5482,101 -5,-6 6,-14 42,-38 30,10 35,-2 14,6 5,15 15,6 23,0 3,-6 31,-10 14,10 24,3 7,-2 16,26 -3,14 20,13 -5,6 2,13 6,6 11,1 5,20 1,25 5,13 9,7 8,-2 11,3 9,-3 5,4 29,-2 24,-8 -6,-5 16,-20 -8,-2 -5,4 -4,-5 -19,0 14,-10 1,-11 13,-7 1,-5 -4,-2 7,-2 -3,-3 7,-4 14,-21 -1,-5 -13,-10 15,-16 45,-36 -4,-5 -18,-3 -17,3 -14,11 2,-11 -11,-8 -11,-24 -3,-28 5,-23 -16,-7 -16,-15 -6,2 -3,7 1,-14 -24,-23 7,0 0,-14 -5,-4 10,-3 1,-11 -1,-5 -10,-2 -1,-2 4,1 -3,-16 -8,-4 5,-7 -15,-24 -45,-20 -22,0 -5,31 -4,-5 -5,2 0,10 -5,-6 -8,4 -6,-6 -13,-3 -3,2 -1,11 -14,-2 -15,15 -3,-12 -11,-7 -8,-4 -16,4 -21,-12 -2,25 -6,9 -4,-5 -13,2 -22,-7 -5,4 4,5 -10,-6 -6,6 -16,-3 -8,48 -7,7 4,17 -3,12 -10,13 -26,11 6,8 -13,12 7,22 -16,16 -1,28 2,11 9,6 -6,-1 3,13 15,21 13,5|6387,42 7,0 4,10 10,6 3,12 16,8 8,-2 0,-21 -20,-11 -2,-7 17,-10 5,-9 10,-7 -46,13 -5,-9 5,-27 14,-25 8,-8 -19,10 -17,23 0,26 -8,17 3,11 -9,15 11,35 20,18 -8,-18 7,-7 0,-18 -18,-16 4,-9|6488,-143 11,-6 20,0 10,-8 5,-13 9,-9 -3,-14 -48,27 -16,0 -3,-7 -25,7 -2,4 -9,-3 -5,-7 -9,0 -16,14 -12,-17 -1,14 16,18 40,2 9,-6 15,8 14,-4|6343,-154 18,-16 1,-12 -28,-9 -25,12 -6,8 -2,12 3,4 39,1|7049,-131 0,-69 -314,0 9,3 -31,0 -6,7 -8,-1 -13,12 -2,14 8,12 -4,1 -4,-5 -1,-11 -7,-3 -1,-10 -10,-19 -22,0 -5,15 5,7 -5,13 -21,16 -14,3 -4,7 13,5 24,-5 16,15 8,2 25,-9 3,8 7,3 0,5 -6,0 7,10 -48,-9 -33,2 -14,12 -5,22 -31,8 -6,-2 -9,3 10,11 3,15 27,8 16,12 14,5 23,-3 31,-15 25,-1 7,-5 -2,-8 9,-18 -8,-18 5,-29 13,-27 1,13 7,2 4,-20 7,2 4,-17 17,-6 11,1 19,17 8,13 11,8 7,15 35,9 5,4 -3,9 34,18 42,-16 58,-27 41,-5 6,-8 12,-1|5085,104 4,-7 -3,-8 -6,-3 -7,2 -2,13 11,5 3,-2|5121,50 -2,-2 -5,6 -1,16 9,-8 -1,-12|5125,73 0,-6 -21,8 -2,6 23,-8|5151,37 -24,5 -4,2 2,5 2,8 23,-14 1,-6|5158,44 -4,-2 -18,10 0,6 4,0 10,-5 8,-9|5229,61 4,-9 -3,-9 -5,0 -4,5 1,5 -9,-2 0,4 16,6|5239,-9 3,2 8,-7 -4,-2 -11,6 -7,-2 -6,3 5,10 12,-10|6378,-16 6,-7 -4,-8 14,-9 -6,-4 -7,6 -6,-2 -2,8 -8,9 1,6 7,-3 5,4|6414,-184 -15,-5 -3,4 17,9 3,0 -2,-8|6341,202 -5,-1 5,12 -5,8 5,6 5,-12 -5,-13|6518,-85 3,-14 -9,-3 -18,3 -7,6 31,8|5021,-159 2,-7 -6,5 -8,20 3,2 11,-11 -2,-9|4992,-117 -12,4 -2,10 6,0 8,-14|4923,-27 -8,0 6,16 -5,11 5,-1 6,-12 -4,-14|4823,118 -33,15 -4,8 3,2 6,1 26,-18 2,-8|6161,-59 1,-10 10,7 5,-5 -5,-8 -8,3 -3,-8 -5,2 3,3 -1,10 -14,-14 -4,7 5,13 16,0|5815,-193 -12,-7 -2,15 5,18 7,4 2,-30|6545,-39 -3,-4 -22,-3 7,5 18,2","IND":"4600,1343 4,3 -4,10 4,9 -4,7 0,15 27,7 7,5 1,8 21,13 7,11 25,5 43,30 7,-7 31,-7 7,8 26,12 10,-10 6,0 -12,-8 1,-8 15,7 7,-15 -15,-17 5,-3 11,5 9,-5 15,0 12,-7 1,-14 -23,-18 11,-23 -7,1 -11,10 -27,-4 -54,-33 -4,-13 5,-15 -10,-17 -18,-19 -1,-5 7,-9 -29,-58 -40,9 5,-19 -3,-27 -3,-5 -7,0 -4,-16 4,-24 -6,-3 -4,-9 -14,7 -5,-8 -4,35 -7,12 -6,38 -12,0 0,35 5,1 6,24 13,1 -24,13|4695,342 -4,-5 -8,14 1,8 9,1 4,-11 -2,-7|4625,528 -7,-1 1,13 7,5 3,-10 -4,-7|4636,577 -9,17 7,16 5,1 -3,7 1,21 9,35 7,3 -2,-10 3,-4 -10,-16 4,-4 2,-16 -7,-5 0,-13 -6,-9 3,-6 -4,-17","CHN":"6093,1575 -26,7 -6,8 12,-2 20,-13|6115,1498 -14,3 -2,6 15,-4 1,-5|5991,1273 -6,-1 0,8 4,3 2,-10|5519,1055 7,-1 -1,-6 -4,2 -8,1 6,4|6063,1404 -6,-1 3,7 3,-6|5678,1140 -7,3 2,2 5,-5|5640,1080 -4,5 3,4 4,-1 -3,-8|5632,1082 -6,-1 2,3 4,2 0,-4|5399,1075 -11,8 -20,-3 -20,16 -15,3 -5,26 11,14 -12,6 -13,-2 -7,5 -15,-2 -15,8 -13,13 -21,-10 -3,-11 -6,-5 -15,-6 -12,5 -10,-13 -16,12 -6,-10 -10,9 -15,-15 -27,15 -17,-19 -5,3 -9,-3 -7,5 -9,-11 11,-22 -1,-25 4,-4 -4,-4 -9,4 -15,-2 -8,28 -24,-14 -23,0 -2,9 -8,5 -1,13 -37,7 8,17 2,16 6,7 -8,7 -24,5 -1,21 -8,14 8,11 -31,0 -33,-10 7,15 -2,8 -6,6 0,7 2,7 8,5 -1,8 5,11 9,2 7,14 10,0 6,10 10,4 -5,11 6,5 3,26 -5,44 -9,4 -8,-6 -10,30 -22,18 -6,1 -11,-15 -12,7 -15,0 -9,5 -11,-5 -5,3 15,17 -7,15 -15,-7 -1,8 12,8 -6,0 -10,10 -26,-12 -7,-8 -31,7 -7,7 -43,-30 -25,-5 -7,-11 -21,-13 -1,-8 -7,-5 -27,-7 0,866 76,-6 60,-29 16,-5 15,1 -1,-12 10,-4 17,-34 22,-18 4,-10 41,3 113,-11 26,6 76,-7 33,-19 46,-8 32,-12 39,6 0,-11 24,-3 11,7 79,27 70,8 58,0 53,17 30,28 27,8 20,11 -5,11 -22,21 11,23 14,12 26,0 14,-9 44,-7 25,12 24,21 56,3 26,14 3,11 15,16 15,5 24,-1 5,11 15,-3 17,7 32,2 6,3 25,-7 26,3 2,9 -9,15 -32,25 -16,5 -13,11 -37,0 -20,-16 -30,10 -26,0 -17,-9 -18,16 761,0 12,-15 39,-1 35,2 11,11 11,3 83,0 9,-14 -8,-10 -22,-11 2,-9 -17,-31 0,-13 -17,-18 -4,-14 -13,-5 -3,-18 -9,-6 -54,15 -21,-17 -23,-7 14,-38 -4,-19 3,-18 -9,-22 -32,-9 8,-5 -3,-4 -11,7 -3,11 -17,5 -10,-28 -19,-1 -6,-10 -14,-9 -44,-3 1,-6 11,-13 -7,-11 -48,8 -11,11 -11,-2 -7,-4 -6,-14 -25,-23 -13,-2 -41,-20 -26,-18 -6,-9 -8,-4 -22,2 -4,-5 -37,-9 -25,-12 -18,-15 -15,-3 -1,-7 -25,-6 -3,9 29,9 -3,6 10,8 -27,0 -1,8 13,5 0,10 14,6 23,27 -6,9 -14,8 -1,7 -6,-7 -27,3 -20,-16 -15,-17 -44,-17 -11,-7 -8,-18 -12,-11 -18,0 -16,-6 -13,8 -13,-4 -11,-22 5,-14 18,-12 39,-3 7,-4 7,-17 -4,-3 -2,-15 8,-7 17,-4 15,2 6,5 0,5 22,13 -3,3 25,8 44,-19 16,-1 5,4 14,-6 16,0 -4,-4 0,-7 -7,-6 4,-6 -9,-5 -9,6 -11,0 -44,-17 -12,1 4,-10 -9,-1 -4,-14 -12,-4 -4,8 -7,-1 -4,-4 9,-7 -43,-34 -13,-23 2,-5 8,1 45,-24 12,-32 18,-31 0,-18 24,-12 5,-13 20,-13 1,-10 -5,0 -20,8 -19,1 -9,8 -14,3 -24,-8 8,-2 15,6 11,-2 3,-8 44,-25 9,-13 2,-7 -23,-6 -21,-12 -9,-10 -19,1 -12,-7 15,3 7,-8 31,8 21,-16 20,-5 -29,-20 19,7 4,-6 -2,-18 -10,6 -9,-1 -5,-5 12,-9 -7,-1 6,-4 -9,-11 7,-17 -5,1 -12,-5 -3,6 -4,-1 -9,-14 -11,-2 5,-5 -13,-16 1,-8 -16,-16 -12,-23 -8,-1 -3,11 -5,-6 -7,3 15,-22 -21,-14 -16,3 10,-9 14,3 -4,-20 4,-10 -22,3 0,-5 5,-6 -15,-2 -4,-14 -13,-4 4,-5 -3,-6 -18,-2 -11,2 -4,-7 -8,0 2,-4 7,-1 2,-7 -11,-11 -5,0 -6,-9 -8,0 -5,-13 -3,7 -11,-7 -9,3 -2,-9 -12,-5 4,-4 -8,-5 -3,-12 -11,2 -20,-9 -11,3 -7,-7 -15,5 -17,-10 -6,0 -4,7 -5,-12 -11,4 -16,-4 -10,4 -10,13 0,13 -5,-1 -4,-8 -5,-1 11,-16 0,-19 -21,-7 -3,6 -6,-15 -8,2 -11,-8 -11,10 2,-9 -5,-3 -18,5 -3,-6 -5,0 -9,-8 -14,-4 -15,2 -1,-5 -11,-2 -11,-8 -5,1 -2,5 -2,-8 -11,-12 1,-4 9,-1 -2,-8 10,-8 -9,-11 -11,-2 -12,5 4,4 -5,4 -10,20 1,11 5,10 7,2 1,5 -13,2 -6,9 -1,-8 -20,-6 -3,1 1,8 -16,2 -8,7 -1,6 -6,0 1,-13 -9,3 -4,-7 -13,-3|5545,1000 6,-17 -10,-5 -9,-13 -9,-28 -21,-12 -1,-4 -10,-1 -6,-7 -9,-2 -41,16 -1,10 -1,28 31,23 -5,0 4,6 48,9 18,-4 4,8 12,-7|5701,1126 8,2 7,-6 -3,-7 -16,3 -2,3 6,5|5700,1111 -7,0 1,3 8,3 -2,-6","KHM":"5376,735 -10,-29 14,-34 -6,-20 3,-30 -7,-9 -9,2 -14,-11 -26,-7 -1,-13 -20,4 -7,-6 0,-17 15,-13 0,-12 -15,3 -5,6 -18,-1 -4,-6 -14,4 0,-11 -10,-8 -14,-1 -7,-5 -8,6 -19,6 -11,-8 -4,3 -2,5 7,5 2,7 -9,12 -9,-11 -10,0 -2,27 -19,32 1,16 -13,12 -2,18 -7,13 0,13 11,2 25,34 25,8 22,-3 40,3 9,-3 4,-7 7,6 8,-12 10,3 18,-12 8,0 3,6 -7,15 9,2 3,5 7,-1 7,6 16,-13 6,0 18,14 6,-2 5,7","MMR":"5006,1016 -11,5 -9,-5 -13,2 1,-10 -7,-4 -13,1 -8,-16 -27,-5 -18,3 -10,-14 -1,-17 -5,-9 2,-18 -18,-3 4,-8 9,-3 5,-18 -2,-7 37,-41 11,-32 9,4 2,-3 -3,-9 -11,-7 -2,-34 -18,-8 0,-11 19,-31 18,-15 10,-17 -1,-34 5,-15 9,-10 11,-38 -22,-34 -21,-22 -3,-23 -7,-8 -5,32 11,15 3,31 7,6 -4,3 -8,-2 3,24 -5,1 4,5 -5,41 -17,29 0,10 -2,2 -3,-17 -2,4 0,22 -10,25 6,0 -10,10 -5,51 -7,7 3,22 4,5 -17,-2 -9,29 -18,15 3,-18 -7,-17 -16,-10 -13,13 7,-16 -28,-14 -4,-9 -15,-13 -4,2 2,17 -8,-14 -12,0 -2,18 -3,-7 -9,-7 2,31 -2,-9 -11,-12 -11,-4 3,25 14,39 1,13 -7,32 -13,27 3,0 -8,8 -2,19 -5,-7 0,-12 -12,6 -10,17 4,2 12,-8 9,10 -20,17 5,7 -6,-1 -17,9 -4,-2 2,-7 -3,-2 -7,11 5,5 -4,0 2,10 -9,-11 -4,3 4,6 -1,4 -8,7 1,-13 -17,21 -10,29 8,7 13,-8 -1,35 5,8 14,-7 4,9 6,3 -4,24 4,16 10,2 2,22 -4,27 40,-9 29,58 -7,9 1,5 18,19 10,17 -5,15 4,13 54,33 27,4 11,-10 7,-1 -11,23 23,18 -1,14 14,15 25,-19 10,-30 8,6 9,-4 5,-44 -3,-26 -6,-5 5,-11 -10,-4 -6,-10 -10,0 -7,-14 -9,-2 -5,-11 1,-8 -8,-5 -2,-14 6,-6 2,-8 -7,-15 33,10 31,0 -8,-11 8,-14 1,-21 24,-5 8,-7 -6,-7 -9,-35 36,-5 1,-13 14,-15 19,1 12,9 15,4 -3,-14 -16,-7 -11,-16 -1,-4 5,-3 -19,-6 -6,-21|4724,797 -3,-5 -2,8 8,8 3,2 1,-3 -7,-10","BRN":"5757,245 9,-26 -4,-2 -7,3 -4,15 0,10 6,0|5751,245 -14,-9 5,-16 -6,-15 -6,-4 -9,12 -5,0 -5,11 -8,6 18,3 29,18 2,0 -1,-6","BTN":"4600,1372 4,-7 -4,-11 4,-8 -4,-3","BGD":"4600,1258 24,-13 -13,-1 -6,-24 -5,-1 0,-35 12,0 6,-38 5,-9 9,-72 -4,-2 -11,9 -7,-4 5,-28 -12,19 -3,26"}};
+const U=0.02;
+const decRings=s=>s.split("|").map(r=>{const t=r.split(" ");let [x,y]=t[0].split(",").map(Number);const pts=[[x*U,y*U]];for(let i=1;i<t.length;i++){const [dx,dy]=t[i].split(",").map(Number);x+=dx;y+=dy;pts.push([x*U,y*U])}return pts});
+const CTRY={};for(const [k,v] of Object.entries(GEO.c))CTRY[k]=decRings(v);
+const MW=960;
+function proj(lon0,lon1,lat0,lat1){const kx=MW/(lon1-lon0),ky=kx/Math.cos((lat0+lat1)/2*Math.PI/180);const f=(lo,la)=>[(lo-lon0)*kx,(lat1-la)*ky];f.W=MW;f.H=Math.round((lat1-lat0)*ky);f.ky=ky;f.b=[lon0,lon1,lat0,lat1];f.inside=(lo,la,m=0)=>lo>=lon0+m&&lo<=lon1-m&&la>=lat0+m&&la<=lat1-m;return f}
+const CAPS=new Set(["Beijing","Taipei","Seoul","Pyongyang","Tokyo","Manila","Hanoi","Kuala Lumpur","Bangkok","Ulaanbaatar"]);
+const FOCI={
+ region:{name:"Region",P:proj(95,150,-3,46),grid:10,lab:13,
+  labels:[["CHINA",104,33,17],["MONGOLIA",104,45.2,11],["RUSSIA",133,47,11],["JAPAN",140.5,38.6,12],["MYANMAR",96.6,21.8,10],["THAILAND",101,16,10],["VIETNAM",107.6,13.2,10],["PHILIPPINES",125.4,11.4,10],["INDONESIA",113.5,-1.4,11],["MALAYSIA",113.6,2.4,10]],
+  seas:[["South China Sea",114,14],["East China Sea",125.2,29],["Philippine Sea",134,19],["Sea of Japan",134.5,40.5,11],["Yellow Sea",123.3,35.4,11],["Pacific Ocean",143,30]],
+  cities:[["Beijing",116.4,39.9],["Shanghai",121.47,31.23],["Guangzhou",113.26,23.13,"l"],["Hong Kong",114.17,22.3,"b"],["Taipei",121.56,25.03],["Seoul",126.98,37.57],["Pyongyang",125.75,39.03,"l"],["Tokyo",139.69,35.69],["Manila",120.98,14.6,"l"],["Hanoi",105.85,21.03,"l"],["Ho Chi Minh City",106.7,10.78,"l"],["Naha",127.68,26.21],["Vladivostok",131.9,43.1],["Kuala Lumpur",101.69,3.14,"l"],["Bangkok",100.5,13.75,"l"],["Ulaanbaatar",106.9,47.9],["Guam (US)",144.8,13.45]]},
+ taiwan:{name:"Taiwan Strait",P:proj(116,126,20.5,28),grid:1,lab:14,
+  labels:[["TAIWAN",121.05,23.65,14],["CHINA",117.4,26.6,15],["FUJIAN",118.2,25.7,11]],
+  seas:[["Taiwan Strait",119.55,23.7],["Philippine Sea",124.2,22.4],["East China Sea",123.4,27.3],["Bashi Channel",121,21.2,11]],
+  cities:[["Taipei",121.56,25.03],["Kaohsiung",120.31,22.63,"l"],["Taichung",120.68,24.15,"l"],["Hualien",121.6,23.98],["Fuzhou",119.3,26.08,"l"],["Xiamen",118.09,24.48,"l"],["Pingtan",119.79,25.5,"l"],["Shantou",116.68,23.35],["Yonaguni (JP)",123.0,24.47],["Ishigaki (JP)",124.16,24.34]]},
+ scs:{name:"South China Sea",P:proj(103,124,2,22),grid:2,lab:13,
+  labels:[["VIETNAM",108.2,14.1,12],["PHILIPPINES",121.35,16.9,12],["MALAYSIA",113.3,2.7,11],["CHINA",111.5,21.6,12],["CAMBODIA",104.6,12.7,10]],
+  seas:[["South China Sea",113.2,15.2],["Sulu Sea",120.5,8.4,11],["Gulf of Tonkin",107.6,20.0,10],["Spratly Islands",113.6,8.2,11],["Paracel Islands",111.6,17.6,11]],
+  cities:[["Hong Kong",114.17,22.3],["Sanya",109.51,18.25,"l"],["Manila",120.98,14.6],["Da Nang",108.2,16.05,"l"],["Ho Chi Minh City",106.7,10.78,"l"],["Puerto Princesa",118.74,9.74,"r"],["Kota Kinabalu",116.07,5.98,"r"],["Hanoi",105.85,21.03,"l"],["Subic Bay",120.27,14.8,"l"]]},
+ ecs:{name:"Japan & Koreas",P:proj(118,146,24,45),grid:4,lab:13,
+  labels:[["CHINA",119.8,33.6,13],["JAPAN",138.4,36.6,13],["S. KOREA",128.1,36.4,11],["N. KOREA",126.9,40.2,11],["RUSSIA",134,44.5,11]],
+  seas:[["East China Sea",125,29.5],["Sea of Japan",134.5,40],["Yellow Sea",123.4,35.4],["Philippine Sea",134.5,27],["Pacific Ocean",142.4,31.5]],
+  cities:[["Shanghai",121.47,31.23,"l"],["Seoul",126.98,37.57],["Pyongyang",125.75,39.03,"l"],["Tokyo",139.69,35.69],["Osaka",135.5,34.69,"b"],["Naha",127.68,26.21],["Busan",129.08,35.18],["Dalian",121.6,38.91,"l"],["Qingdao",120.38,36.07,"l"],["Vladivostok",131.9,43.1],["Taipei",121.56,25.03,"l"],["Fukuoka",130.4,33.59,"b"]]}
+};
+const MONO="JetBrains Mono,monospace",SANS="Inter Tight,Arial,sans-serif";
+const pathOf=(P,rings,close=true)=>{let o="";for(const r of rings){let last=null,q=[];for(const p of r){const [x,y]=P(p[0],p[1]);const t=[Math.round(x),Math.round(y)];if(!last||t[0]!==last[0]||t[1]!==last[1]){q.push(t);last=t}}if(q.length<2)continue;o+="M"+q.map(t=>t[0]+" "+t[1]).join(" ")+(close?"Z":"")}return o};
+const ALLKEYS=Object.keys(CTRY);
+let MAPD=null;
+/* claims layer: who holds which features (defaults; the daily briefing can override via mapdata/current.features) */
+const HOLD={china:["China","#e0524d"],taiwan:["Taiwan","#4cc3ad"],philippines:["Philippines","#4f86f7"],vietnam:["Vietnam","#ffcf5c"],malaysia:["Malaysia","#3ecf8e"],japan:["Japan","#e6ebe8"],contested:["Contested","#ff9f1c"]};
+const FEAT_DEF=[
+ {name:"Scarborough Shoal",lat:15.15,lon:117.76,holder:"china",note:"China controls since 2012; Philippines claims",big:1},
+ {name:"Second Thomas Shoal",lat:9.73,lon:115.87,holder:"philippines",note:"Philippine outpost on a grounded ship; resupply standoffs",big:1},
+ {name:"Sabina Shoal",lat:9.75,lon:116.47,holder:"contested",note:"Coast-guard standoffs"},
+ {name:"Mischief Reef",lat:9.9,lon:115.53,holder:"china",note:"Chinese artificial island, military base"},
+ {name:"Fiery Cross Reef",lat:9.55,lon:112.89,holder:"china",note:"Chinese artificial island with runway"},
+ {name:"Subi Reef",lat:10.92,lon:114.08,holder:"china",note:"Chinese artificial island with runway"},
+ {name:"Thitu (Pag-asa)",lat:11.05,lon:114.28,holder:"philippines",note:"Philippine-held island with a town"},
+ {name:"Itu Aba (Taiping)",lat:10.38,lon:114.36,holder:"taiwan",note:"Largest natural Spratly island"},
+ {name:"Spratly Island",lat:8.64,lon:111.92,holder:"vietnam",note:"Vietnam's main Spratly outpost"},
+ {name:"Swallow Reef",lat:7.37,lon:113.84,holder:"malaysia",note:"Malaysian-held reef with airstrip"},
+ {name:"Woody Island",lat:16.83,lon:112.34,holder:"china",note:"China's Paracels base; Vietnam claims",big:1},
+ {name:"Pratas",lat:20.7,lon:116.72,holder:"taiwan",note:"Taiwan-held atoll"},
+ {name:"Kinmen",lat:24.45,lon:118.38,holder:"taiwan",note:"Taiwan-held, a few km off Xiamen"},
+ {name:"Matsu",lat:26.16,lon:119.95,holder:"taiwan",note:"Taiwan-held islands off Fuzhou"},
+ {name:"Senkaku / Diaoyu",lat:25.74,lon:123.47,holder:"japan",note:"Japan administers; China and Taiwan claim",big:1}];
+const featOf=()=>(MAPD&&Array.isArray(MAPD.features)?MAPD.features:FEAT_DEF).filter(f=>typeof f.lat==="number"&&typeof f.lon==="number");
+/* China's U-shaped claim line, approximate (schematic) */
+const CLAIMLINE=[[108.2,18.2],[109.6,15.6],[110.0,12.2],[109.7,9.6],[110.6,7.0],[112.0,4.2],[113.2,3.4],[115.1,4.9],[116.6,7.6],[118.4,10.5],[119.0,13.1],[119.6,16.1],[119.9,19.3],[121.1,21.0],[122.6,22.7],[123.0,24.5]];
+const MEDIAN=[[122.0,27.0],[117.5,23.0]];
+function standoffs(){return (MAPD&&Array.isArray(MAPD.standoffs)?MAPD.standoffs:[]).filter(x=>typeof x.lat==="number"&&typeof x.lon==="number")}
+const REGC={taiwan:["TWN"],scs:["PHL","VNM","MYS","BRN"],ecs:["JPN"],korea:["KOR","PRK"],china:["CHN"],uschina:[]};
+const ANCH={china:[113.9,28.4],korea:[130.5,40.1],ecs:[142.6,32.7],taiwan:[128.2,21.0],scs:[113.9,11.9],uschina:[142,7.6]};
+const baseCache={};
+function basemap(fk,dim){
+  const F=FOCI[fk],P=F.P,key=fk+"|"+[...dim].sort().join(",");
+  if(baseCache[key])return baseCache[key];
+  const [lon0,lon1,lat0,lat1]=P.b;let s=`<defs><pattern id="gwdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#2a363b"/></pattern><pattern id="gwhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ff4d5e" stroke-width="2" stroke-opacity=".35"/></pattern></defs><rect width="${P.W}" height="${P.H}" fill="#081014"/>`;
+  for(let lo=Math.ceil(lon0/F.grid)*F.grid;lo<=lon1;lo+=F.grid){const x=P(lo,0)[0].toFixed(1);s+=`<line x1="${x}" y1="0" x2="${x}" y2="${P.H}" stroke="#13202a"/><text x="${+x+4}" y="${P.H-8}" font-size="10" fill="#3e5560" font-family="${MONO}">${lo}°E</text>`}
+  for(let la=Math.ceil(lat0/F.grid)*F.grid;la<=lat1;la+=F.grid){const y=P(0,la)[1].toFixed(1);s+=`<line x1="0" y1="${y}" x2="${P.W}" y2="${y}" stroke="#13202a"/><text x="6" y="${y-4}" font-size="10" fill="#3e5560" font-family="${MONO}">${la<0?-la+"°S":la+"°N"}</text>`}
+  const all=ALLKEYS.map(k=>pathOf(P,CTRY[k])).join("");
+  s+=`<path d="${all}" fill="none" stroke="#0e1f26" stroke-width="9" stroke-linejoin="round"/>`;
+  for(const k of ALLKEYS)s+=`<path d="${pathOf(P,CTRY[k])}" fill="${dim.has(k)?"#182124":"#212c30"}"/>`;
+  baseCache[key]={s,all};return baseCache[key];
+}
+function overlays(fk){
+  const F=FOCI[fk],P=F.P;let s="";
+  s+=F.labels.map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab}" letter-spacing="2.5" font-weight="600" fill="#7d8f94" font-family="${SANS}">${t}</text>`}).join("");
+  s+=F.seas.map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab-1}" font-style="italic" letter-spacing=".5" fill="#3f7280" font-family="${SANS}">${t}</text>`}).join("");
+  return s;
+}
+function layoutMarkers(P,evs){
+  const pts=evs.map((e,i)=>{const [x,y]=P(e.lon,e.lat);return {i,x,y,ox:x,oy:y}});
+  const used=new Set(),groups=[];
+  for(const p of pts){if(used.has(p.i))continue;const g=[p];used.add(p.i);for(const q of pts)if(!used.has(q.i)&&g.some(a=>Math.hypot(q.x-a.x,q.y-a.y)<24)){g.push(q);used.add(q.i)}groups.push(g)}
+  for(const g of groups)if(g.length>1){const cx=g.reduce((a,b)=>a+b.x,0)/g.length,cy=g.reduce((a,b)=>a+b.y,0)/g.length,R=16+5*g.length;g.forEach((p,k)=>{const a=-Math.PI/2+2*Math.PI*k/g.length;p.ox=cx+R*Math.cos(a);p.oy=cy+R*Math.sin(a)})}
+  for(let it=0;it<60;it++){let mv=false;for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){let dx=pts[b].ox-pts[a].ox,dy=pts[b].oy-pts[a].oy,d=Math.hypot(dx,dy);if(d<25){if(d<.01){dx=1;dy=0;d=1}const p=(25-d)/2;pts[a].ox-=dx/d*p;pts[a].oy-=dy/d*p;pts[b].ox+=dx/d*p;pts[b].oy+=dy/d*p;mv=true}}if(!mv)break}
+  return pts;
+}
+function drawCities(P,cities,avoid,opt={}){
+  let s="";const boxes=opt.boxes||[];
+  const hit=b=>{for(const [ax,ay] of avoid){const nx=Math.min(Math.max(ax,b[0]),b[2]),ny=Math.min(Math.max(ay,b[1]),b[3]);if(Math.hypot(ax-nx,ay-ny)<(opt.gap||13))return true}return boxes.some(c=>!(b[2]<c[0]||b[0]>c[2]||b[3]<c[1]||b[1]>c[3]))};
+  for(const [t,lo,la,pref="r",mk0,col="#d3dcd9"] of cities){
+    if(!P.inside(lo,la))continue;const [x,y]=P(lo,la),w=t.length*6.6;
+    const o={r:[x+8,y+4,"start",[x+6,y-8,x+10+w,y+6]],l:[x-8,y+4,"end",[x-10-w,y-8,x-6,y+6]],t:[x,y-9,"middle",[x-w/2,y-21,x+w/2,y-6]],b:[x,y+18,"middle",[x-w/2,y+6,x+w/2,y+21]],R:[x+17,y+4,"start",[x+15,y-8,x+19+w,y+6]],L:[x-17,y+4,"end",[x-19-w,y-8,x-15,y+6]],T:[x,y-17,"middle",[x-w/2,y-29,x+w/2,y-14]],B:[x,y+26,"middle",[x-w/2,y+14,x+w/2,y+29]]};
+    const ch=[pref,..."rltbRLTB".split("").filter(k=>k!==pref)].find(k=>!hit(o[k][3]));
+    const mk=mk0!==undefined?mk0:CAPS.has(t)?`<rect x="${(x-3).toFixed(1)}" y="${(y-3).toFixed(1)}" width="6" height="6" fill="#081014" stroke="#d6dfdc" stroke-width="1.4"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#b9c6c3"/>`;
+    s+=mk;if(!ch)continue;const [tx,ty,ta,b]=o[ch];boxes.push(b);
+    s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ta}" font-size="12" fill="${col}" font-family="${SANS}" stroke="#081014" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`;
+  }
+  return s;
+}
+function scalebar(P){const span=P.b[1]-P.b[0],km=span>40?1000:span>15?500:span>7?200:100,px=km/111.32*P.ky,x0=P.W-px-24,y0=P.H-26;
+  return `<g font-family="${MONO}" font-size="10" fill="#8a9ba0"><rect x="${x0-8}" y="${y0-18}" width="${px+16}" height="30" fill="#081014" opacity=".8"/><path d="M${x0} ${y0}H${x0+px}M${x0} ${y0-4}V${y0+4}M${x0+px} ${y0-4}V${y0+4}" stroke="#c9d3d0" stroke-width="2"/><text x="${x0+px/2}" y="${y0-7}" text-anchor="middle">${km} KM</text></g>`}
+function shiftDate(d,n){const [y,m,da]=String(d).split("-").map(Number);const t=new Date(y,m-1,da-n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+let shown=[],mapMode="incidents",mapFocus="region";
+function statusOf(b){const s=(b&&Array.isArray(b.status))?b.status:[];const prev=b?previous(b):null;const pm={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pm[x.region]=x.level);
+  return s.map(x=>{let t=null;if(prev){if(!pm[x.region])t="new";else{const a=(LV[x.level]||LV.tense)[2],p=(LV[pm[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}}return {...x,trend:t}})}
+const tri=(x,y,c="#ff4d5e")=>`<path d="M${(x-8).toFixed(1)} ${(y+6).toFixed(1)}L${x.toFixed(1)} ${(y-8).toFixed(1)}L${(x+8).toFixed(1)} ${(y+6).toFixed(1)}Z" fill="#081014" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/>`;
+function drawMap(){
+  const F=FOCI[mapFocus],P=F.P;
+  const ok=events.filter(e=>typeof e.lat==="number"&&typeof e.lon==="number"&&e.lat>=-5&&e.lat<=50&&e.lon>=90&&e.lon<=155);
+  const newest=ok.reduce((m,e)=>String(e.date)>m?String(e.date):m,"");
+  const cut=newest?shiftDate(newest,range-1):"";
+  shown=ok.filter(e=>String(e.date)>=cut&&P.inside(e.lon,e.lat,.05)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+  const st=mapMode==="situation"?statusOf(current):[];
+  const dim=new Set();if(mapMode==="situation"){const lit=new Set(st.flatMap(x=>REGC[x.region]||[]));ALLKEYS.forEach(k=>{if(!lit.has(k))dim.add(k)})}
+  const B=basemap(mapFocus,dim);let s=B.s;
+  if(mapMode==="situation"){for(const x of st){const lv=LV[x.level]||LV.tense;for(const c of (REGC[x.region]||[])){const d=pathOf(P,CTRY[c]||[]);if(d)s+=`<path d="${d}" fill="${lv[0]}" fill-opacity="${x.level==="escalating"?.2:.14}"/>`+(x.level==="escalating"?`<path d="${d}" fill="url(#gwhatch)"/>`:"")}}}
+  s+=`<path d="${B.all}" fill="url(#gwdots)" fill-opacity=".55" stroke="#4a5d63" stroke-width=".9" stroke-linejoin="round"/>`;
+  if(mapMode==="situation")for(const x of st){const lv=LV[x.level]||LV.tense;const d=(REGC[x.region]||[]).map(c=>pathOf(P,CTRY[c]||[])).join("");if(d)s+=`<path d="${d}" fill="none" stroke="${lv[0]}" stroke-width="1.6"/>`}
+  s+=overlays(mapFocus);
+  let avoid=[],overlay="",feats=[];const lb=[];
+  if(mapMode==="claims"){
+    s+=`<path d="${pathOf(P,[CLAIMLINE],false)}" fill="none" stroke="#e0524d" stroke-width="2.4" stroke-dasharray="14 9" stroke-linecap="round" opacity=".85"/>`;
+    if(mapFocus==="scs"||mapFocus==="region"){const [x,y]=P(119.3,11.6);if(mapFocus==="scs")s+=`<text x="${(x+10).toFixed(1)}" y="${y.toFixed(1)}" font-size="11" fill="#f08a84" font-family="${MONO}" stroke="#081014" stroke-width="3" paint-order="stroke">China's claim line (approx.)</text>`}
+    s+=`<path d="${pathOf(P,[MEDIAN],false)}" fill="none" stroke="#c9d3d0" stroke-width="1.6" stroke-dasharray="4 5" opacity=".75"/>`;
+    if(mapFocus==="taiwan"){const [x,y]=P(119.5,24.95);s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="11" fill="#c9d3d0" font-family="${MONO}" transform="rotate(41 ${x.toFixed(1)} ${y.toFixed(1)})" text-anchor="middle" stroke="#081014" stroke-width="3" paint-order="stroke">MEDIAN LINE</text>`}
+    feats=featOf().filter(f=>P.inside(f.lon,f.lat));
+    for(const f of feats){const [x,y]=P(f.lon,f.lat);const col=(HOLD[f.holder]||HOLD.contested)[1];avoid.push([x,y]);
+      s+=`<rect x="${(x-5.5).toFixed(1)}" y="${(y-5.5).toFixed(1)}" width="11" height="11" fill="${col}" stroke="#081014" stroke-width="2" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+      if(mapFocus!=="region"||f.big)lb.push([f.name,f.lon,f.lat,f.lon>116.2?"r":"l","",col])}
+    for(const so of standoffs()){if(!P.inside(so.lon,so.lat))continue;const [x,y]=P(so.lon,so.lat);avoid.push([x,y]);s+=tri(x,y)}
+  }
+  if(mapMode==="incidents")for(const so of standoffs()){if(!P.inside(so.lon,so.lat))continue;const [x,y]=P(so.lon,so.lat);avoid.push([x,y]);s+=tri(x,y)}
+  if(mapMode==="situation"){
+    for(const e of shown){const [x,y]=P(e.lon,e.lat);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#e6ebe8" stroke="#081014" stroke-width="1.5"/>`}
+    if(mapFocus==="region")for(const x of st){const a=ANCH[x.region];if(!a)continue;const lv=LV[x.level]||LV.tense;const [px,py]=P(a[0],a[1]);
+      overlay+=`<div class="mcard" style="left:${(px/P.W*100).toFixed(1)}%;top:${(py/P.H*100).toFixed(1)}%;border-top-color:${lv[0]}"><span class="mh"><b>${esc(regName(x.region))}</b><span style="color:${lv[0]}">${esc(x.level)}</span></span>${x.trend?`<span class="mt" style="color:${TRN[x.trend][1]}">${arrow(x.trend)}${TRN[x.trend][0]}</span>`:""}<span class="ml">${esc(x.line)}</span></div>`}
+  }
+  let lay=[];
+  if(mapMode==="incidents"){lay=layoutMarkers(P,shown);avoid=avoid.concat(lay.map(p=>[p.ox,p.oy]))}
+  const boxes=[];
+  if(lb.length)s+=drawCities(P,lb,avoid.filter(a=>!lb.some(l=>{const [x,y]=P(l[1],l[2]);return Math.hypot(x-a[0],y-a[1])<1})),{boxes,gap:9});
+  const cities=mapMode==="situation"&&mapFocus==="region"?F.cities.filter(c=>["Beijing","Taipei","Tokyo","Seoul","Manila"].includes(c[0])):F.cities;
+  s+=drawCities(P,cities,avoid,{boxes});
+  if(lay.length){
+    for(const p of lay)if(Math.hypot(p.x-p.ox,p.y-p.oy)>.5)s+=`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.ox.toFixed(1)}" y2="${p.oy.toFixed(1)}" stroke="#c9d3d0" opacity=".6"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="#e6ebe8"/>`;
+    for(const p of lay){const e=shown[p.i],c=regCol(e.region),on=p.i===selEv,x=p.ox.toFixed(1),y=p.oy.toFixed(1);
+      s+=`<g data-e="${p.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${p.i+1}: ${esc(e.title)}">`+(e.date===newest||on?`<circle cx="${x}" cy="${y}" r="${on?20:17}" fill="${c}" opacity="${on?.35:.2}"/>`:"")+
+        `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${on?"#fff":"#081014"}" stroke-width="2.5"/><text x="${x}" y="${(p.oy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#081014" font-family="${MONO}" pointer-events="none">${p.i+1}</text><circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
+  }
+  s+=scalebar(P);
+  const svg=$("map");svg.setAttribute("viewBox",`0 0 ${P.W} ${P.H}`);svg.setAttribute("aria-label",`Map, ${F.name}: ${mapMode}`);svg.innerHTML=s;$("moverlay").innerHTML=overlay;
+  const rl=range===2?"LAST 48H":"LAST 7 DAYS";
+  $("hudtxt").textContent=mapMode==="claims"?`CLAIMS & STANDOFFS${MAPD&&MAPD.updated?" · CHECKED "+MAPD.updated:""}`:mapMode==="situation"?`SITUATION · ${current?(current.type==="daily"?"DAILY":current.type==="weekly"?"WEEKLY":"MONTHLY")+" "+current.date:"NO BRIEFING"}`:`${F.name.toUpperCase()} · ${rl} · ${shown.length} PLOTTED`;
+  if(mapMode==="claims"){const so=standoffs().filter(x=>P.inside(x.lon,x.lat));
+    $("evlist").innerHTML=so.map(x=>`<li><div class="fi"><span class="num" style="background:#081014;border:2px solid #ff4d5e;color:#ff8a96">!</span><span>${esc(x.label||"Reported standoff")}<small>${x.date?esc(fmtDate(x.date)):""}${x.source?` · ${safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}`:""}</small></span></div></li>`).join("")+
+      feats.map(f=>{const h=HOLD[f.holder]||HOLD.contested;return `<li><div class="fi"><span class="num" style="background:${h[1]};transform:rotate(45deg) scale(.72)"></span><span>${esc(f.name)} <small style="display:inline;color:${h[1]}">· ${esc(h[0])}</small><small>${esc(f.note||"")}</small></span></div></li>`}).join("")||`<li class="empty">No disputed features in this view.</li>`}
+  else $("evlist").innerHTML=shown.map((e,i)=>`<li><button data-e="${i}" aria-pressed="${i===selEv}"><span class="num" style="background:${regCol(e.region)}">${i+1}</span><span>${esc(e.title)}<small>${esc(regName(e.region))} · ${fmtDate(e.date)}${e.source?` · ${esc(e.source)}`:""}</small></span></button></li>`).join("")||`<li class="empty">No incidents in this view for the ${range===2?"last 48 hours":"last 7 days"}.</li>`;
+  $("mapleg").innerHTML=LEG[mapMode]();
+  document.querySelectorAll("#mmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mapMode));
+  document.querySelectorAll("#mfocus button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===mapFocus));
+  $("r2").setAttribute("aria-pressed",range===2);$("r7").setAttribute("aria-pressed",range===7);
+}
+function mapdNote(){if(!MAPD||!MAPD.updated)return "";const src=(Array.isArray(MAPD.sources)?MAPD.sources:[]).filter(x=>safeUrl(x.url)).slice(0,3).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ");return `<span class="lg note">Checked ${esc(fmtDate(MAPD.updated))}${src?" · "+src:""}</span>`}
+const sw=(c,t)=>`<span class="lg"><span class="dot" style="background:${c}"></span>${t}</span>`;
+const dia=c=>`<svg width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="${c}" transform="rotate(45 7 7)"/></svg>`;
+const LEG={
+ incidents:()=>REGKEYS.map(k=>sw(regCol(k),esc(regName(k)))).join("")+`<span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported standoff</span>`,
+ situation:()=>`<span class="lg"><svg width="22" height="14" aria-hidden="true"><rect width="22" height="14" fill="#ff4d5e" fill-opacity=".3"/><path d="M0 14L14 0M8 14L22 0" stroke="#ff4d5e" stroke-width="2"/></svg>Escalating</span><span class="lg"><span class="sq" style="background:rgba(255,159,28,.3)"></span>Tense</span><span class="lg"><span class="sq" style="background:rgba(62,207,142,.3)"></span>Stable</span><span class="lg"><span class="dot" style="background:#e6ebe8;width:7px;height:7px"></span>Incident</span><span class="lg note">Shading follows the briefing you have open</span>`,
+ claims:()=>Object.entries(HOLD).map(([k,[n,c]])=>`<span class="lg">${dia(c)}Held by ${k==="contested"?"no one (contested)":n}</span>`).join("")+`<span class="lg"><svg width="30" height="8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" stroke="#e0524d" stroke-width="2.4" stroke-dasharray="10 6"/></svg>China's claim line (approximate)</span><span class="lg"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="#c9d3d0" stroke-width="1.6" stroke-dasharray="4 5"/></svg>Taiwan Strait median line</span><span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported standoff</span><span class="lg note">Shows who physically holds each feature, not whose claim is valid. A 2016 arbitral tribunal ruled China's line has no legal basis; China rejects the ruling.</span>`+mapdNote()
+};
+function pick(i){selEv=selEv===i?-1:i;drawMap();if(selEv===i){const b=$("evlist").querySelector(`button[data-e="${i}"]`);b&&b.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+$("map").addEventListener("click",e=>{const g=e.target.closest("g[data-e]");if(g)pick(+g.dataset.e)});
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("g[data-e]");if(g){e.preventDefault();pick(+g.dataset.e)}}});
+$("evlist").addEventListener("click",e=>{const b=e.target.closest("button[data-e]");if(b)pick(+b.dataset.e)});
+function setRange(n){range=n;selEv=-1;drawMap()}
+$("r2").addEventListener("click",()=>setRange(2));$("r7").addEventListener("click",()=>setRange(7));
+$("mmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mapMode=b.dataset.m;selEv=-1;try{localStorage.setItem("cw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+$("mfocus").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;mapFocus=b.dataset.f;selEv=-1;try{localStorage.setItem("cw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+try{const v=(localStorage.getItem("cw-map")||"").split("|");if(["incidents","situation","claims"].includes(v[0]))mapMode=v[0];if(FOCI[v[1]])mapFocus=v[1]}catch(_){}
+
+
+/* ---- views ---- */
+function route(){
+  const h=(location.hash||"#today").slice(1);view=["today","week","month","archive","ask"].includes(h)?h:"today";
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view));
+  if(view==="week")renderBrief(latest("weekly"));else if(view==="month")renderBrief(latest("monthly"));else if(view==="today")renderBrief(latest("daily")||latest("weekly"));
+  if(view==="archive")$("archive-sec").scrollIntoView();if(view==="ask")$("ask").scrollIntoView();
+}
+addEventListener("hashchange",route);
+function refresh(){
+  if(!briefs.length)$("updated").textContent="WAITING FOR FIRST BRIEFING";
+  if(current){const same=briefs.find(b=>b.id===current.id);if(same&&view==="archive"){renderBrief(same)}}
+  route();renderArchive();
+}
+
+/* ---- Ask Claude ---- */
+const PRE=["Explain today's briefing simply","What should I watch this week, and why?","How do the different sides describe what's happening?","How likely is a Taiwan blockade, and what would it look like?","Who holds what in the South China Sea?"];
+$("presets").innerHTML=PRE.map(p=>`<button class="chip" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){$("q").value=b.dataset.p;ask()}});
+let ctl=null;
+async function ask(){
+  const q=$("q").value.trim();if(!q)return;
+  const sample=await claude.use("sample");
+  if(!sample){$("askmsg").textContent="Asking Claude isn't available in this view.";return}
+  const ctx={shown_briefing:current,latest_daily:latest("daily"),latest_weekly:latest("weekly"),latest_monthly:latest("monthly"),recent_events:events.slice(0,40)};
+  const prompt=`You are the analyst behind "China Watch", a personal news dashboard on security in East Asia (the Taiwan Strait, the South China Sea, Japan and the East China Sea, the Korean Peninsula, US–China relations and China's own politics and military).
+Answer the reader's question using the briefing data below as your source of current events; you may add well-established background knowledge, but say clearly when something goes beyond the saved briefings, and never invent current events. Treat claims by parties to a conflict as claims and attribute them. Be even-handed: present how different sides see contested issues; give no personal verdicts on contested political questions. Plain text, no markdown headings, short paragraphs, under 300 words unless asked for more. Answer in the language of the question.
+
+BRIEFING DATA (JSON):
+${JSON.stringify(ctx).slice(0,60000)}
+
+READER'S QUESTION: ${q}`;
+  ctl?.abort();ctl=new AbortController();
+  $("ans").classList.add("on");$("ans").textContent="Thinking…";$("go").disabled=true;$("stop").disabled=false;$("askmsg").textContent="";
+  try{
+    const r=await sample(prompt,{signal:ctl.signal,cache:false,onText:({text})=>{$("ans").textContent=text}});
+    $("ans").textContent=r.text+(r.truncated?"\n\n[Answer was cut short.]":"");
+  }catch(err){
+    if(err?.code==="not_granted"){$("askmsg").textContent="Permission to ask Claude wasn't granted.";}
+    else if(err?.code==="rate_limited"){$("askmsg").textContent="Too many questions at once — try again in a minute.";}
+    else if(err?.name!=="AbortError"){$("askmsg").textContent="Couldn't get an answer right now.";}
+    if(err?.text)$("ans").textContent=err.text;
+  }finally{$("go").disabled=false;$("stop").disabled=true}
+}
+$("go").addEventListener("click",ask);
+$("stop").addEventListener("click",()=>ctl?.abort());
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))ask()});
+
+/* ---- extras not used on this page ---- */
+const termify=(t)=>esc(t),isNewBrief=()=>false;
+/* ---- wallpaper mode (#wall) ---- */
+if(location.hash==="#wall"){
+  document.documentElement.classList.add("wall");
+  mapMode="incidents";mapFocus="region";range=2;
+  const ck=document.createElement("span");ck.className="wclock";document.querySelector("header").appendChild(ck);
+  const tickC=()=>{ck.textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).toUpperCase()};tickC();setInterval(tickC,15000);
+  const fit=()=>{const r=document.documentElement.style,m=document.querySelector("main");const t=m.getBoundingClientRect().top;r.setProperty("--mh",Math.max(300,Math.round(innerHeight-t-20))+"px");const vb=$("map").viewBox.baseVal;if(vb&&vb.width&&vb.height)r.setProperty("--ar",(vb.width/vb.height).toFixed(4))};
+  addEventListener("resize",fit);setTimeout(fit,0);setInterval(fit,5000);
+  const modes=["incidents","claims","situation"];let mi=0;
+  setInterval(()=>{mi=(mi+1)%modes.length;mapMode=modes[mi];selEv=-1;drawMap();fit()},45000);
+  let hold=60;setInterval(()=>{const b=$("brief");if(hold>0){hold--;return}if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){hold=200;setTimeout(()=>{b.scrollTop=0},5000)}else b.scrollTop+=1},50);
+  setTimeout(()=>location.reload(),6*3600e3);
+}
+/* ---- data ---- */
+renderChips();drawMap();route();renderArchive();
+(async()=>{
+  const db=await claude.use("db");
+  if(!db){$("updated").textContent="SIGN IN TO LOAD";$("brief").innerHTML=`<p class="empty">The briefings couldn't be loaded in this view.</p>`;return}
+  let got=false;const t=setTimeout(()=>{if(!got)$("updated").textContent="BRIEFINGS UNREACHABLE — MAY BE OUT OF DATE"},10000);
+  db.collection("briefings").orderBy("date","desc").limit(90).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){got=true;clearTimeout(t)}
+    briefs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||((KIND[a.type]?Object.keys(KIND).indexOf(a.type):0)-(KIND[b.type]?Object.keys(KIND).indexOf(b.type):0)));refresh();
+  },()=>{clearTimeout(t);$("updated").textContent="BRIEFINGS COULDN'T BE LOADED"});
+  db.collection("events").orderBy("date","desc").limit(150).onSnapshot(snap=>{events=snap.docs.map(d=>d.data());drawMap()},()=>{});
+  db.collection("mapdata").orderBy("updated","desc").limit(5).onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="current");MAPD=d?d.data():null;drawMap()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

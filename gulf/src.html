@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulf Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Gulf Watch — Ops Room. Dark situation room: map at the centre, briefing beside it, archive below. */
+:root{color-scheme:dark;--bg:#0c1316;--panel:#11181b;--line:#232d31;--line2:#2c383d;--ink:#e6ebe8;--ink2:#c3ceca;--mute:#8a9ba0;--red:#ff4d5e;--amber:#ff9f1c;--green:#3ecf8e;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.blip{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 5px rgba(255,77,94,.2);animation:blip 2s ease-in-out infinite}
+@keyframes blip{50%{box-shadow:0 0 0 9px rgba(255,77,94,0)}}
+@media(prefers-reduced-motion:reduce){.blip{animation:none}}
+.brand b{font-weight:800;font-size:22px;letter-spacing:3px}
+.brand span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:13px;color:var(--ink2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.ticker{display:flex;gap:14px;align-items:center;padding:10px 28px;background:var(--red);color:#1a0306;font-family:var(--mono);font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.ticker b{flex:none}
+.ticker .run{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.ticker .run span{display:inline-block;padding-left:0;animation:tick 60s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .run span{animation:none}}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;padding:16px 28px}
+.st{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:var(--panel);border:1px solid var(--line)}
+.st .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st .top b{font-size:15px}
+.st .lvl{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:4px}
+.tr{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.st p{margin:0;font-size:13px;color:#a9b6b3;line-height:1.4}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:4px 28px 28px}
+.mapcol{flex:999 1 640px;display:flex;flex-direction:column;gap:14px}
+.mapcol{align-self:flex-start}
+@media(min-width:1100px){
+main{flex-wrap:nowrap;align-items:flex-start}
+aside.brief{position:sticky;top:12px;align-self:flex-start;height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c383d transparent;overscroll-behavior:contain;flex:0 1 480px;padding:0 14px 0 18px;border-left:1px solid var(--line)}
+.brief .kick:first-child{position:sticky;top:0;background:var(--bg);padding:4px 0 8px;z-index:1}
+}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:9px 14px;min-height:40px;background:none;border:0;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{font-family:var(--mono);font-size:12px;padding:8px 12px;min-height:38px;background:none;border:1px solid var(--line2);color:var(--ink2);cursor:pointer}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;border:1px solid var(--line);overflow:hidden}
+.fig>svg{display:block;width:100%;height:auto}
+.fig .hud{position:absolute;right:12px;top:12px;pointer-events:none}
+.hud span{font-family:var(--mono);font-size:11px;color:#a9b6b3;background:rgba(8,16,20,.88);padding:7px 10px;border:1px solid var(--line)}
+#moverlay{position:absolute;inset:0;pointer-events:none}
+.mcard{position:absolute;width:min(200px,26%);transform:translate(-50%,-50%);background:rgba(8,16,20,.92);border:1px solid var(--line2);border-top:3px solid;padding:8px 10px;line-height:1.3;display:flex;flex-direction:column;gap:3px}
+.mcard.l{transform:translate(0,-50%)}
+.mcard .mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mcard .mh b{font-size:13px}.mcard .mh span{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.mcard .mt svg{flex:none}.mcard .mt{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px}
+.mcard .ml{font-size:11.5px;color:#b8c4c1}
+@media(max-width:760px){.mcard .ml,.mcard .mt{display:none}.mcard{padding:5px 7px}.mcard .mh{flex-direction:column;gap:1px}.fig .hud{display:none}}
+.mapleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#a9b6b3;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg .dot{width:10px;height:10px}.lg .sq{width:22px;height:14px;display:inline-block}.lg.note{font-family:var(--mono);font-size:11px;color:#6f8085}
+.mapsrc{margin:0;font-family:var(--mono);font-size:11px;color:#6f8085}
+.evlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px 20px}
+.evlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#c9d3d0;padding:6px 4px;font-size:13px;line-height:1.4;cursor:pointer}
+.evlist button[aria-pressed=true]{background:#18242a;color:var(--ink)}
+.num{font-family:var(--mono);flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--bg);font-weight:700;font-size:11px}
+.evlist small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:2px}
+.evlist small a{color:var(--mute)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn{font-family:var(--mono);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lbtn:hover{border-color:var(--ink2)}
+aside.brief{flex:1 1 420px;display:flex;flex-direction:column}
+.kick{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:1.5px;text-transform:uppercase}
+.brief h1{margin:8px 0 10px;font-size:30px;line-height:1.12;font-weight:800}
+.lede{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.sec{display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:1px solid var(--line)}
+.sec .rg{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.sec h3{font-size:19px;line-height:1.25;font-weight:700}
+.sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.src{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.src a{margin-right:8px}
+.watch{margin-top:6px;padding:16px;background:#1a1408;border:1px solid #4a3612}
+.watch .kick{color:var(--amber)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:70px 10px 1fr;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink2)}
+.tl time{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.watch ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.empty{color:var(--mute);padding:20px 0}
+section.band{padding:24px 28px 32px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.band h2{font-size:22px;font-weight:800;letter-spacing:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:0 12px;min-height:44px;flex:0 1 380px;color:var(--mute)}
+.search input{flex:1;font-size:14px;background:transparent;border:0;color:var(--ink);outline:none;min-height:42px}
+.search input::placeholder{color:var(--mute)}
+.sr{position:absolute;left:-9999px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:8px 14px;min-height:40px;border:1px solid var(--line2);background:transparent;color:#c9d3d0;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+tr.arow{border-top:1px solid var(--line);cursor:pointer}
+tr.arow:hover,tr.arow.on{background:#141d21}
+td{padding:12px 10px;vertical-align:middle}
+td.d{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+td.k{font-family:var(--mono);font-size:11px;text-transform:uppercase}
+td.t button{background:none;border:0;color:var(--ink);font-size:14px;text-align:left;padding:0;cursor:pointer}
+td.r span{display:flex;gap:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+textarea{width:100%;font-size:15px;padding:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);min-height:88px;resize:vertical}
+.btn{font-family:var(--mono);font-size:13px;border:1px solid var(--line2);background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{margin:0;color:var(--mute);font-size:14px}
+.answer{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:16px;max-width:80ch;display:none;font-size:15px;line-height:1.55}
+.answer.on{display:block}
+.since{position:relative;margin:12px 28px 0;padding:12px 44px 12px 16px;background:#101a1e;border:1px solid #2c4a52;display:flex;flex-direction:column;gap:6px}
+.sincerow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;align-items:baseline}
+.slink{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;font-size:14px}
+.chg{font-size:14px}
+.sclose{position:absolute;right:6px;top:6px;width:36px;height:36px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+em.new{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:1px;background:#2c4a52;color:#bfe9ff;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.replay{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.replay .btn{display:inline-flex;gap:6px;align-items:center}
+.replay input[type=range]{flex:1 1 220px;accent-color:#ff9f1c;min-height:32px}
+.market{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.mstat{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);background:var(--bg)}
+.mstat b{font-size:24px;font-weight:800}.mstat .mono{font-size:11px;color:var(--mute)}.mstat small{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.mchart{width:100%;height:auto;display:block}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted #8a9ba0;cursor:help}
+.term:hover{color:var(--ink);border-bottom-color:var(--amber)}
+#gloss{position:absolute;z-index:20;background:#0c1418;border:1px solid #3a4a50;border-top:3px solid var(--amber);padding:12px 40px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.45}
+#gloss p{margin:6px 0 0;color:var(--ink2)}#gloss .gclose{position:absolute;right:4px;top:4px;width:32px;height:32px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+details summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wholist{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px 24px}
+.wholist dt{font-weight:700;font-size:14px}.wholist dd{margin:2px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:640px){.since{margin:10px 14px 0}}
+footer{padding:18px 28px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:640px){header,.status,main,section.band,footer,.ticker{padding-left:14px;padding-right:14px}.brief h1{font-size:25px}}
+.figtip{display:none;margin:0;font-size:12.5px}
+@media(max-width:760px){
+ .figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px;scrollbar-width:thin}
+ .figwrap .fig{min-width:700px}
+ .figtip{display:block}
+ .status{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:12px}
+ .status .st{flex:0 0 78%;scroll-snap-align:start}
+ main{flex-direction:column;flex-wrap:nowrap}.mapcol,aside.brief{align-self:stretch;flex:none}
+ aside.brief{order:-1}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 40%;white-space:nowrap}
+ .tbl table{min-width:0}
+ .tbl tr.arow{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;padding:12px 4px}
+ .tbl td{padding:0}.tbl td.t{grid-column:1 / -1;order:-1}.tbl td.t button{font-size:15px;padding:4px 0;min-height:36px;text-align:left}
+ .tbl td.r{justify-self:end}
+ nav a{padding:10px 12px}
+ .slink{padding:8px 0}
+ .replay input[type=range]{min-height:44px}
+ .lbtn{flex:1 1 auto;justify-content:center}
+}
+/* wallpaper mode: open with #wall */
+html.wall,html.wall body{height:100%;overflow:hidden}
+html.wall nav,html.wall .since,html.wall section.band,html.wall footer,html.wall .mapbar,html.wall .mchips,html.wall .replay,html.wall .evlist,html.wall .links,html.wall .mapsrc,html.wall .market,html.wall .figtip,html.wall .mapleg{display:none!important}
+html.wall main{flex-wrap:nowrap!important;flex-direction:row!important;align-items:flex-start;padding-bottom:0}
+html.wall .mapcol{flex:none!important;width:calc(var(--mh,800px)*.995);align-self:flex-start}
+html.wall .figwrap{overflow:visible;margin:0;padding:0}
+html.wall .figwrap .fig{min-width:0;height:var(--mh,800px)}
+html.wall .fig>svg{height:100%}
+html.wall aside.brief{position:static;order:0;flex:1 1 auto!important;height:var(--mh,800px)!important;overflow:hidden!important;padding:0 8px 0 24px;border-left:1px solid var(--line)}
+html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);letter-spacing:1px}
+</style></head>
+<body>
+<header>
+  <div class="brand"><span class="blip" aria-hidden="true"></span><b>GULF WATCH</b><span id="updated">CONNECTING…</span></div>
+  <nav aria-label="Views"><a href="#today" data-v="today">TODAY</a><a href="#week" data-v="week">WEEK</a><a href="#month" data-v="month">MONTH</a><a href="#archive" data-v="archive">ARCHIVE</a><a href="#ask" data-v="ask">ASK CLAUDE</a></nav>
+</header>
+<div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
+<section class="since" id="since" hidden aria-live="polite"></section>
+<section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+
+<main>
+  <section class="mapcol" aria-label="Incident map">
+    <div class="mapbar">
+      <div class="seg" id="mmode" role="group" aria-label="Map layer"><button data-m="incidents" aria-pressed="true">INCIDENTS</button><button data-m="situation" aria-pressed="false">SITUATION</button><button data-m="sea" aria-pressed="false">SEA LANES</button><button data-m="control" aria-pressed="false">YEMEN CONTROL</button></div>
+      <div class="seg" role="group" aria-label="Time range"><button id="r2" aria-pressed="true">48H</button><button id="r7" aria-pressed="false">7 DAYS</button></div>
+    </div>
+    <div class="mchips" id="mfocus" role="group" aria-label="Map focus"><button data-f="region" aria-pressed="true">REGION</button><button data-f="levant" aria-pressed="false">LEVANT</button><button data-f="yemen" aria-pressed="false">YEMEN &amp; RED SEA</button><button data-f="gulf" aria-pressed="false">GULF &amp; HORMUZ</button></div>
+    <div class="figwrap"><div class="fig">
+      <svg id="map" viewBox="0 0 960 963" role="img" aria-label="Map of the Middle East with recent incidents"></svg>
+      <div id="moverlay"></div>
+      <div class="hud"><span id="hudtxt">INCIDENTS</span></div>
+    </div></div>
+    <p class="note figtip">Swipe the map sideways to see all of it, or pick an area above to zoom in.</p>
+    <div class="replay"><button class="btn" id="rplay"></button><input type="range" id="rday" min="0" max="6" value="6" aria-label="Replay day"><button class="btn" id="rlive" hidden>LIVE</button><span id="rlabel" class="note"></span></div>
+    <div class="mapleg" id="mapleg"></div>
+    <ol class="evlist" id="evlist"></ol>
+    <p class="mapsrc">Borders, coasts, rivers: Natural Earth 1:50m · incident positions, shipping routes, front positions and the Houthi-held coast are approximate; the Yemen lines are checked in each daily briefing</p>
+    <div class="links">
+      <a class="lbtn" href="https://mideast.liveuamap.com/" target="_blank" rel="noopener">LIVEUAMAP MIDEAST ↗</a>
+      <a class="lbtn" href="https://yemen.liveuamap.com/" target="_blank" rel="noopener">YEMEN ↗</a>
+      <a class="lbtn" href="https://iran.liveuamap.com/" target="_blank" rel="noopener">IRAN ↗</a>
+      <a class="lbtn" href="https://israelpalestine.liveuamap.com/" target="_blank" rel="noopener">ISRAEL–PALESTINE ↗</a>
+      <a class="lbtn" href="https://lebanon.liveuamap.com/" target="_blank" rel="noopener">LEBANON ↗</a>
+      <a class="lbtn" href="https://syria.liveuamap.com/" target="_blank" rel="noopener">SYRIA ↗</a>
+    </div>
+    <section class="market" id="market" aria-label="Oil and shipping"></section>
+  </section>
+  <aside class="brief" id="brief"><p class="empty">Loading…</p></aside>
+</main>
+
+<section class="band" id="archive-sec" aria-labelledby="archh">
+  <div class="row"><h2 id="archh">ARCHIVE</h2>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr">Search briefings</span><input id="aq" type="search" placeholder="Search briefings — e.g. Aden, mines, Eisenkot"></label>
+  </div>
+  <div class="chips" id="achips" role="group" aria-label="Filter by region"></div>
+  <div class="tbl"><table><tbody id="arch"></tbody></table></div>
+  <p class="empty" id="archempty" hidden>No briefings match.</p>
+</section>
+
+<section class="band" id="ask" aria-labelledby="askh">
+  <h2 id="askh">ASK CLAUDE</h2>
+  <p class="note">Claude answers from the briefings and incidents saved here (it doesn't browse the web from this page). Reports from parties to a conflict are claims, and the answers treat them as such.</p>
+  <div class="presets" id="presets"></div>
+  <textarea id="q" aria-label="Your question" placeholder="e.g. Why does Aden matter so much to Saudi Arabia?"></textarea>
+  <div class="row" style="justify-content:flex-start"><button class="btn primary" id="go">ASK</button><button class="btn" id="stop" disabled>STOP</button><span id="askmsg" class="note"></span></div>
+  <div class="answer" id="ans" aria-live="polite"></div>
+</section>
+<section class="band" id="who" aria-labelledby="whoh"><details><summary><h2 id="whoh" style="display:inline">WHO'S WHO</h2> <span class="note">Names and groups that come up in the briefings. Tap a dotted name in a briefing to see its entry.</span></summary><dl class="wholist" id="wholist"></dl></details></section>
+<div id="gloss" role="dialog" aria-label="Who's who" hidden></div>
+<footer>Briefings are written by Claude each morning (daily), on Sundays (weekly) and on the 1st of each month (month in review) from news searches; every section lists its sources. Trend arrows compare each region with the previous briefing. Map is schematic, not to scale.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:null;
+const REG={yemen:["Yemen","#ff4d5e"],saudi:["Saudi Arabia","#3ecf8e"],israel:["Israel–Palestine","#4d9fff"],iran:["Iran & Hormuz","#ff9f1c"],levant:["Levant","#c084fc"],gulf:["Gulf states","#9aa8ad"],other:["Region","#9aa8ad"]};
+const regName=k=>(REG[k]||[k||"Region"])[0];
+const regCol=k=>(REG[k]||REG.other)[1];
+const LV={escalating:["#ff4d5e","88%",3],tense:["#ff9f1c","56%",2],stable:["#3ecf8e","24%",1]};
+const ARW={up:'<path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/>',down:'<path d="M7 2v10M2.5 7.5 7 12l4.5-4.5"/>',same:'<path d="M2 7h10M8 3l4 4-4 4"/>',new:'<circle cx="7" cy="7" r="3.5" fill="currentColor" stroke="none"/>'};
+const TRN={up:["Worse than last briefing","#ff4d5e"],down:["Better than last briefing","#3ecf8e"],same:["Same as last briefing","#9aa8ad"],new:["New this briefing","#c084fc"]};
+const arrow=t=>`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ARW[t]}</svg>`;
+let briefs=[],events=[],view="today",current=null,range=2,selEv=-1,aReg="all";
+
+function fmtDate(d){if(!d)return"";const [y,m,da]=String(d).split("-").map(Number);if(!y)return esc(d);return new Date(y,m-1,da).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function fmtTime(iso){const t=new Date(iso);if(isNaN(t))return"";return t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"})+" CET"}
+const KIND={daily:["Daily","Daily briefing","#9aa8ad"],weekly:["Weekly","Weekly recap","#ff9f1c"],monthly:["Monthly","Month in review","#4cc3ad"]};
+const kindLabel=b=>(KIND[b.type]||KIND.daily)[1];
+function shortDate(d){const [y,m,da]=String(d).split("-").map(Number);if(!y||!m||!da)return String(d??"");return new Date(y,m-1,da).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function monthName(b){const [y,m]=String(b.month||b.from||b.date).split("-").map(Number);if(!y||!m)return esc(b.date);return new Date(y,m-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
+function dateLabel(b){if(b.type==="monthly")return monthName(b);if(b.type==="weekly"&&b.from)return fmtDate(b.from).replace(/ \d{4}$/,"")+" – "+fmtDate(b.date);return fmtDate(b.date)}
+function latest(type){return briefs.find(b=>b.type===type)||null}
+function previous(b){return briefs.find(x=>x.type===b.type&&String(x.date)<String(b.date))||null}
+
+/* ---- status strip with trend vs previous briefing of the same kind ---- */
+function renderStatus(b){
+  const s=(b&&Array.isArray(b.status))?b.status:[];
+  const prev=b?previous(b):null;const pmap={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pmap[x.region]=x.level);
+  $("status").innerHTML=s.map(x=>{
+    const lv=LV[x.level]||LV.tense;
+    let t="new";if(prev&&pmap[x.region]){const a=(LV[x.level]||LV.tense)[2],p=(LV[pmap[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}
+    if(!prev)t=null;
+    return `<div class="st"><div class="top"><b>${esc(regName(x.region))}</b><span class="lvl" style="color:${lv[0]}">${esc(x.level)}</span></div><div class="bar"><i style="width:${lv[1]};background:${lv[0]}"></i></div>${t?`<span class="tr" style="color:${TRN[t][1]}">${arrow(t)}${TRN[t][0]}</span>`:""}<p>${esc(x.line)}</p></div>`}).join("");
+}
+function renderTicker(b){
+  const heads=(b&&b.sections||[]).map(s=>s.headline).filter(Boolean);
+  $("ticker").hidden=!heads.length;
+  const txt=heads.map(esc).join("  ·  ");
+  $("tickrun").innerHTML=heads.length?`${txt}  ·  ${txt}  ·  `:"";
+}
+function headLabel(b){const k=b.type==="weekly"?"WEEKLY":b.type==="monthly"?"MONTH IN REVIEW":"DAILY";const d=b.type==="monthly"?monthName(b):b.type==="weekly"&&b.from?shortDate(b.from)+" – "+shortDate(b.date):fmtDate(b.date);return `${k} · ${d}`.toUpperCase()+(b.generatedAt?" · "+fmtTime(b.generatedAt):"")}
+function renderBrief(b){
+  const el=$("brief");
+  if(briefs.length)$("updated").textContent=b?headLabel(b):view==="week"?"NO WEEKLY RECAP YET":view==="month"?"NO MONTH IN REVIEW YET":"WAITING FOR FIRST BRIEFING";
+  if(!b){el.innerHTML=`<p class="empty">${view==="week"?"No weekly recap yet. The next one arrives on Sunday.":view==="month"?"No month in review yet. It is written on the 1st of each month.":"No briefing yet."}</p>`;renderStatus(null);return}
+  current=b;el.scrollTop=0;const seenT=new Set();
+  const secs=(b.sections||[]).map(s=>`<article class="sec"><span class="rg" style="color:${regCol(s.region)}">${esc(regName(s.region))}</span><h3>${esc(s.headline)}</h3><ul>${(s.points||[]).map(p=>`<li>${termify(p,seenT)}</li>`).join("")}</ul>${(s.sources||[]).length?`<span class="src">SRC · ${(s.sources||[]).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join("")}</span>`:""}</article>`).join("");
+  const tl=(b.timeline||[]).length?`<div class="sec"><span class="kick">Key dates</span><ol class="tl">${b.timeline.map(t=>`<li><time>${esc(shortDate(t.date))}</time><span class="dot" style="background:${regCol(t.region)}"></span><span>${esc(t.text)}</span></li>`).join("")}</ol></div>`:"";
+  const watch=(b.watch||[]).length?`<div class="watch"><span class="kick">Watch next</span><ul>${b.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  el.innerHTML=`<span class="kick">${kindLabel(b)} · ${dateLabel(b)}</span><h1>${esc(b.title)}</h1><p class="lede">${termify(b.lede,seenT)}</p>${tl}${secs}${watch}`;
+  renderStatus(b);renderTicker(b);if(typeof drawMap==='function')drawMap();
+  document.querySelectorAll("tr.arow").forEach(r=>r.classList.toggle("on",briefs[+r.dataset.i]===b));
+}
+
+/* ---- archive: search + region filter ---- */
+const hay=b=>[b.title,b.lede,...(b.sections||[]).flatMap(s=>[s.headline,...(s.points||[])]),...(b.watch||[])].join(" ").toLowerCase();
+const regsOf=b=>[...new Set((b.sections||[]).map(s=>s.region).filter(Boolean))];
+function renderChips(){
+  const keys=["all","iran","yemen","saudi","israel","levant","gulf"];
+  $("achips").innerHTML=keys.map(k=>`<button class="chip" data-r="${k}" aria-pressed="${aReg===k}">${k==="all"?"All regions":`<span class="dot" style="background:${regCol(k)}"></span>${esc(regName(k))}`}</button>`).join("");
+}
+function renderArchive(){
+  const q=$("aq").value.trim().toLowerCase();
+  const rows=briefs.map((b,i)=>({b,i})).filter(({b})=>(aReg==="all"||regsOf(b).includes(aReg))&&(!q||q.split(/\s+/).every(w=>hay(b).includes(w))));
+  $("arch").innerHTML=rows.map(({b,i})=>`<tr class="arow${b===current?" on":""}" data-i="${i}"><td class="d">${dateLabel(b)}</td><td class="k" style="color:${(KIND[b.type]||KIND.daily)[2]}">${(KIND[b.type]||KIND.daily)[0]}</td><td class="t"><button data-i="${i}">${esc(b.title)}</button>${isNewBrief(b)?'<em class="new">NEW</em>':""}</td><td class="r"><span aria-label="Regions: ${esc(regsOf(b).map(regName).join(", "))}">${regsOf(b).map(r=>`<span class="dot" style="background:${regCol(r)}"></span>`).join("")}</span></td></tr>`).join("");
+  $("archempty").hidden=!!rows.length||!briefs.length;
+  if(!briefs.length)$("arch").innerHTML=`<tr><td class="empty">No briefings yet.</td></tr>`;
+}
+$("achips").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;aReg=b.dataset.r;renderChips();renderArchive()});
+$("aq").addEventListener("input",renderArchive);
+$("arch").addEventListener("click",e=>{const r=e.target.closest("[data-i]");if(!r)return;const b=briefs[+r.dataset.i];if(b){renderBrief(b);$("brief").scrollIntoView({behavior:"smooth",block:"start"})}});
+
+/* ---- map: real outlines (Natural Earth 1:50m), switchable layer / focus / range ---- */
+const GEO={"c":{"YEM":"2654,832 -25,-8 -13,-9 -4,-6 -3,-11 2,-15 -31,-16 -29,-10 -25,-5 -18,-9 -13,-2 -27,-9 -16,-9 -6,-10 -13,-10 -19,-3 -14,2 -18,-9 -12,-10 -31,-10 -56,-6 -13,-14 -12,-3 -6,-9 -14,-3 -7,3 -13,-8 -18,-3 -18,7 -8,-2 0,7 -12,21 2,22 -2,8 -7,8 0,9 -9,31 1,6 -4,10 -10,5 2,4 4,-3 1,3 -4,17 6,19 -2,17 18,15 1,7 -3,6 2,13 4,3 -2,5 7,6 10,1 9,-7 10,-2 12,4 49,1 20,-6 38,-3 21,1 13,-15 8,-1 15,9 7,16 30,36 43,21 20,4 127,17 37,-85 4,-2 14,-31|2130,765 -2,-1 0,2 2,6 1,-4 -1,-3|2139,699 -4,1 3,3 1,-4|2688,632 21,1 16,-5 -19,-10 -20,-2 -6,1 -14,10 11,9 11,-4","UAE":"2815,1283 3,-4 1,-30 -16,-12 -4,6 2,2 -1,3 -6,0 -4,-5 -2,-18 2,-8 -2,-5 8,-1 3,-8 -22,-3 -4,-3 4,-6 -17,-39 -1,-17 -3,-4 -128,16 -49,59 1,11 3,-4 5,0 2,-9 5,-5 17,1 20,8 63,-4 25,10 13,22 22,16 21,23 21,15 7,13 4,-1 -1,-17 5,-4 3,2|2667,1213 -7,2 11,6 1,-2 -5,-6|2631,1214 -2,4 3,1 1,-2 -2,-3|2696,1209 0,-2 -6,0 -8,1 10,5 4,-4|2723,1222 -6,2 3,1 3,-3","TKM":"2655,1940 -4,10 2,0 2,-10|3150,1950 0,-179 -16,-8 -11,0 -8,-4 -4,6 -12,7 -18,0 -14,9 -4,0 0,12 -5,6 3,11 -2,19 -3,3 -39,0 -20,20 -24,11 -5,4 -3,9 -24,8 -9,-1 -5,1 -8,-2 -6,1 -14,8 -31,8 -3,8 -5,4 -38,1 -6,-2 -2,-6 -35,1 -10,-2 -24,-14 -10,-15 -25,-7 -14,0 -5,29 3,47 -3,7","TUR":"2207,1950 7,-8 1,-23 8,-2 -12,-22 18,-9 -2,-3 2,-11 11,-8 -2,-7 -8,2 -16,-10 -4,4 0,10 -4,2 -5,1 -9,-5 -8,0 -29,7 -8,-2 -8,3 -16,-13 -5,-1 -2,6 -6,4 -7,-5 -27,-6 -41,1 -34,-14 -33,-7 -30,1 -16,8 -12,2 -38,-13 -19,1 -6,5 -14,2 -6,-17 5,-11 -13,-3 -2,-9 -7,-3 -4,-5 -11,4 3,4 -7,15 18,18 0,7 -7,5 -19,-9 -6,-6 -7,-1 -35,12 -20,-11 -17,-15 -13,-6 -39,-4 -6,-3 -21,7 -18,18 -33,13 -18,2 0,108","SYR":"1795,1796 13,-4 2,5 7,3 2,9 13,3 -5,11 6,17 14,-2 6,-5 19,-1 38,13 12,-2 16,-8 30,-1 33,7 34,14 41,-1 27,6 7,5 6,-4 2,-6 -29,-25 -18,-4 -6,-7 -3,-15 6,-14 0,-8 -7,-18 -1,-26 -11,-17 -15,-4 -81,-41 -112,-60 -22,3 -8,6 -8,2 -8,9 -6,1 7,10 -4,20 1,5 9,7 -5,4 1,4 7,5 13,0 -4,3 1,3 8,5 6,8 -4,11 -9,3 6,6 -3,2 -20,-2 -5,16 3,14 -2,10 -7,8 7,17","SSD":"1550,450 0,38 11,2 29,29 7,14 24,21 -4,12 0,19 -13,15 33,1 -1,10 24,0 -4,-26 -2,-5 5,-37 -3,-6 13,-5 26,-23 3,-16 -4,-18 1,-2 9,0 1,-23","SDN":"1704,473 -9,0 -1,2 4,18 -3,16 -26,23 -13,5 3,6 -5,37 2,5 4,26 -24,0 1,-10 -33,-1 13,-15 0,-19 4,-10 -1,-3 -23,-20 -7,-14 -29,-29 -11,-2 0,612 13,0 7,10 4,-3 -2,-7 271,0 3,-21 17,-24 0,-3 -5,3 -1,-6 4,-21 -1,-22 3,-16 -1,-11 12,-38 6,-5 7,-1 9,-7 14,-16 4,2 16,-14 -19,-22 -21,-5 -13,-7 -7,-13 -19,0 -2,-13 -5,-9 2,-16 -20,-53 -5,-5 5,-44 -6,-32 -12,-26 -2,-17 -22,-7 -21,-33 -7,-7 -8,-27 -1,-21 -8,-6 -10,7 -7,-5 -5,-6 -3,-7 2,-16 -10,-24 -2,-13","SOM":"2432,450 15,23 0,90 59,13 17,10 9,11 8,2 23,-7 -9,-25 3,-34 -2,-9 -3,-2 7,2 1,4 9,-4 0,-3 0,-2 -9,3 -13,-5 -6,-46 -13,-21","SOL":"2447,563 0,-90 -15,-23 -232,0 -30,24 -11,20 -6,2 -11,14 -9,20 29,45 10,-8 10,-15 11,-13 26,-17 28,0 44,20 37,-5 42,22 16,-3 15,1 28,9 18,-3","SAU":"1845,1269 -20,13 2,2 10,-6 11,-7 -3,-2|2099,836 4,-1 -2,3 2,2 5,-5 0,-6 -4,5 -9,0 -6,8 4,3 0,5 4,-3 0,-10 2,-1|2599,950 -147,-21 -43,-21 -30,-36 -7,-16 -15,-9 -8,1 -13,15 -21,-1 -38,3 -20,6 -49,-1 -12,-4 -10,2 -6,6 -9,2 -11,-8 2,-5 -4,-3 -2,-13 3,-6 -1,-7 -18,-15 -5,18 -16,19 -4,16 -27,22 -13,19 -3,10 -11,11 -5,20 -18,34 -7,3 -7,9 -20,13 -10,2 -8,4 -22,30 -9,17 2,10 -8,18 6,26 -2,10 -3,9 -6,5 3,0 -7,8 -5,13 -12,21 -9,10 -18,13 -5,0 -5,5 -9,1 -18,26 4,7 -5,17 -12,17 -8,6 -4,14 -8,3 -13,25 -20,24 -5,9 -9,9 -8,15 -12,15 -23,5 -5,-4 0,4 8,18 9,43 55,-8 21,15 14,18 36,7 8,16 17,9 -51,50 100,25 9,6 61,-9 86,-43 130,-94 84,-7 9,2 45,-5 7,-19 4,-4 39,0 9,-20 9,-12 2,-5 -2,-4 5,-5 17,-6 -3,-3 11,-13 7,-1 9,-10 13,-7 9,-8 -8,1 1,-8 8,-6 2,-5 -3,-10 -6,1 10,-25 11,-10 5,-17 18,-24 25,-1 -6,-12 13,-3 2,-10 48,-57 127,-16 4,4 23,-35 -33,-100 -150,-50|1830,1286 -3,1 2,6 1,-7","QAT":"2563,1230 -15,-1 -5,5 -3,5 2,5 -4,26 12,29 13,9 14,-13 2,-6 -5,-13 6,-23 -9,-20 -8,-3","PAK":"3150,1261 -21,2 -13,-6 -6,4 -6,-3 -9,-1 -17,2 3,5 2,24 5,4 4,19 14,7 6,0 7,9 19,5 12,0 0,29 -12,2 3,12 -4,25 1,12 -10,0 -10,9 -23,6 -14,13 -14,23 -1,6 -24,24 77,-22 31,2","OMN":"2936,1011 -4,0 0,6 12,17 4,-8 -6,-5 -6,-10|2654,832 -14,31 -4,2 -37,85 150,50 33,100 -23,35 1,17 15,34 2,5 -4,6 4,3 22,3 -3,8 -8,1 2,5 -2,8 2,18 4,5 6,0 1,-3 -2,-2 4,-6 16,12 13,-26 14,-15 10,-9 24,-9 26,-4 10,-5 13,1 10,-6 33,-43 5,-4 14,-4 -1,-14 -22,-36 -23,-19 -21,-36 -13,1 1,9 -3,-1 -4,0 -12,-17 -7,-28 5,-33 -7,-3 -25,-3 -18,-7 -8,-9 -5,-21 -9,-9 -45,-7 -11,-13 1,-13 -11,-14 -14,-4 -11,4 -25,-2 -23,-12 -26,-6|2815,1283 -3,-2 -5,4 1,17 -4,1 4,7 7,2 4,6 2,-2 0,-11 -2,-15 -4,-7|2814,1262 -4,-1 2,4 2,0 0,-3","LBN":"1799,1731 20,2 3,-2 -6,-6 9,-3 4,-11 -6,-8 -8,-5 -1,-3 4,-3 -13,0 -4,-3 -4,-6 4,-5 -21,-16 -3,1 -2,-7 -4,-2 -16,0 26,48 1,10 8,10 9,5 0,4","KWT":"2414,1481 -5,0 -5,9 5,9 8,-10 -3,-8|2422,1427 -39,0 -4,4 -7,19 -45,5 18,22 12,23 10,4 21,0 11,-5 1,-7 7,-13 -9,2 -12,-11 17,-2 6,-19 13,-22","JOR":"1789,1637 6,-1 8,-9 8,-2 8,-6 22,-3 98,53 14,-44 -4,-1 3,-9 10,3 3,-6 -17,-12 -100,-25 51,-50 -17,-9 -8,-16 -36,-7 -14,-18 -23,-16 -53,9 3,21 6,18 0,14 15,36 -2,5 3,16 5,10 -1,11 2,33 10,5","ISR":"1793,1672 -1,-8 3,-7 -2,-3 3,-7 -7,-10 -10,-5 -1,-12 -10,5 -8,2 -7,-4 -5,-15 2,-12 -2,-5 8,0 4,-3 -12,-8 -4,-12 11,0 18,6 -3,-12 2,-5 -13,-31 -2,-19 -8,-29 -4,-4 -33,86 14,16 -2,3 10,16 21,59 16,0 4,2 2,7 3,-1 13,10","PSE":"1724,1579 2,-3 -14,-16 -2,6 14,13|1778,1620 0,-32 -5,-14 -18,-6 -11,0 4,12 12,8 -4,3 -8,1 2,4 -2,12 5,15 7,4 8,-2 10,-5","IRQ":"2118,1855 5,1 16,13 8,-3 8,2 29,-7 8,0 9,5 5,-1 4,-2 0,-10 4,-4 16,10 7,-1 7,-18 7,-5 2,-11 9,-6 6,-17 10,-2 11,-8 19,0 6,-2 -12,-5 -2,-4 -1,-6 7,-8 1,-10 -11,-5 -12,-11 -2,-11 -7,0 -3,-8 5,-10 -7,-12 17,-19 7,0 0,-5 5,-1 2,-3 6,-10 -3,-7 2,-6 13,-2 37,-23 8,1 5,-3 7,-13 15,-18 -7,-20 0,-20 17,0 0,-27 16,-9 5,-12 5,-4 -4,-1 -19,5 -5,-3 -15,6 -23,-3 -6,-5 -17,-30 -11,-12 -9,-2 -82,7 -132,94 -86,43 -61,9 8,6 -3,6 -10,-3 -3,9 4,1 -14,44 95,48 15,4 11,17 1,26 7,18 0,8 -6,14 3,15 6,7 18,4 29,25","IRN":"2809,1346 -11,-11 -6,2 -21,-8 -5,1 -1,2 23,9 0,6 7,-1 16,4 3,-2 -5,-2|2696,1867 14,0 25,7 10,15 24,14 10,2 35,-1 2,6 6,2 38,-1 5,-4 3,-8 31,-8 14,-8 6,-1 8,2 5,-1 9,1 24,-8 3,-9 5,-4 24,-11 20,-20 39,0 3,-3 2,-24 -3,-6 5,-6 1,-17 -5,-10 -4,-2 2,-9 -3,-12 -6,-10 -12,-7 8,-10 -12,-1 -8,-10 2,-13 -2,-6 5,-7 17,-4 -18,-18 13,-45 -2,-13 2,-24 42,-6 5,-5 3,-18 -2,-4 -47,-49 24,-24 1,-6 14,-23 14,-13 23,-6 10,-9 10,0 -1,-12 4,-25 -3,-12 12,-2 0,-29 -12,0 -19,-5 -7,-9 -6,0 -14,-7 -4,-19 -5,-4 -4,-28 -8,-5 -38,9 -4,7 -3,1 -6,-6 -39,4 -8,4 -21,-3 -12,7 -30,2 -13,5 -7,-2 -3,3 -20,4 -12,29 -3,21 -6,10 -10,6 -18,4 -12,-3 -9,-5 -14,-3 -12,-11 -6,1 -20,-11 -13,-3 -20,10 -27,1 -10,7 -2,4 -24,10 -14,9 -11,15 -23,10 -21,2 -16,14 0,4 -9,15 -2,10 -11,10 2,7 -10,4 -1,14 -25,25 -4,14 -5,0 -21,-9 -27,16 -1,2 2,1 7,-1 3,2 -1,3 -11,1 2,-2 -6,-3 -1,-4 1,-10 -3,-3 -16,-5 -5,4 -5,12 -16,9 0,27 -17,0 0,20 7,20 -15,18 -7,13 -5,3 -8,-1 -37,23 -13,2 -2,6 3,7 -6,10 -2,3 -5,1 0,5 -7,0 -17,19 7,12 -5,10 3,8 7,0 2,11 12,11 11,5 -1,10 -7,8 1,6 2,4 12,5 -6,2 -19,0 -11,8 -10,2 -6,17 -9,6 -2,11 -7,5 -6,17 2,7 -11,8 -2,11 2,3 -18,9 12,22 -8,2 -1,23 -7,8 68,0 33,-7 20,2 6,5 80,0 -11,-3 -3,-4 13,-11 8,-3 9,-8 13,1 5,-27 6,-12 5,-3 14,-5 33,-5 11,-13 29,-16 42,-10 22,0 78,16 8,0 -12,-4 14,-2 3,4 -5,22","ETH":"1705,450 -1,26 4,17 8,17 -2,16 8,13 7,5 10,-7 8,6 1,21 8,27 7,7 21,33 22,7 2,17 12,26 6,32 15,3 10,-2 6,6 6,3 12,-15 4,-1 15,36 6,-6 11,-5 11,-11 19,3 13,7 6,-7 17,3 18,-5 12,1 19,-12 15,-5 15,-19 32,-28 10,-15 9,-5 12,-16 -29,-39 0,-35 8,-2 30,7 18,-4 -13,-20 9,-20 11,-14 6,-2 6,-14 9,-11 7,-2 19,-17","ERI":"1826,713 -5,44 5,5 20,53 -2,16 5,9 2,13 19,0 7,13 13,7 21,5 19,22 16,-29 6,-17 13,-58 6,-7 4,-12 4,-1 3,-3 7,-17 2,4 -2,6 4,8 9,-7 2,-9 6,-7 17,-4 13,-10 19,-6 24,-32 29,-20 8,-18 6,0 11,-10 3,-8 8,-3 2,5 4,-4 2,-6 -13,-4 -8,-12 -11,7 -5,-3 -12,16 -9,5 -10,15 -32,28 -15,19 -15,5 -19,12 -12,-1 -18,5 -17,-3 -3,5 -6,2 -10,-7 -19,-3 -11,11 -11,5 -6,6 -15,-36 -4,1 -12,15 -6,-3 -6,-6 -10,2 -15,-3|2004,804 1,-5 -5,3 2,3 2,-1|2007,785 2,-3 4,3 7,-4 0,-2 -21,2 -2,4 7,-1 -7,3 3,4 -2,4 7,-3 2,-7","EGY":"1843,1100 -271,0 2,7 -4,3 -7,-10 -13,0 0,473 3,7 7,-1 16,-6 18,4 13,-10 -12,7 -6,-9 11,-4 5,-6 5,1 4,4 -3,5 19,-12 26,5 4,-4 23,3 12,2 15,7 35,-92 -8,-10 -6,-26 -9,-20 -2,-17 -9,-13 -9,3 -14,11 -26,26 -6,21 -20,27 -8,23 -4,-3 0,-3 -6,-11 12,-16 3,-20 12,-18 15,-18 17,-15 1,-15 7,-13 7,-8 6,-27 30,-47 32,-61 14,-16 15,-11 -12,-1 -2,-7 1,-17 9,-25 11,-10 15,-6 10,-11 21,-15 1,-5","DJI":"2162,575 -16,-25 -18,4 -30,-7 -8,2 0,35 32,42 13,-7 8,12 13,4 12,-17 3,-9 -2,-4 -17,-14 -12,-4 -8,-9 -6,1 3,-4 23,4 10,-4","NCY":"1700,1753 -7,2 -19,-5 -1,5 -4,3 -9,1 -14,-5 -10,5 8,0 3,11 33,-2 48,15 -31,-18 -2,-5 5,-7","CYP":"1636,1759 10,-5 14,5 9,-1 4,-3 1,-5 19,5 7,-2 3,-4 -18,0 -14,-11 -15,-3 -5,-3 -1,-4 -3,1 -4,4 -8,-1 -13,4 -6,12 -1,6 5,-1 8,5 8,1","BHR":"2530,1294 -1,-4 -6,8 1,13 5,1 -1,-2 3,-4 -1,-12","AZE":"2443,1922 -13,-1 -9,8 -6,2 -5,5 -9,5 -1,3 3,3 11,3 -80,0 -6,-5 -4,0 0,5 123,0 -4,-9 0,-19","ARM":"2324,1950 0,-5 -16,-2 -2,1 -3,6","AFG":"3150,1473 -31,-2 -77,22 47,49 2,12 -3,10 -5,5 -42,6 -2,24 2,13 -13,45 18,18 -17,4 -5,7 2,6 -2,13 8,10 12,1 -8,10 12,7 6,10 3,12 -2,9 4,2 5,10 -1,5 4,0 14,-9 18,0 12,-7 4,-6 8,4 11,0 16,8"},"r":["1644,1199 2,-32 -17,-27 -8,-6 -5,-1 -9,4 -5,-2 -32,-30 -6,-13 -9,-12","1928,1793 -16,5 -8,6 5,13","1771,1566 7,22","1928,1793 18,3 15,-2 31,-10 8,-10 19,-13 5,-10 22,-22 1,-6 3,-2","1901,1842 2,-5 11,-9 -5,-11","1779,800 -11,16 -21,35 -26,15 -10,7 -5,7 -8,5","1779,800 2,-14 17,-34 -2,-5","1558,1508 -4,8 8,15 0,16 9,9 13,8 8,12","1982,1921 19,-4 8,-8 0,-4 3,0 1,-10 8,-3 69,-7 2,-11 19,-8 8,-13","1556,472 11,-4 9,1 11,14 15,9 11,15 -1,11 -7,8 21,19 6,10 6,35 -2,20 4,40 -11,21 0,11 -4,3 -10,17 -6,21 1,9 8,13 4,12 3,25","1719,589 -3,13 1,13 -9,12 0,9 -8,9 -3,18 -12,6 -5,10 -1,13 4,13 -5,12 -21,41 -32,24","2273,1565 4,-4 29,-7 18,-9 48,5 1,-2","2050,1721 9,-1 5,2 11,0 16,3 8,-3 7,-7 12,1 -1,-4 2,-6 6,-6 3,-6 9,-1 -1,-5 8,-9 8,-4 3,1 27,-7 12,-9 7,-2 5,-5 7,-12 0,-16 9,-26 2,-11 3,-6 11,-8 35,-9","1938,1941 -16,-5 -4,-8 36,-11 3,-8 5,-1 0,-3 -13,-11 -3,-7 -4,-1 -1,-4 -19,-7 -26,-6 -3,-4 0,-9 7,-6 1,-8","1779,1636 -2,-37 1,-11","1793,1680 -8,-8 -4,-10 -1,-17","1625,782 2,20 4,11 15,12 12,3 18,9 9,10 2,15 9,15 2,13 -1,15 -2,9 -9,9 -2,10 -4,4 -3,22 -6,6 -2,6 -18,5 -20,-18 -4,0 -12,-14 -11,-3 -4,-11 -4,-1 -22,-25 -9,-3 -14,1 4,178","1644,1199 2,40 -2,13 -17,15 -2,11 10,10 3,6 -1,12 -3,2 -16,-5 -7,1 -3,5 -7,1 -10,15 -6,3 0,4 -23,25 -5,100 4,7 3,16 -2,26","1562,1506 -9,4","2373,1548 12,-10 7,-12 11,-3 14,-9 5,-12 5,-4","1618,1521 -3,9 1,33","2119,1853 9,-11 17,-7 -6,-8 19,-10 5,-7 4,-13 -1,-11 -3,-3 0,-10 15,-23 -1,-2 12,-25 4,-13 5,-5 22,-6 1,-12 -6,-10 5,-12 14,-14 17,-6 3,-5 7,-1 8,-9 21,-5 17,7 28,-10 2,-6 -1,-9 5,-3 6,-8 10,-5 4,-10 7,-8 4,-9 0,-14"],"l":["2163,1686 -8,10 -2,17 3,3 6,-9 11,-9 2,-4 -1,-8 -3,-1 -8,1","2194,1634 -1,-3 -3,-4 -7,1 -9,4 -3,9 3,5 -1,5 2,2 3,1 8,-14 8,-6","1779,1586 -2,-18 -1,-2 -5,0 0,15 2,5 3,2 2,0 1,-2","2283,1887 4,-2 1,-6 5,-8 -1,-4 -9,-3 -6,-7 -5,0 -4,4 -3,11 -3,16 -8,6 0,5 5,6 0,2 -8,0 0,3 4,3 13,0 5,-4 1,-5 -2,-14 2,-2 9,-1","2149,1917 -6,7 -9,-1 -16,2 5,7 0,3 3,2 28,3 4,2 -4,4 4,1 14,2 9,-2 -16,-6 -5,-5 -1,-6 5,-3 2,-3 -4,-4 -5,-3 -8,0","2380,1534 -5,-1 -20,4 -14,-1 -1,4 -4,3 1,2 6,1 21,-7 11,1 5,-6","1776,1559 -1,-4 -4,0 -2,6 3,1 4,-3","1782,1639 -3,-3 -1,1 -1,3 1,5 3,-1 1,-5","1612,1134 -9,-1 -5,-4 -1,-5 -6,-6 -4,0 -5,-2 -1,-4 -9,-7 -6,-14 -10,-10 -1,-1 17,31 13,12 4,1 -5,7 7,-3 5,5 11,6 4,-1 6,-3 4,0 4,3 12,23 4,3 2,3 -1,7 -5,2 -4,-2 -3,1 5,4 -4,0 2,3 7,-3 2,2 2,9 -3,5 3,4 3,-2 2,-12 0,-2 -4,-3 5,-5 -4,-1 3,-5 1,-7 -4,0 0,-4 -3,0 0,-2 7,-8 -1,-1 -10,5 -2,0 -2,-5 -4,-2 -2,-6 -12,-10 -1,-1 -3,-1 2,3 -3,4","2180,1665 -2,-4 -4,-1 -9,5 4,7 5,-5 4,0 2,-2"],"y":{"YE-SA":"2206,773 2,-8 3,-3 3,0 -1,9 1,5 3,2 3,0 -6,2 -8,-7","YE-SN":"2175,752 4,-2 3,0 2,-7 4,-1 7,1 7,7 6,0 3,-4 7,0 0,3 4,-2 12,4 2,-8 6,-6 3,3 3,8 6,8 1,8 -15,7 0,-5 -5,0 -1,6 -7,-1 -1,3 13,4 1,3 -4,2 -6,17 -17,2 -5,-2 -1,-6 2,-2 -4,-6 0,-4 -5,-4 -2,0 0,2 -2,-1 0,-8 -19,-11 2,-4 -4,-4","YE-LA":"2226,679 -5,-4 -4,-1 4,-4 -6,-2 2,-1 -2,-6 -6,0 0,2 0,-3 -3,0 2,-2 -4,0 0,-3 -4,2 -1,-4 -7,3 -7,-2 0,-6 -3,0 -6,-13 4,2 15,-5 2,-2 10,2 3,-1 10,3 7,9 27,4 -1,6 6,7 1,6 3,2 1,3 -5,3 5,9 -4,-1 -1,2 4,2 0,4 4,0 -2,4 4,1 -1,8 -7,-5 -4,1 -2,-6 -8,-5 -7,-2 2,-7 -4,1 -9,-2 -3,1","YE-AD":"2220,634 9,7 5,-1 2,-3 4,1 2,-2 4,2 -3,2 2,-2 1,3 3,-1 2,2 0,-2 -2,-1 4,-1 2,9 -28,-4 -7,-9","YE-HU":"2132,773 -4,-4 -1,-3 2,-3 2,5 1,2 -3,0 3,3;2135,685 -1,-2 3,1 2,5 -4,-4;2137,703 -3,-3 4,-2 0,-2 1,0 1,5 -3,2;2175,752 -13,14 1,6 -2,4 0,10 1,8 -15,-4 -6,3 -7,-9 1,1 0,-7 4,-5 1,-9 -1,-4 -1,4 -4,1 1,3 -1,-6 -4,-1 1,-2 4,2 8,-4 1,-6 4,-7 -2,0 0,-3 -1,5 -2,-1 7,-14 1,-9 -3,5 7,-24 7,-9 2,-10 6,2 2,4 2,0 0,4 11,1 -2,5 2,-2 4,5 -2,2 -3,-2 -9,6 2,2 -3,8 3,0 0,2 -3,10 1,5 -2,5 5,6 4,0 1,1 -1,2 -3,0 -4,2","YE-TA":"2226,679 -4,3 -3,0 1,4 -1,3 -3,-4 -4,2 -2,-1 -6,3 -9,1 1,3 -3,-2 0,4 -4,-3 -1,2 -2,-2 -2,1 -1,3 -9,-2 0,-4 -2,0 -2,-4 -6,-2 -3,-18 9,-17 5,-8 -2,-5 2,-1 -2,0 3,-1 6,14 3,0 0,6 7,2 7,-3 1,4 4,-2 0,3 4,0 -2,2 3,0 0,3 0,-2 6,0 2,6 -2,1 6,2 -4,4 4,1 5,4","YE-SH":"2315,780 -30,-20 -6,-6 -4,-7 -1,-10 9,-1 -1,-6 6,0 4,-9 0,-5 7,1 4,-4 9,3 5,-6 -2,-7 9,1 6,5 8,1 11,-3 4,3 2,-6 3,-1 1,-23 11,3 12,11 16,8 6,0 5,-4 8,3 6,-1 6,2 -7,9 -11,-1 -5,3 -1,3 -9,8 -17,8 1,2 -8,8 10,7 1,4 -5,4 2,4 2,9 11,16 -78,-6","YE-HD":"2429,702 5,0 7,6 2,4 7,4 1,6 4,4 3,-1 1,2 9,5 19,7 10,4 4,-2 8,1 15,9 15,3 -7,13 -20,6 1,6 -7,4 2,13 5,8 -5,4 6,17 -1,6 6,4 11,3 4,7 9,7 10,4 8,10 13,29 1,18 9,18 16,19 -61,-11 -83,-8 -47,-23 -29,-36 -7,-16 -14,-9 -9,1 0,-29 -35,-39 78,6 -11,-16 -2,-9 -2,-4 5,-4 -1,-4 -10,-7 8,-8 -1,-2 17,-8 9,-8 1,-3 5,-3 11,1 7,-9","YE-AB":"2254,647 5,3 10,3 14,15 18,3 34,0 17,7 7,2 -1,23 -3,1 -1,6 -3,0 -2,-3 -11,3 -8,-1 -6,-5 -9,-1 2,7 -2,4 -6,2 -7,-4 -4,-11 -12,-8 -5,-2 -3,4 -12,0 1,-5 -4,0 0,-4 -4,-1 1,-3 4,1 -5,-9 5,-3 -4,-5 -1,-6 -6,-7 1,-6","YE-JA":"2229,800 1,2 12,0 20,-14 11,0 8,8 10,5 50,7 9,11 0,29 -12,16 -20,-2 -13,1 -35,4 -9,5 -17,0 0,-19 -19,-1 -22,-18 -1,-1 3,0 4,0 4,-6 0,-12 2,0 -1,-6 3,-7 12,-2","YE-IB":"2183,696 1,-3 3,0 1,1 1,-2 4,3 0,-4 3,2 -1,-3 21,-5 7,13 7,2 -2,3 2,2 0,2 2,-1 2,3 -3,2 1,4 -8,0 -2,2 -7,2 -5,4 -1,-4 -5,-1 -1,5 -5,-6 -2,0 -1,-6 -4,-2 1,3 -1,1 -4,-8 2,-2 -4,-5 -2,2 2,-4 -2,0","YE-BA":"2242,737 -7,-6 2,-7 -4,-6 -4,-2 3,-2 -1,-4 3,-1 3,2 11,1 5,-4 0,-3 4,-2 1,-4 4,-1 6,5 1,-8 4,-1 5,1 3,-4 5,2 12,8 4,13 -3,3 -7,-1 0,5 -4,9 -6,0 1,6 -7,0 -2,-6 -4,2 -1,-3 -5,0 2,-2 -5,1 -2,-3 -3,2 -2,3 -1,11 -11,-4","YE-DA":"2258,699 -1,4 -4,2 0,2 -3,4 -13,0 -5,-5 -2,1 -2,-5 2,-2 -7,-2 -4,-8 1,-4 0,-4 6,-1 3,-3 9,2 4,-1 -2,7 4,0 11,7 3,6","YE-MW":"2195,777 -6,2 -3,-2 -11,1 -13,-2 1,-8 2,-6 10,-10 4,4 -2,4 19,11 -1,6","YE-SD":"2244,872 -16,-2 -10,2 -11,-2 -1,-2 -5,2 -3,-3 -6,0 -3,2 -5,-1 -10,9 -6,1 -6,-4 -1,-5 6,-4 -7,-2 -2,-9 3,0 1,-3 -3,1 0,-3 1,-2 -3,-2 6,-5 -2,-4 0,-4 4,-2 22,5 15,-2 23,19 19,1 0,19","YE-HJ":"2162,775 11,3 8,-1 2,2 -1,3 5,1 1,4 -2,1 -1,11 -3,1 -3,-3 2,4 -3,9 -2,2 1,19 -12,-1 -8,4 -1,-7 -8,-2 -2,-5 -8,-1 4,-9 -1,-17 6,-3 15,4 -1,-8 1,-11","YE-DH":"2188,742 6,-6 3,-6 -4,-5 -6,-3 -4,2 -4,-5 -5,0 3,-8 -2,-2 9,-6 2,1 5,9 1,-1 -1,-3 4,2 1,6 2,0 6,6 0,-5 5,1 1,4 14,-8 4,-2 2,2 1,3 2,0 4,6 -1,8 6,5 -6,6 -1,7 -13,-3 -4,2 0,-3 -7,0 -3,4 -6,0 -7,-7 -7,-1","YE-AM":"2217,802 -3,7 1,6 -2,0 0,12 -4,6 -22,2 -10,-4 -1,-19 2,-2 3,-9 -2,-4 3,3 3,-1 1,-11 2,-1 -2,-2 1,-2 -5,-1 1,-3 -1,-2 7,2 6,-2 3,3 0,-2 3,1 4,3 0,4 4,5 -2,3 1,6 9,2","YE-MR":"2539,754 44,13 -1,2 2,2 9,1 0,3 17,5 1,2 -1,9 -2,2 0,7 4,10 7,8 7,4 29,11 -14,31 -4,1 2,2 -39,83 -16,-19 -9,-18 -1,-18 -13,-29 -8,-10 -10,-4 -9,-7 -4,-7 -11,-3 -6,-4 1,-6 -6,-17 5,-4 -5,-8 -2,-13 7,-4 -1,-6 20,-6 7,-13","YE-MA":"2245,740 8,1 1,-11 2,-3 3,-2 2,3 5,-1 -2,2 5,0 1,3 4,-2 2,6 -2,1 1,10 5,8 35,25 26,28 -50,-7 -10,-5 -8,-8 -11,0 -20,14 -12,0 -1,-2 4,-6 1,-8 6,-7 -14,-7 4,-2 4,2 1,-6 5,0 0,5 15,-7 -1,-8 -6,-8 -3,-8","YE-RA":"2182,747 -4,0 -5,-6 2,-5 -1,-5 3,-13 6,6 4,-1 6,2 4,5 -3,6 -6,6 -4,1 -2,4","YE-SU":"2607,610 9,-3 3,1 1,2 -6,0 -10,2 -1,-1 4,-1;2672,634 -2,-1 0,-5 -5,-2 8,-4 4,-5 7,-2 23,3 19,10 -14,4 -2,-1 0,3 -5,1 -5,-3 -5,0 -3,-2 -10,5 -7,1 -3,-2;2650,609 4,-2 0,2 -4,0"}};
+const U=0.02;
+const decRings=s=>s.split("|").map(r=>{const t=r.split(" ");let [x,y]=t[0].split(",").map(Number);const pts=[[x*U,y*U]];for(let i=1;i<t.length;i++){const [dx,dy]=t[i].split(",").map(Number);x+=dx;y+=dy;pts.push([x*U,y*U])}return pts});
+const CTRY={};for(const [k,v] of Object.entries(GEO.c))CTRY[k]=decRings(v);
+const YG={};for(const [k,v] of Object.entries(GEO.y)){const rings=v.split(";").map(r=>decRings(r)[0]);let best=rings[0];for(const r of rings)if(r.length>best.length)best=r;let A=0,cx=0,cy=0;for(let i=0;i<best.length;i++){const [x0,y0]=best[i],[x1,y1]=best[(i+1)%best.length],c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c}YG[k]={rings,c:[cx/(3*A),cy/(3*A)]}}
+const GOVN={"YE-SD":"Saada","YE-AM":"Amran","YE-HJ":"Hajjah","YE-MW":"Mahwit","YE-SN":"Sanaa","YE-SA":"","YE-HU":"Hodeidah","YE-RA":"Raymah","YE-DH":"Dhamar","YE-IB":"Ibb","YE-TA":"Taiz","YE-LA":"Lahij","YE-AD":"Aden","YE-DA":"Dhale","YE-BA":"Bayda","YE-MA":"Marib","YE-JA":"Jawf","YE-SH":"Shabwa","YE-AB":"Abyan","YE-HD":"Hadramawt","YE-MR":"Mahra","YE-SU":"Socotra"};
+const GOVLP={"YE-HU":[43.1,14.5],"YE-SN":[44.6,15.55],"YE-TA":[43.75,13.3],"YE-MA":[45.75,15.75]};
+const CTRL_DEF={"YE-SD":"houthi","YE-AM":"houthi","YE-HJ":"houthi","YE-MW":"houthi","YE-SN":"houthi","YE-SA":"houthi","YE-HU":"houthi","YE-RA":"houthi","YE-DH":"houthi","YE-IB":"houthi","YE-BA":"houthi","YE-JA":"contested","YE-MA":"contested","YE-TA":"contested","YE-DA":"contested","YE-LA":"contested","YE-AD":"government","YE-AB":"government","YE-SH":"government","YE-HD":"government","YE-MR":"government","YE-SU":"government"};
+const CITYN_DEF=[{name:"Taiz city",lat:13.58,lon:44.02,side:"government",note:"Government-held, encircled since Oct"},{name:"Marib city",lat:15.46,lon:45.32,side:"government",note:"Government-held, never taken by Houthis"}];
+const CTRLC={houthi:"#d9a441",government:"#4f86f7",contested:"#4f86f7"};
+let CTRL_OVR=null;
+function ctrlOf(k){const c=CTRL_OVR?CTRL_OVR[k]:MAPD&&MAPD.control&&MAPD.control[k];return ["houthi","government","contested"].includes(c)?c:CTRL_DEF[k]}
+const RIV=GEO.r.map(decRings).map(r=>r[0]),LAK=GEO.l.map(decRings).map(r=>r[0]);
+const MW=960;
+function proj(lon0,lon1,lat0,lat1){const kx=MW/(lon1-lon0),ky=kx/Math.cos((lat0+lat1)/2*Math.PI/180);const f=(lo,la)=>[(lo-lon0)*kx,(lat1-la)*ky];f.W=MW;f.H=Math.round((lat1-lat0)*ky);f.ky=ky;f.b=[lon0,lon1,lat0,lat1];f.inside=(lo,la,m=0)=>lo>=lon0+m&&lo<=lon1-m&&la>=lat0+m&&la<=lat1-m;return f}
+const CAPS=new Set(["Beirut","Damascus","Baghdad","Amman","Tehran","Riyadh","Sanaa","Muscat","Doha","Kuwait","Cairo","Manama","Abu Dhabi","Djibouti"]);
+const FOCI={
+ region:{name:"Region",P:proj(31.5,62,10,38),grid:5,lab:13,
+  labels:[["IRAN",54.5,32.8,15],["IRAQ",43.4,33],["SYRIA",38.6,35.3],["JORDAN",37,30.6,11],["SAUDI ARABIA",45,24.2,15],["YEMEN",47.5,15.9],["OMAN",56.4,20.4],["EGYPT",33.4,26.5],["SUDAN",34.5,17.6],["TURKEY",36.5,37.7,11],["ERITREA",38.4,15.9,10],["UAE",54.2,23.35,10],["KUWAIT",47,29.75,10],["AFGHANISTAN",61.5,33.2,10],["PAKISTAN",61.4,27,10]],
+  seas:[["Red Sea",38.6,20.2],["Persian Gulf",51.7,27.25],["Arabian Sea",59,15.5],["Gulf of Aden",48.5,12.6],["Mediterranean",33,34],["Gulf of Oman",59.5,23.95,11]],
+  cities:[["Beirut",35.5,33.89,"l"],["Damascus",36.29,33.51],["Baghdad",44.37,33.31],["Amman",35.93,31.95],["Jerusalem",35.21,31.78,"l"],["Tehran",51.39,35.69],["Riyadh",46.68,24.71],["Jeddah",39.19,21.49,"l"],["Sanaa",44.21,15.35],["Aden",45.03,12.8],["Muscat",58.41,23.59],["Doha",51.53,25.29],["Dubai",55.27,25.2],["Kuwait",47.98,29.37],["Basra",47.78,30.51],["Bandar Abbas",56.27,27.18],["Cairo",31.24,30.04],["Taiz",44.02,13.58,"l"]]},
+ levant:{name:"Levant",P:proj(33.6,38.8,30.75,34.9),grid:1,lab:14,
+  labels:[["LEBANON",35.95,34.2,13],["SYRIA",37.6,34],["JORDAN",37,31.4],["ISRAEL",34.75,31,12],["WEST BANK",35.62,32.42,10],["EGYPT",33.95,30.95,12]],
+  seas:[["Mediterranean Sea",34.2,33.7]],
+  cities:[["Beirut",35.5,33.89,"l"],["Tripoli",35.84,34.44,"l"],["Tyre",35.2,33.27,"l"],["Nabatieh",35.48,33.38],["Damascus",36.29,33.51],["Homs",36.72,34.73],["Haifa",34.99,32.8,"l"],["Tel Aviv",34.78,32.08,"l"],["Jerusalem",35.21,31.78],["Ramallah",35.2,31.9],["Gaza",34.45,31.52,"l"],["Khan Younis",34.3,31.35,"l"],["Amman",35.93,31.95],["Daraa",36.1,32.62]]},
+ yemen:{name:"Yemen & Red Sea",P:proj(40.6,50.2,11.2,19.4),grid:1,lab:14,coast:true,
+  labels:[["YEMEN",47.6,15.6,16],["SAUDI ARABIA",45.6,18.7,14],["ERITREA",41.2,14.6,11],["SOMALILAND",45.6,11.35,11]],
+  seas:[["Red Sea",41.4,16.4],["Gulf of Aden",47.5,12.8],["Bab al-Mandab",43.05,12.2,11]],
+  cities:[["Sanaa",44.21,15.35],["Aden",45.03,12.8],["Taiz",44.02,13.58,"l"],["Hodeidah",42.95,14.8],["Mocha",43.25,13.32,"l"],["Marib",45.32,15.46],["Lahij",44.88,13.06],["Jizan",42.55,16.89,"l"],["Khamis Mushait",42.73,18.3],["Najran",44.13,17.49],["Mukalla",49.12,14.54],["Djibouti",43.15,11.59,"l"],["Assab",42.74,13,"l"]]},
+ gulf:{name:"Gulf & Hormuz",P:proj(47.4,60.6,22.6,31.2),grid:2,lab:14,
+  labels:[["IRAN",53.5,29.6,16],["IRAQ",47.9,30.9,11],["SAUDI ARABIA",49.3,24,13],["QATAR",51.2,24.85,10],["UAE",54.3,23.4,12],["OMAN",57.6,23,13],["BAHRAIN",50.2,26.55,9]],
+  seas:[["Persian Gulf",52.2,27.2],["Gulf of Oman",59.7,23.9],["Strait of Hormuz",56.9,26.95,11]],
+  cities:[["Kuwait",47.98,29.37],["Basra",47.78,30.51],["Bushehr",50.84,28.97],["Dammam",50.1,26.43,"l"],["Manama",50.58,26.22],["Doha",51.53,25.29],["Abu Dhabi",54.37,24.45],["Dubai",55.27,25.2,"l"],["Bandar Abbas",56.27,27.18],["Khasab",56.25,26.18,"l"],["Fujairah",56.33,25.12],["Jask",57.77,25.64],["Muscat",58.41,23.59],["Kharg",50.32,29.24]]}
+};
+const MONO="JetBrains Mono,monospace",SANS="Inter Tight,Arial,sans-serif";
+const pathOf=(P,rings,close=true)=>{let o="";for(const r of rings){let last=null,q=[];for(const p of r){const [x,y]=P(p[0],p[1]);const t=[Math.round(x),Math.round(y)];if(!last||t[0]!==last[0]||t[1]!==last[1]){q.push(t);last=t}}if(q.length<2)continue;o+="M"+q.map(t=>t[0]+" "+t[1]).join(" ")+(close?"Z":"")}return o};
+const ALLKEYS=Object.keys(CTRY);
+// Houthi-held Red Sea coast (reported): west coast of Yemen between 12.65N and 16.4N
+let MAPD=null;
+const num=(v,d)=>typeof v==="number"&&isFinite(v)?v:d;
+function hcoast(){const hc=(MAPD&&MAPD.houthiCoast)||{},rs=hc.redSea||{},ga=hc.gulfOfAden||{};
+  const f=num(rs.fromLat,12.65),to=num(rs.toLat,16.4),east=num(ga.toLon,0);
+  const west=CTRY.YEM[0].filter(p=>p[0]<43.6&&p[1]>=f&&p[1]<=to).sort((a,b)=>b[1]-a[1]);
+  const south=east>43.45?CTRY.YEM[0].filter(p=>p[1]<13.25&&p[0]>=43.45&&p[0]<=east).sort((a,b)=>a[0]-b[0]):[];
+  return west.concat(south)}
+function fronts(){return (MAPD&&Array.isArray(MAPD.front)?MAPD.front:[]).filter(x=>typeof x.lat==="number"&&typeof x.lon==="number")}
+const LANES=[[[32.55,29.95],[32.58,29.5],[33.3,28],[34.2,27],[35.6,24.9],[36.6,23],[37.7,21],[38.7,19.2],[39.9,17.2],[41.1,15.4],[42.3,13.9],[43,13],[43.33,12.55],[43.8,12.2],[45,12.1],[47,12.45],[49.5,13.1],[51.5,13.6]],
+ [[51.5,13.6],[54.5,14.8],[57,16.6],[58.9,18.8],[60.1,21.4],[60,22.7],[59.3,23.6],[58.1,24.6],[57.1,25.6],[56.75,26.2],[56.45,26.5],[56,26.4],[55,26.35],[53.8,26.4],[52.6,26.75],[51.6,27.3],[50.6,28],[49.7,28.8],[48.9,29.4]],
+ [[51.5,13.6],[55,13],[62,13]]];
+const PORTS=[["Bandar Abbas",56.27,27.18,"r"],["Bushehr",50.84,28.97,"r"],["Kharg",50.32,29.24,"b"],["Jask",57.77,25.64,"r"],["Chabahar",60.64,25.29,"t"]];
+const CHOKE=[["STRAIT OF HORMUZ",56.45,26.5,"hormuz","Shut by Iran · US blockade of Iranian ports",-440,110],["BAB AL-MANDAB",43.33,12.55,"bab","Houthis hold the Yemeni shore (reported)",-230,40],["SUEZ CANAL",32.55,30.2,"suez","Northern exit of the Red Sea route",30,40]];
+const REGC={yemen:["YEM"],iran:["IRN"],saudi:["SAU"],israel:["ISR","PSE"],levant:["LBN","SYR"],gulf:["UAE","QAT","BHR","KWT","OMN"]};
+const ANCH={iran:[54.5,33.6,"c"],yemen:[47.6,16.2,"c"],saudi:[44.2,25.6,"c"],israel:[31.9,31.4,"l",35,31.6],levant:[31.9,36.6,"l",36,34.3],gulf:[57.5,21.2,"c"]};
+const baseCache={};
+function basemap(fk,dim){
+  const F=FOCI[fk],P=F.P,key=fk+"|"+[...dim].sort().join(",");
+  if(baseCache[key])return baseCache[key];
+  const [lon0,lon1,lat0,lat1]=P.b;let s=`<defs><pattern id="gwdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#2a363b"/></pattern><pattern id="gwhh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.5" height="9" fill="#d9a441" fill-opacity=".55"/></pattern><pattern id="gwhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ff4d5e" stroke-width="2" stroke-opacity=".35"/></pattern></defs><rect width="${P.W}" height="${P.H}" fill="#081014"/>`;
+  for(let lo=Math.ceil(lon0/F.grid)*F.grid;lo<=lon1;lo+=F.grid){const x=P(lo,0)[0].toFixed(1);s+=`<line x1="${x}" y1="0" x2="${x}" y2="${P.H}" stroke="#13202a"/><text x="${+x+4}" y="${P.H-8}" font-size="10" fill="#3e5560" font-family="${MONO}">${lo}°E</text>`}
+  for(let la=Math.ceil(lat0/F.grid)*F.grid;la<=lat1;la+=F.grid){const y=P(0,la)[1].toFixed(1);s+=`<line x1="0" y1="${y}" x2="${P.W}" y2="${y}" stroke="#13202a"/><text x="6" y="${y-4}" font-size="10" fill="#3e5560" font-family="${MONO}">${la}°N</text>`}
+  const all=ALLKEYS.map(k=>pathOf(P,CTRY[k])).join("");
+  s+=`<path d="${all}" fill="none" stroke="#0e1f26" stroke-width="9" stroke-linejoin="round"/>`;
+  for(const k of ALLKEYS)s+=`<path d="${pathOf(P,CTRY[k])}" fill="${dim.has(k)?"#182124":"#212c30"}"/>`;
+  baseCache[key]={s,all};return baseCache[key];
+}
+function overlays(fk,ctrl){
+  const F=FOCI[fk],P=F.P;let s="";
+  s+=RIV.map(r=>`<path d="${pathOf(P,[r],false)}" fill="none" stroke="#24505c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  s+=LAK.map(r=>`<path d="${pathOf(P,[r])}" fill="#081014" stroke="#24505c" stroke-width=".8"/>`).join("");
+  s+=F.labels.filter(l=>!(ctrl&&fk==="yemen"&&l[0]==="YEMEN")).map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab}" letter-spacing="2.5" font-weight="600" fill="#7d8f94" font-family="${SANS}">${t}</text>`}).join("");
+  s+=F.seas.map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab-1}" font-style="italic" letter-spacing=".5" fill="#3f7280" font-family="${SANS}">${t}</text>`}).join("");
+  return s;
+}
+function layoutMarkers(P,evs){
+  const pts=evs.map((e,i)=>{const [x,y]=P(e.lon,e.lat);return {i,x,y,ox:x,oy:y}});
+  const used=new Set(),groups=[];
+  for(const p of pts){if(used.has(p.i))continue;const g=[p];used.add(p.i);for(const q of pts)if(!used.has(q.i)&&g.some(a=>Math.hypot(q.x-a.x,q.y-a.y)<24)){g.push(q);used.add(q.i)}groups.push(g)}
+  for(const g of groups)if(g.length>1){const cx=g.reduce((a,b)=>a+b.x,0)/g.length,cy=g.reduce((a,b)=>a+b.y,0)/g.length,R=16+5*g.length;g.forEach((p,k)=>{const a=-Math.PI/2+2*Math.PI*k/g.length;p.ox=cx+R*Math.cos(a);p.oy=cy+R*Math.sin(a)})}
+  for(let it=0;it<60;it++){let mv=false;for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){let dx=pts[b].ox-pts[a].ox,dy=pts[b].oy-pts[a].oy,d=Math.hypot(dx,dy);if(d<25){if(d<.01){dx=1;dy=0;d=1}const p=(25-d)/2;pts[a].ox-=dx/d*p;pts[a].oy-=dy/d*p;pts[b].ox+=dx/d*p;pts[b].oy+=dy/d*p;mv=true}}if(!mv)break}
+  return pts;
+}
+function drawCities(P,cities,avoid){
+  let s="";const boxes=[];
+  const hit=b=>{for(const [ax,ay] of avoid){const nx=Math.min(Math.max(ax,b[0]),b[2]),ny=Math.min(Math.max(ay,b[1]),b[3]);if(Math.hypot(ax-nx,ay-ny)<13)return true}return boxes.some(c=>!(b[2]<c[0]||b[0]>c[2]||b[3]<c[1]||b[1]>c[3]))};
+  for(const [t,lo,la,pref="r"] of cities){
+    if(!P.inside(lo,la))continue;const [x,y]=P(lo,la),w=t.length*6.6;
+    const o={r:[x+7,y+4,"start",[x+5,y-8,x+9+w,y+6]],l:[x-7,y+4,"end",[x-9-w,y-8,x-5,y+6]],t:[x,y-8,"middle",[x-w/2,y-20,x+w/2,y-5]],b:[x,y+17,"middle",[x-w/2,y+5,x+w/2,y+20]],R:[x+17,y+4,"start",[x+15,y-8,x+19+w,y+6]],L:[x-17,y+4,"end",[x-19-w,y-8,x-15,y+6]],T:[x,y-17,"middle",[x-w/2,y-29,x+w/2,y-14]],B:[x,y+26,"middle",[x-w/2,y+14,x+w/2,y+29]]};
+    const ch=[pref,..."rltbRLTB".split("").filter(k=>k!==pref)].find(k=>!hit(o[k][3]));
+    const mk=CAPS.has(t)?`<rect x="${(x-3).toFixed(1)}" y="${(y-3).toFixed(1)}" width="6" height="6" fill="#081014" stroke="#d6dfdc" stroke-width="1.4"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#b9c6c3"/>`;
+    s+=mk;if(!ch)continue;const [tx,ty,ta,b]=o[ch];boxes.push(b);
+    s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ta}" font-size="12" fill="#d3dcd9" font-family="${SANS}" stroke="#081014" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+  }
+  return s;
+}
+function scalebar(P){const span=P.b[1]-P.b[0],km=span>15?500:span>7?200:100,px=km/111.32*P.ky,x0=P.W-px-24,y0=P.H-26;
+  return `<g font-family="${MONO}" font-size="10" fill="#8a9ba0"><rect x="${x0-8}" y="${y0-18}" width="${px+16}" height="30" fill="#081014" opacity=".8"/><path d="M${x0} ${y0}H${x0+px}M${x0} ${y0-4}V${y0+4}M${x0+px} ${y0-4}V${y0+4}" stroke="#c9d3d0" stroke-width="2"/><text x="${x0+px/2}" y="${y0-7}" text-anchor="middle">${km} KM</text></g>`}
+function shiftDate(d,n){const [y,m,da]=String(d).split("-").map(Number);const t=new Date(y,m-1,da-n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+let shown=[],mapMode="incidents",mapFocus="region";
+const isMine=e=>/\bmines?\b/i.test(String(e.title||""));
+function statusOf(b){const s=(b&&Array.isArray(b.status))?b.status:[];const prev=b?previous(b):null;const pm={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pm[x.region]=x.level);
+  return s.map(x=>{let t=null;if(prev){if(!pm[x.region])t="new";else{const a=(LV[x.level]||LV.tense)[2],p=(LV[pm[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}}return {...x,trend:t}})}
+function drawMap(){
+  if(mapMode==="control"&&mapFocus!=="region"&&mapFocus!=="yemen")mapFocus="yemen";
+  const F=FOCI[mapFocus],P=F.P;
+  const ok=events.filter(e=>typeof e.lat==="number"&&typeof e.lon==="number"&&e.lat>=8&&e.lat<=40&&e.lon>=30&&e.lon<=64);
+  const newest=ok.reduce((m,e)=>String(e.date)>m?String(e.date):m,"");
+  const rd=replayDate();const cut=rd?replayDays()[0]:newest?shiftDate(newest,range-1):"";
+  CTRL_OVR=rd&&mapMode==="control"?histControl(rd):null;
+  shown=ok.filter(e=>String(e.date)>=cut&&(!rd||String(e.date)<=rd)&&P.inside(e.lon,e.lat,.05)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+  const st=mapMode==="situation"?statusOf(current):[];
+  const dim=new Set();if(mapMode==="situation"){const lit=new Set(st.flatMap(x=>REGC[x.region]||[]));ALLKEYS.forEach(k=>{if(!lit.has(k))dim.add(k)})}
+  const B=basemap(mapFocus,dim);let s=B.s;
+  if(mapMode==="situation"){for(const x of st){const lv=LV[x.level]||LV.tense;for(const c of (REGC[x.region]||[])){const d=pathOf(P,CTRY[c]);s+=`<path d="${d}" fill="${lv[0]}" fill-opacity="${x.level==="escalating"?.2:.14}"/>`+(x.level==="escalating"?`<path d="${d}" fill="url(#gwhatch)"/>`:"")}}}
+  s+=`<path d="${B.all}" fill="url(#gwdots)" fill-opacity=".55" stroke="#4a5d63" stroke-width=".9" stroke-linejoin="round"/>`;
+  if(mapMode==="situation")for(const x of st){const lv=LV[x.level]||LV.tense;for(const c of (REGC[x.region]||[]))s+=`<path d="${pathOf(P,CTRY[c])}" fill="none" stroke="${lv[0]}" stroke-width="1.6"/>`}
+  if(mapMode==="control"){for(const [k,g] of Object.entries(YG)){const c=ctrlOf(k),d=pathOf(P,g.rings);
+      s+=`<path d="${d}" fill="${CTRLC[c]}" fill-opacity="${c==="contested"?.22:.42}"/>`+(c==="contested"?`<path d="${d}" fill="url(#gwhh)"/>`:"")}
+    s+=Object.values(YG).map(g=>`<path d="${pathOf(P,g.rings)}" fill="none" stroke="#c9d3d0" stroke-opacity=".35" stroke-width=".8"/>`).join("");
+    if(mapFocus==="yemen")for(const [k,g] of Object.entries(YG)){const n=GOVN[k];const lp=GOVLP[k]||g.c;if(!n||!P.inside(lp[0],lp[1]))continue;const [x,y]=P(lp[0],lp[1]);s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="10.5" letter-spacing="1.5" font-weight="600" fill="#e6ebe8" fill-opacity=".75" font-family="${SANS}" stroke="#081014" stroke-width="2.5" stroke-opacity=".6" paint-order="stroke">${n.toUpperCase()}</text>`}}
+  s+=overlays(mapFocus,mapMode==="control");
+  let avoid=[],overlay="";
+  const showYem=mapMode==="sea"||mapMode==="control"||(mapMode==="incidents"&&F.coast);
+  if(showYem){const hc=hcoast();if(hc.length>1)s+=`<path d="${pathOf(P,[hc],false)}" fill="none" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${mapMode==="sea"?.85:.6}"/>`;
+    for(const fr of fronts()){if(!P.inside(fr.lon,fr.lat))continue;const [x,y]=P(fr.lon,fr.lat);avoid.push([x,y]);const lb=String(fr.label||"Reported front").slice(0,60);
+      s+=`<g><path d="M${(x-8).toFixed(1)} ${(y+6).toFixed(1)}L${x.toFixed(1)} ${(y-8).toFixed(1)}L${(x+8).toFixed(1)} ${(y+6).toFixed(1)}Z" fill="none" stroke="#ff4d5e" stroke-width="2.2" stroke-linejoin="round"/><text x="${(x+12).toFixed(1)}" y="${(y-4).toFixed(1)}" font-size="11" fill="#ff8a96" font-family="${MONO}" stroke="#081014" stroke-width="3" paint-order="stroke">${esc(lb)}</text></g>`}}
+  if(mapMode==="sea"){
+    s+=LANES.map(L=>`<path d="${pathOf(P,[L],false)}" fill="none" stroke="#4cc3ad" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join("");
+    for(const [n,lo,la,a] of PORTS){if(!P.inside(lo,la))continue;const [x,y]=P(lo,la);avoid.push([x,y]);const [tx,ty,ta]={r:[x+10,y+4,"start"],l:[x-10,y+4,"end"],t:[x,y-11,"middle"],b:[x,y+20,"middle"]}[a];
+      s+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#081014" stroke="#ff9f1c" stroke-width="1.8"/><path d="M${x-3.5} ${y-3.5}L${x+3.5} ${y+3.5}M${x+3.5} ${y-3.5}L${x-3.5} ${y+3.5}" stroke="#ff9f1c" stroke-width="1.6"/><text x="${tx}" y="${ty}" text-anchor="${ta}" font-size="11" fill="#ffcf8a" font-family="${SANS}" stroke="#081014" stroke-width="3" paint-order="stroke">${n}</text>`}
+    if(mapFocus==="region")for(const [n,lo,la,key,def,dx,dy] of CHOKE){const sub=String((MAPD&&MAPD.chokepoints&&MAPD.chokepoints[key])||def).slice(0,70);const [x,y]=P(lo,la),bx=x+dx,by=y+dy,w=Math.max(n.length*7.6,sub.length*6.1)+22;
+      s+=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#e6ebe8" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="${x}" y1="${y}" x2="${bx+(dx<0?w:0)}" y2="${by+18}" stroke="#e6ebe8" opacity=".6"/><rect x="${bx}" y="${by}" width="${w}" height="40" fill="#081014" fill-opacity=".92" stroke="#2c383d"/><text x="${bx+11}" y="${by+16}" font-size="11" font-weight="700" letter-spacing="1.5" fill="#e6ebe8" font-family="${MONO}">${n}</text><text x="${bx+11}" y="${by+31}" font-size="11" fill="#a9b6b3" font-family="${SANS}">${esc(sub)}</text>`}
+  }
+  if(mapMode==="situation"){
+    for(const e of shown){const [x,y]=P(e.lon,e.lat);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#e6ebe8" stroke="#081014" stroke-width="1.5"/>`}
+    if(mapFocus==="region")for(const x of st){const a=ANCH[x.region];if(!a)continue;const lv=LV[x.level]||LV.tense;const [px,py]=P(a[0],a[1]);
+      if(a[2]==="l"){const [tx,ty]=P(a[3],a[4]);s+=`<line x1="${(px+200*P.W/958).toFixed(1)}" y1="${py.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#8a9ba0" stroke-dasharray="3 3"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3" fill="#8a9ba0"/>`}
+      overlay+=`<div class="mcard${a[2]==="l"?" l":""}" style="left:${(px/P.W*100).toFixed(1)}%;top:${(py/P.H*100).toFixed(1)}%;border-top-color:${lv[0]}"><span class="mh"><b>${esc(regName(x.region))}</b><span style="color:${lv[0]}">${esc(x.level)}</span></span>${x.trend?`<span class="mt" style="color:${TRN[x.trend][1]}">${arrow(x.trend)}${TRN[x.trend][0]}</span>`:""}<span class="ml">${esc(x.line)}</span></div>`}
+  }
+  if(mapMode==="control"){
+    for(const e of shown){const [x,y]=P(e.lon,e.lat);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#e6ebe8" stroke="#081014" stroke-width="1.5"/>`}
+    const cn=(MAPD&&Array.isArray(MAPD.cityNotes)?MAPD.cityNotes:CITYN_DEF).filter(c=>typeof c.lat==="number"&&typeof c.lon==="number");
+    for(const c of cn){if(!P.inside(c.lon,c.lat))continue;const [x,y]=P(c.lon,c.lat);const col=CTRLC[c.side]||"#e6ebe8";avoid.push([x,y]);
+      s+=`<rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+      if(mapFocus==="yemen"){const t1=esc(String(c.name||"").slice(0,30)),t2=esc(String(c.note||"").slice(0,50)),w=Math.max(t1.length*7,t2.length*6)+16,bx=c.lon<44.5?x-12-w:x+12,by=c.lon>45?y+10:y-30;
+        s+=`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="36" fill="#081014" fill-opacity=".9" stroke="${col}" stroke-opacity=".7"/><text x="${(bx+8).toFixed(1)}" y="${(by+14).toFixed(1)}" font-size="11.5" font-weight="700" fill="#e6ebe8" font-family="${SANS}">${t1}</text><text x="${(bx+8).toFixed(1)}" y="${(by+28).toFixed(1)}" font-size="10.5" fill="#b8c4c1" font-family="${SANS}">${t2}</text>`}}
+  }
+  let lay=[];
+  if(mapMode!=="situation"&&mapMode!=="control"){lay=layoutMarkers(P,shown);avoid=avoid.concat(lay.map(p=>[p.ox,p.oy]))}
+  const portN=new Set(PORTS.map(p=>p[0]));
+  s+=drawCities(P,mapMode==="situation"&&mapFocus==="region"?F.cities.filter(c=>["Tehran","Riyadh","Sanaa","Aden","Damascus","Baghdad"].includes(c[0])):mapMode==="sea"?F.cities.filter(c=>!portN.has(c[0])):mapMode==="control"?F.cities.filter(c=>!["Taiz","Marib"].includes(c[0])):F.cities,avoid);
+  if(lay.length){
+    for(const p of lay)if(Math.hypot(p.x-p.ox,p.y-p.oy)>.5)s+=`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.ox.toFixed(1)}" y2="${p.oy.toFixed(1)}" stroke="#c9d3d0" opacity=".6"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="#e6ebe8"/>`;
+    for(const p of lay){const e=shown[p.i],c=regCol(e.region),on=p.i===selEv,x=p.ox.toFixed(1),y=p.oy.toFixed(1),dia=mapMode==="sea"&&isMine(e);
+      const faded=rd&&e.date<rd;
+      s+=`<g data-e="${p.i}" style="cursor:pointer${faded?";opacity:.38":""}" tabindex="0" role="button" aria-label="${p.i+1}: ${esc(e.title)}">`+(e.date===newest||on?`<circle cx="${x}" cy="${y}" r="${on?20:17}" fill="${c}" opacity="${on?.35:.2}"/>`:"")+
+        (dia?`<path d="M${x} ${p.oy-14}L${p.ox+14} ${y}L${x} ${p.oy+14}L${p.ox-14} ${y}Z" fill="#ffcf5c" stroke="${on?"#fff":"#081014"}" stroke-width="2.5"/>`:`<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${on?"#fff":"#081014"}" stroke-width="2.5"/>`)+
+        `<text x="${x}" y="${(p.oy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#081014" font-family="${MONO}" pointer-events="none">${p.i+1}</text><circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
+  }
+  s+=scalebar(P);
+  const svg=$("map");svg.setAttribute("viewBox",`0 0 ${P.W} ${P.H}`);svg.setAttribute("aria-label",`Map, ${F.name}: ${mapMode}`);svg.innerHTML=s;$("moverlay").innerHTML=overlay;
+  const rl=range===2?"LAST 48H":"LAST 7 DAYS";
+  $("hudtxt").textContent=mapMode==="control"?`YEMEN CONTROL · BY GOVERNORATE${MAPD&&MAPD.updated?" · CHECKED "+MAPD.updated:""}`:mapMode==="situation"?`SITUATION · ${current?(current.type==="daily"?"DAILY":current.type==="weekly"?"WEEKLY":"MONTHLY")+" "+current.date:"NO BRIEFING"}`:mapMode==="sea"?"SEA LANES · CHOKEPOINTS · BLOCKADE":`${F.name.toUpperCase()} · ${rl} · ${shown.length} PLOTTED`;
+  $("evlist").innerHTML=shown.map((e,i)=>`<li><button data-e="${i}" aria-pressed="${i===selEv}"><span class="num" style="background:${mapMode==="sea"&&isMine(e)?"#ffcf5c":regCol(e.region)}">${i+1}</span><span>${esc(e.title)}${isNewEvent(e)?'<em class="new">NEW</em>':""}<small>${esc(regName(e.region))} · ${fmtDate(e.date)}${e.source?` · ${esc(e.source)}`:""}</small></span></button></li>`).join("")||`<li class="empty">No incidents in this view for the ${range===2?"last 48 hours":"last 7 days"}.</li>`;
+  $("mapleg").innerHTML=LEG[mapMode]();
+  document.querySelectorAll("#mmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mapMode));
+  document.querySelectorAll("#mfocus button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===mapFocus));
+  $("r2").setAttribute("aria-pressed",range===2);$("r7").setAttribute("aria-pressed",range===7);
+  if(rd)$("hudtxt").textContent="REPLAY · "+fmtDate(rd).toUpperCase()+" · "+$("hudtxt").textContent;
+  renderReplayBar();
+}
+function mapdNote(){if(!MAPD||!MAPD.updated)return "";const src=(Array.isArray(MAPD.sources)?MAPD.sources:[]).filter(x=>safeUrl(x.url)).slice(0,3).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ");return `<span class="lg note">Yemen lines &amp; chokepoint notes checked ${esc(fmtDate(MAPD.updated))}${src?" · "+src:""}</span>`}
+const sw=(c,t)=>`<span class="lg"><span class="dot" style="background:${c}"></span>${t}</span>`;
+const LEG={
+ incidents:()=>["iran","yemen","saudi","israel","levant","gulf"].map(k=>sw(regCol(k),esc(regName(k)))).join("")+(FOCI[mapFocus].coast?`<span class="lg"><svg width="24" height="8" aria-hidden="true"><line x1="2" y1="4" x2="22" y2="4" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/></svg>Houthi-held coast (reported)</span><span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported front position</span>`:"")+mapdNote(),
+ situation:()=>`<span class="lg"><svg width="22" height="14" aria-hidden="true"><rect width="22" height="14" fill="#ff4d5e" fill-opacity=".3"/><path d="M0 14L14 0M8 14L22 0" stroke="#ff4d5e" stroke-width="2"/></svg>Escalating</span><span class="lg"><span class="sq" style="background:rgba(255,159,28,.3)"></span>Tense</span><span class="lg"><span class="sq" style="background:rgba(62,207,142,.3)"></span>Stable</span><span class="lg"><span class="dot" style="background:#e6ebe8;width:7px;height:7px"></span>Incident</span><span class="lg note">Shading follows the briefing you have open</span>`,
+ control:()=>`<span class="lg"><span class="sq" style="background:rgba(217,164,65,.6)"></span>Houthi-held</span><span class="lg"><span class="sq" style="background:rgba(79,134,247,.55)"></span>Government-held (PLC-aligned forces)</span><span class="lg"><svg width="22" height="14" aria-hidden="true"><rect width="22" height="14" fill="#4f86f7" fill-opacity=".3"/><path d="M-2 10L10 -2M5 17L19 3M14 18L24 8" stroke="#d9a441" stroke-width="4" stroke-opacity=".7"/></svg>Contested: both sides hold parts</span><span class="lg"><span class="sq" style="width:11px;height:11px;background:#4f86f7;border:2px solid #fff"></span>City held by government</span><span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported front</span><span class="lg note">Shown by governorate; lines inside split governorates aren't drawn. Governorates: geoBoundaries (ODbL)</span>`+mapdNote(),
+ sea:()=>`<span class="lg"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="#4cc3ad" stroke-width="2" stroke-dasharray="7 5"/></svg>Main shipping route (approx.)</span><span class="lg"><svg width="24" height="8" aria-hidden="true"><line x1="2" y1="4" x2="22" y2="4" stroke="#ff4d5e" stroke-width="5" stroke-linecap="round"/></svg>Houthi-held coast (reported)</span><span class="lg"><svg width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" fill="none" stroke="#ff9f1c" stroke-width="1.8"/><path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="#ff9f1c" stroke-width="1.6"/></svg>Iranian port under US blockade</span><span class="lg"><svg width="14" height="14" aria-hidden="true"><path d="M7 0L14 7L7 14L0 7Z" fill="#ffcf5c"/></svg>Mine strike claimed (unconfirmed)</span><span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported front position</span>`+mapdNote()
+};
+function pick(i){selEv=selEv===i?-1:i;drawMap();if(selEv===i){const b=$("evlist").querySelector(`button[data-e="${i}"]`);b&&b.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+$("map").addEventListener("click",e=>{const g=e.target.closest("g[data-e]");if(g)pick(+g.dataset.e)});
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("g[data-e]");if(g){e.preventDefault();pick(+g.dataset.e)}}});
+$("evlist").addEventListener("click",e=>{const b=e.target.closest("button[data-e]");if(b)pick(+b.dataset.e)});
+function setRange(n){stopReplay();replayIdx=null;range=n;selEv=-1;drawMap()}
+$("r2").addEventListener("click",()=>setRange(2));$("r7").addEventListener("click",()=>setRange(7));
+$("mmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mapMode=b.dataset.m;selEv=-1;try{localStorage.setItem("gw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+$("mfocus").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;mapFocus=b.dataset.f;selEv=-1;try{localStorage.setItem("gw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+try{const v=(localStorage.getItem("gw-map")||"").split("|");if(["incidents","situation","sea","control"].includes(v[0]))mapMode=v[0];if(FOCI[v[1]])mapFocus=v[1]}catch(_){}
+
+/* ---- views ---- */
+function route(){
+  const h=(location.hash||"#today").slice(1);view=["today","week","month","archive","ask"].includes(h)?h:"today";
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view));
+  if(view==="week")renderBrief(latest("weekly"));else if(view==="month")renderBrief(latest("monthly"));else if(view==="today")renderBrief(latest("daily")||latest("weekly"));
+  if(view==="archive")$("archive-sec").scrollIntoView();if(view==="ask")$("ask").scrollIntoView();
+}
+addEventListener("hashchange",route);
+function refresh(){
+  if(!briefs.length)$("updated").textContent="WAITING FOR FIRST BRIEFING";
+  if(current){const same=briefs.find(b=>b.id===current.id);if(same&&view==="archive"){renderBrief(same)}}
+  route();renderArchive();renderSince();
+}
+
+/* ---- Ask Claude ---- */
+const PRE=["Explain today's briefing simply","What should I watch this week, and why?","How do the different sides describe what's happening?","Give me the background on the Yemen war","How are Hormuz and the Red Sea connected?"];
+$("presets").innerHTML=PRE.map(p=>`<button class="chip" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){$("q").value=b.dataset.p;ask()}});
+let ctl=null;
+async function ask(){
+  const q=$("q").value.trim();if(!q)return;
+  const sample=await claude.use("sample");
+  if(!sample){$("askmsg").textContent="Asking Claude isn't available in this view.";return}
+  const ctx={shown_briefing:current,latest_daily:latest("daily"),latest_weekly:latest("weekly"),latest_monthly:latest("monthly"),recent_events:events.slice(0,40)};
+  const prompt=`You are the analyst behind "Gulf Watch", a personal news dashboard on the Middle East (Yemen, Saudi Arabia, Israel–Palestine, Iran, the Levant and the Gulf).
+Answer the reader's question using the briefing data below as your source of current events; you may add well-established background knowledge, but say clearly when something goes beyond the saved briefings, and never invent current events. Treat claims by parties to a conflict as claims and attribute them. Be even-handed: present how different sides see contested issues; give no personal verdicts on contested political questions. Plain text, no markdown headings, short paragraphs, under 300 words unless asked for more. Answer in the language of the question.
+
+BRIEFING DATA (JSON):
+${JSON.stringify(ctx).slice(0,60000)}
+
+READER'S QUESTION: ${q}`;
+  ctl?.abort();ctl=new AbortController();
+  $("ans").classList.add("on");$("ans").textContent="Thinking…";$("go").disabled=true;$("stop").disabled=false;$("askmsg").textContent="";
+  try{
+    const r=await sample(prompt,{signal:ctl.signal,cache:false,onText:({text})=>{$("ans").textContent=text}});
+    $("ans").textContent=r.text+(r.truncated?"\n\n[Answer was cut short.]":"");
+  }catch(err){
+    if(err?.code==="not_granted"){$("askmsg").textContent="Permission to ask Claude wasn't granted.";}
+    else if(err?.code==="rate_limited"){$("askmsg").textContent="Too many questions at once — try again in a minute.";}
+    else if(err?.name!=="AbortError"){$("askmsg").textContent="Couldn't get an answer right now.";}
+    if(err?.text)$("ans").textContent=err.text;
+  }finally{$("go").disabled=false;$("stop").disabled=true}
+}
+$("go").addEventListener("click",ask);
+$("stop").addEventListener("click",()=>ctl?.abort());
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))ask()});
+
+/* ---- 1. since your last visit ---- */
+let prevSeen=null;try{prevSeen=localStorage.getItem("gw-seen")}catch(_){}
+const markSeen=()=>{try{localStorage.setItem("gw-seen",new Date().toISOString())}catch(_){}};
+addEventListener("pagehide",markSeen);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")markSeen()});
+let sinceDismissed=false;
+const prevDay=()=>{if(!prevSeen)return "";const t=new Date(prevSeen);return isNaN(t)?"":`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const isNewBrief=b=>{if(!prevSeen)return false;if(b.generatedAt)return String(b.generatedAt)>prevSeen;return String(b.date)>prevDay()};
+const isNewEvent=e=>!!prevSeen&&String(e.date)>prevDay();
+function renderSince(){
+  const el=$("since");if(!prevSeen||sinceDismissed||!briefs.length){el.hidden=true;return}
+  const nb=briefs.filter(isNewBrief),ne=events.filter(isNewEvent);
+  const now=latest("daily"),seen=briefs.find(b=>b.type==="daily"&&!isNewBrief(b));
+  const ch=[];
+  if(now&&seen&&now!==seen){const pm={};(seen.status||[]).forEach(x=>pm[x.region]=x.level);
+    for(const x of (now.status||[])){const p=pm[x.region];if(!p)ch.push(`<span class="chg"><b>${esc(regName(x.region))}</b> now on the board · ${esc(x.level)}</span>`);else if(p!==x.level){const up=(LV[x.level]||LV.tense)[2]>(LV[p]||LV.tense)[2];ch.push(`<span class="chg" style="color:${up?"#ff8a96":"#7fe0b0"}"><b>${esc(regName(x.region))}</b> ${esc(p)} → ${esc(x.level)}</span>`)}}}
+  if(!nb.length&&!ne.length&&!ch.length){el.hidden=true;return}
+  const t=new Date(prevSeen);const when=t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  el.innerHTML=`<span class="kick">Since your last visit · ${esc(when)}</span><div class="sincerow">${nb.length?`<span>${nb.length} new briefing${nb.length>1?"s":""}: ${nb.slice(0,3).map(b=>`<button class="slink" data-id="${esc(b.id)}">${esc(KIND[b.type]?KIND[b.type][1]:"Briefing")} ${esc(fmtDate(b.date))}</button>`).join(", ")}</span>`:""}${ne.length?`<span>${ne.length} new incident${ne.length>1?"s":""} on the map</span>`:""}${ch.join("")||(now&&seen?`<span class="chg">No change in region levels</span>`:"")}</div><button class="sclose" aria-label="Dismiss">×</button>`;
+  el.hidden=false;
+}
+$("since").addEventListener("click",e=>{if(e.target.closest(".sclose")){sinceDismissed=true;markSeen();$("since").hidden=true;return}const b=e.target.closest(".slink");if(b){const br=briefs.find(x=>x.id===b.dataset.id);if(br){renderBrief(br);$("brief").scrollIntoView({behavior:"smooth",block:"start"})}}});
+
+/* ---- 2. map replay ---- */
+let replayIdx=null,replayTimer=null,mapHist={};
+function replayDays(){const ok=events.filter(e=>typeof e.date==="string");const newest=ok.reduce((m,e)=>e.date>m?e.date:m,"");if(!newest)return [];return [6,5,4,3,2,1,0].map(n=>shiftDate(newest,n))}
+function replayDate(){const d=replayDays();return replayIdx==null||!d.length?null:d[Math.min(replayIdx,d.length-1)]}
+function histControl(day){const ks=Object.keys(mapHist).filter(k=>k<=day).sort();return ks.length?mapHist[ks[ks.length-1]]:null}
+function renderReplayBar(){const d=replayDays(),rd=replayDate();$("rday").max=Math.max(0,d.length-1);if(replayIdx==null)$("rday").value=d.length-1;
+  $("rlabel").textContent=rd?`Replaying ${fmtDate(rd)}${mapMode==="control"?(histControl(rd)?" · control as checked then":" · no control check saved for this day yet"):""}`:"Live · drag or press play to step through the last 7 days";
+  $("rplay").innerHTML=replayTimer?`<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>PAUSE`:`<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>REPLAY`;
+  $("rlive").hidden=replayIdx==null}
+function stopReplay(){if(replayTimer){clearInterval(replayTimer);replayTimer=null}}
+$("rday").addEventListener("input",()=>{stopReplay();replayIdx=+$("rday").value;range=7;selEv=-1;drawMap()});
+$("rplay").addEventListener("click",()=>{if(replayTimer){stopReplay();renderReplayBar();return}range=7;selEv=-1;const n=replayDays().length;replayIdx=replayIdx==null||replayIdx>=n-1?0:replayIdx;drawMap();
+  replayTimer=setInterval(()=>{if(replayIdx>=replayDays().length-1){stopReplay();drawMap();return}replayIdx++;drawMap()},1300);renderReplayBar()});
+$("rlive").addEventListener("click",()=>{stopReplay();replayIdx=null;selEv=-1;drawMap()});
+
+/* ---- 4. oil & shipping ---- */
+let markets=[];
+function renderMarket(){
+  const el=$("market");const pts=markets.filter(m=>typeof m.brent==="number").sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-60);
+  const last=markets.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  if(!last){el.innerHTML=`<span class="kick">Oil &amp; shipping</span><p class="empty">The first oil and shipping note arrives with the next daily briefing.</p>`;return}
+  let chart="";
+  if(pts.length>=2){const W=Math.max(300,Math.min(900,Math.round(el.clientWidth-34)||600)),H=W<500?150:180,pad=40;const ys=pts.map(p=>p.brent),mn=Math.min(...ys),mx=Math.max(...ys),lo=Math.floor((mn-2)/5)*5,hi=Math.ceil((mx+2)/5)*5;
+    const t0=new Date(pts[0].date).getTime(),t1=new Date(pts[pts.length-1].date).getTime()||t0+1;
+    const X=d=>pad+(new Date(d).getTime()-t0)/Math.max(1,t1-t0)*(W-pad-12),Y=v=>10+(hi-v)/Math.max(1,hi-lo)*(H-34);
+    const line=pts.map((p,i)=>(i?"L":"M")+X(p.date).toFixed(1)+" "+Y(p.brent).toFixed(1)).join("");
+    chart=`<svg class="mchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Brent crude price, ${pts.length} readings from ${fmtDate(pts[0].date)} to ${fmtDate(pts[pts.length-1].date)}">
+      ${[lo,(lo+hi)/2,hi].map(v=>`<line x1="${pad}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1c262a"/><text x="${pad-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#8a9ba0" font-family="${MONO}">${Math.round(v)}</text>`).join("")}
+      <path d="${line}" fill="none" stroke="#ff9f1c" stroke-width="2.2" stroke-linejoin="round"/>
+      ${pts.map(p=>`<circle cx="${X(p.date).toFixed(1)}" cy="${Y(p.brent).toFixed(1)}" r="3" fill="#ff9f1c"><title>${esc(fmtDate(p.date))}: $${p.brent.toFixed(2)}</title></circle>`).join("")}
+      <text x="${pad}" y="${H-6}" font-size="11" fill="#8a9ba0" font-family="${MONO}">${esc(fmtDate(pts[0].date))}</text><text x="${W-6}" y="${H-6}" text-anchor="end" font-size="11" fill="#8a9ba0" font-family="${MONO}">${esc(fmtDate(pts[pts.length-1].date))}</text></svg>`}
+  const lb=pts[pts.length-1],pb=pts[pts.length-2];const chg=lb&&pb?lb.brent-pb.brent:null;
+  const hz=last.hormuz||{},rs=last.redSea||{};
+  const src=(Array.isArray(last.sources)?last.sources:[]).filter(s=>safeUrl(s.url)).slice(0,4).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
+  el.innerHTML=`<div class="row"><span class="kick">Oil &amp; shipping</span><span class="kick">as of ${esc(fmtDate(last.date))}</span></div>
+   <div class="mgrid"><div class="mstat"><span class="kick">Brent crude</span><b>${lb?"$"+lb.brent.toFixed(2):"—"}</b>${chg!=null?`<span style="color:${chg>0?"#ff8a96":"#7fe0b0"}" class="mono">${chg>0?"+":""}${chg.toFixed(2)} since ${esc(fmtDate(pb.date))}</span>`:""}${lb&&lb.brentNote?`<small>${esc(lb.brentNote)}</small>`:""}</div>
+   <div class="mstat"><span class="kick">Strait of Hormuz</span>${typeof hz.transits==="number"?`<b>${hz.transits}</b><span class="mono">ship transits / day (reported)</span>`:""}<small>${esc(hz.note||"")}</small></div>
+   <div class="mstat"><span class="kick">Red Sea · Bab al-Mandab</span>${typeof rs.transits==="number"?`<b>${rs.transits}</b><span class="mono">ship transits / day (reported)</span>`:""}<small>${esc(rs.note||"")}</small></div></div>
+   ${chart||`<p class="note">The price chart fills in as daily readings are saved.</p>`}${src?`<span class="src">SRC · ${src}</span>`:""}`;
+}
+
+/* ---- 5. who's who ---- */
+const GLOSS=[
+["Islamic Revolutionary Guard Corps","IRGC","Islamic Revolutionary Guard Corps: Iran's elite military force, separate from the regular army. Its navy runs much of Iran's activity in the Gulf and the Strait of Hormuz.",/\bIRGC\b|Revolutionary Guard(?: Corps)?/],
+["CENTCOM","CENTCOM","US Central Command, the US military command for the Middle East. It announces US strikes and blockade enforcement.",/\bCENTCOM\b|Central Command/],
+["Presidential Leadership Council","PLC","Presidential Leadership Council: the body that leads Yemen's internationally recognised government, based in Aden and backed by Saudi Arabia.",/\bPLC\b|Presidential Leadership Council/],
+["Houthis","Houthis","Ansar Allah, a Zaydi Shia movement that has held Sanaa since 2014 and runs most of northern and western Yemen. It is aligned with Iran.",/\bHouthis?\b|Ansar Allah/],
+["Southern Transitional Council","STC","Southern Transitional Council: a southern Yemeni separatist movement whose supporters want an independent south. It has both allied with and fought the government.",/\bSTC\b|Southern Transitional Council/],
+["National Resistance","National Resistance","Yemeni forces led by Tareq Saleh that held much of the Red Sea coast, including Mocha, until the Houthi advances of 2026.",/National Resistance/],
+["Tareq Saleh","Tareq Saleh","Commander of the National Resistance on Yemen's west coast and a member of the Presidential Leadership Council.",/Tareq Saleh/],
+["Giants Brigades","Giants Brigades","Southern Yemeni forces aligned with the government, deployed on the coast and in the south.",/Giants Brigades?/],
+["National Shield","National Shield","Saudi-backed forces on the side of Yemen's government.",/National Shield/],
+["Saudi-led coalition","Coalition","The military coalition led by Saudi Arabia that has backed Yemen's government against the Houthis since 2015.",/(?:Saudi-led )?coalition(?= (?:jets|spokesman|said|strikes|air))/i],
+["Yahya Saree","Yahya Saree","Military spokesman of the Houthis.",/Yahya Saree|\bSaree\b/],
+["Turki al-Maliki","Turki al-Maliki","Spokesman of the Saudi-led coalition.",/Turki al-Maliki/],
+["AQAP","AQAP","Al-Qaeda in the Arabian Peninsula, active in parts of southern Yemen.",/\bAQAP\b/],
+["Hezbollah","Hezbollah","Lebanese Shia party and armed group, allied with Iran.",/Hezbollah/],
+["Hamas","Hamas","Palestinian Islamist movement that has governed Gaza.",/\bHamas\b/],
+["Board of Peace","Board of Peace","US-backed body set up under the Gaza ceasefire plan to oversee Gaza's transition, endorsed by UN Security Council Resolution 2803.",/Board of Peace/],
+["International Stabilization Force","ISF","International Stabilization Force: a US-led multinational force authorised by UN Resolution 2803 to provide security in Gaza under the ceasefire plan.",/International Stabili[sz]ation Force|\bISF\b|stabilization force/i],
+["Yellow Line","Yellow Line","The line in Gaza marking the area still held by the Israeli military under the ceasefire.",/Yellow Line/],
+["Knesset","Knesset","Israel's 120-seat parliament. A government needs the support of 61 members.",/Knesset/],
+["Gadi Eisenkot","Eisenkot","Former Israeli military chief of staff who leads the Yashar party and holds the mandate to form Israel's next government.",/(?:Gadi )?Eisenkot/],
+["Benjamin Netanyahu","Netanyahu","Leader of Likud and Israel's caretaker prime minister.",/(?:Benjamin )?Netanyahu/],
+["Naftali Bennett","Bennett","Former Israeli prime minister, part of the 'change bloc' negotiating with Eisenkot.",/(?:Naftali )?Bennett/],
+["Yair Lapid","Lapid","Leader of the Yesh Atid party.",/(?:Yair )?Lapid/],
+["United Torah Judaism","UTJ","United Torah Judaism, an ultra-Orthodox party in Israel.",/\bUTJ\b|United Torah Judaism/],
+["Ra'am","Ra'am","An Arab Islamist party in Israel's parliament.",/Ra'am/],
+["Likud","Likud","Netanyahu's right-wing party.",/\bLikud\b/],
+["Mohammad Bagher Ghalibaf","Ghalibaf","Speaker of Iran's parliament.",/(?:Mohammad Bagher )?Ghalibaf/],
+["Abbas Araghchi","Araghchi","Iran's foreign minister.",/(?:Abbas |FM )?Araghchi/],
+["Mojtaba Khamenei","Mojtaba Khamenei","Iran's supreme leader.",/Mojtaba Khamenei/],
+["Mohammad Mokhber","Mokhber","Adviser to Iran's supreme leader.",/(?:Mohammad )?Mokhber/],
+["UKMTO","UKMTO","UK Maritime Trade Operations, a Royal Navy centre that reports security incidents to shipping in the region.",/\bUKMTO\b/],
+["Bab al-Mandab","Bab al-Mandab","The strait between Yemen and Djibouti/Eritrea linking the Red Sea to the Gulf of Aden, on the route to the Suez Canal.",/Bab al-Mand[ae]b|Bab el-Mandeb/],
+["Strait of Hormuz","Hormuz","The strait linking the Gulf to the Gulf of Oman. Before the war about a fifth of the world's oil passed through it.",/Strait of Hormuz|\bHormuz\b/],
+["UN-backed roadmap","UN roadmap","The UN-sponsored plan for ending Yemen's war.",/UN-backed roadmap/],
+];
+function termify(text,seen){
+  let s=String(text??"");const marks=[];
+  GLOSS.forEach((g,i)=>{if(seen.has(i))return;const m=s.match(g[3]);if(!m)return;seen.add(i);s=s.slice(0,m.index)+"\u0001"+marks.length+"\u0002"+s.slice(m.index+m[0].length);marks.push([i,m[0]])});
+  return esc(s).replace(/\u0001(\d+)\u0002/g,(_,n)=>{const [i,w]=marks[+n];return `<button class="term" data-g="${i}">${esc(w)}</button>`});
+}
+function showGloss(btn){const g=GLOSS[+btn.dataset.g];if(!g)return;const pop=$("gloss");pop.innerHTML=`<b>${esc(g[0])}</b><p>${esc(g[2])}</p><button class="gclose" aria-label="Close">×</button>`;pop.hidden=false;
+  const r=btn.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.width=w+"px";pop.style.left=Math.max(12,Math.min(r.left+scrollX,innerWidth+scrollX-w-12))+"px";pop.style.top=(r.bottom+scrollY+6)+"px";pop.querySelector(".gclose").focus()}
+document.addEventListener("click",e=>{const t=e.target.closest(".term");if(t){showGloss(t);return}if(!e.target.closest("#gloss")||e.target.closest(".gclose"))$("gloss").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("gloss").hidden=true});
+$("wholist").innerHTML=GLOSS.slice().sort((a,b)=>a[1].localeCompare(b[1])).map(g=>`<div><dt>${esc(g[1])}</dt><dd>${esc(g[2])}</dd></div>`).join("");
+
+let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(renderMarket,200)});
+/* ---- wallpaper mode (#wall) ---- */
+if(location.hash==="#wall"){
+  document.documentElement.classList.add("wall");
+  mapMode="incidents";mapFocus="region";range=2;
+  const ck=document.createElement("span");ck.className="wclock";document.querySelector("header").appendChild(ck);
+  const tickC=()=>{ck.textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).toUpperCase()};tickC();setInterval(tickC,15000);
+  const fit=()=>{const m=document.querySelector("main");const t=m.getBoundingClientRect().top;document.documentElement.style.setProperty("--mh",Math.max(300,Math.round(innerHeight-t-20))+"px")};
+  addEventListener("resize",fit);setTimeout(fit,0);setInterval(fit,5000);
+  const modes=["incidents","situation","sea"];let mi=0;
+  setInterval(()=>{mi=(mi+1)%modes.length;mapMode=modes[mi];selEv=-1;drawMap()},45000);
+  let hold=60;setInterval(()=>{const b=$("brief");if(hold>0){hold--;return}if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){hold=200;setTimeout(()=>{b.scrollTop=0},5000)}else b.scrollTop+=1},50);
+  setTimeout(()=>location.reload(),6*3600e3);
+}
+/* ---- data ---- */
+renderChips();drawMap();route();renderArchive();renderMarket();
+(async()=>{
+  const db=await claude.use("db");
+  if(!db){$("updated").textContent="SIGN IN TO LOAD";$("brief").innerHTML=`<p class="empty">The briefings couldn't be loaded in this view.</p>`;return}
+  let got=false;const t=setTimeout(()=>{if(!got)$("updated").textContent="BRIEFINGS UNREACHABLE — MAY BE OUT OF DATE"},10000);
+  db.collection("briefings").orderBy("date","desc").limit(90).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){got=true;clearTimeout(t)}
+    briefs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||((KIND[a.type]?Object.keys(KIND).indexOf(a.type):0)-(KIND[b.type]?Object.keys(KIND).indexOf(b.type):0)));refresh();
+  },()=>{clearTimeout(t);$("updated").textContent="BRIEFINGS COULDN'T BE LOADED"});
+  db.collection("events").orderBy("date","desc").limit(150).onSnapshot(snap=>{events=snap.docs.map(d=>d.data());drawMap();renderSince()},()=>{});
+  db.collection("markets").orderBy("date","desc").limit(90).onSnapshot(snap=>{markets=snap.docs.map(d=>d.data());renderMarket()},()=>{});
+  db.collection("maphistory").orderBy("date","desc").limit(120).onSnapshot(snap=>{mapHist={};snap.docs.forEach(d=>{const x=d.data();if(x&&x.date&&x.control)mapHist[x.date]=x.control});drawMap()},()=>{});
+  db.collection("mapdata").orderBy("updated","desc").limit(5).onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="current");MAPD=d?d.data():null;drawMap()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

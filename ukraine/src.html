@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ukraine Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ukraine Watch — Ops Room. Dark situation room: map at the centre, briefing beside it, archive below. */
+:root{color-scheme:dark;--bg:#0c1316;--panel:#11181b;--line:#232d31;--line2:#2c383d;--ink:#e6ebe8;--ink2:#c3ceca;--mute:#8a9ba0;--red:#ff4d5e;--amber:#ff9f1c;--green:#3ecf8e;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.blip{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 5px rgba(255,77,94,.2);animation:blip 2s ease-in-out infinite}
+@keyframes blip{50%{box-shadow:0 0 0 9px rgba(255,77,94,0)}}
+@media(prefers-reduced-motion:reduce){.blip{animation:none}}
+.brand b{font-weight:800;font-size:22px;letter-spacing:3px}
+.brand span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:13px;color:var(--ink2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.ticker{display:flex;gap:14px;align-items:center;padding:10px 28px;background:var(--red);color:#1a0306;font-family:var(--mono);font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap}
+.ticker b{flex:none}
+.ticker .run{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.ticker .run span{display:inline-block;padding-left:0;animation:tick 60s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .run span{animation:none}}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;padding:16px 28px}
+.st{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:var(--panel);border:1px solid var(--line)}
+.st .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st .top b{font-size:15px}
+.st .lvl{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:4px}
+.tr{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.st p{margin:0;font-size:13px;color:#a9b6b3;line-height:1.4}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:4px 28px 28px}
+.mapcol{flex:999 1 640px;display:flex;flex-direction:column;gap:14px}
+.mapcol{align-self:flex-start}
+@media(min-width:1100px){
+main{flex-wrap:nowrap;align-items:flex-start}
+aside.brief{position:sticky;top:12px;align-self:flex-start;height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c383d transparent;overscroll-behavior:contain;flex:0 1 480px;padding:0 14px 0 18px;border-left:1px solid var(--line)}
+.brief .kick:first-child{position:sticky;top:0;background:var(--bg);padding:4px 0 8px;z-index:1}
+}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:9px 14px;min-height:40px;background:none;border:0;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchips button{font-family:var(--mono);font-size:12px;padding:8px 12px;min-height:38px;background:none;border:1px solid var(--line2);color:var(--ink2);cursor:pointer}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;border:1px solid var(--line);overflow:hidden}
+.fig>svg{display:block;width:100%;height:auto}
+.fig .hud{position:absolute;right:12px;top:12px;pointer-events:none}
+.hud span{font-family:var(--mono);font-size:11px;color:#a9b6b3;background:rgba(8,16,20,.88);padding:7px 10px;border:1px solid var(--line)}
+#moverlay{position:absolute;inset:0;pointer-events:none}
+.mcard{position:absolute;width:min(200px,26%);transform:translate(-50%,-50%);background:rgba(8,16,20,.92);border:1px solid var(--line2);border-top:3px solid;padding:8px 10px;line-height:1.3;display:flex;flex-direction:column;gap:3px}
+.mcard.l{transform:translate(0,-50%)}
+.mcard .mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mcard .mh b{font-size:13px}.mcard .mh span{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.mcard .mt svg{flex:none}.mcard .mt{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px}
+.mcard .ml{font-size:11.5px;color:#b8c4c1}
+@media(max-width:760px){.mcard .ml,.mcard .mt{display:none}.mcard{padding:5px 7px}.mcard .mh{flex-direction:column;gap:1px}.fig .hud{display:none}}
+.mapleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#a9b6b3;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg .dot{width:10px;height:10px}.lg .sq{width:22px;height:14px;display:inline-block}.lg.note{font-family:var(--mono);font-size:11px;color:#6f8085}
+.mapsrc{margin:0;font-family:var(--mono);font-size:11px;color:#6f8085}
+.evlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:4px 20px}
+.evlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#c9d3d0;padding:6px 4px;font-size:13px;line-height:1.4;cursor:pointer}
+.evlist button[aria-pressed=true]{background:#18242a;color:var(--ink)}
+.num{font-family:var(--mono);flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--bg);font-weight:700;font-size:11px}
+.evlist small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:2px}
+.evlist small a{color:var(--mute)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn{font-family:var(--mono);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:10px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lbtn:hover{border-color:var(--ink2)}
+aside.brief{flex:1 1 420px;display:flex;flex-direction:column}
+.kick{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:1.5px;text-transform:uppercase}
+.brief h1{margin:8px 0 10px;font-size:30px;line-height:1.12;font-weight:800}
+.lede{margin:0 0 6px;font-size:15px;line-height:1.55;color:var(--ink2)}
+.sec{display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:1px solid var(--line)}
+.sec .rg{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.sec h3{font-size:19px;line-height:1.25;font-weight:700}
+.sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.src{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.src a{margin-right:8px}
+.watch{margin-top:6px;padding:16px;background:#1a1408;border:1px solid #4a3612}
+.watch .kick{color:var(--amber)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:70px 10px 1fr;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink2)}
+.tl time{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.watch ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.empty{color:var(--mute);padding:20px 0}
+section.band{padding:24px 28px 32px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.band h2{font-size:22px;font-weight:800;letter-spacing:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:0 12px;min-height:44px;flex:0 1 380px;color:var(--mute)}
+.search input{flex:1;font-size:14px;background:transparent;border:0;color:var(--ink);outline:none;min-height:42px}
+.search input::placeholder{color:var(--mute)}
+.sr{position:absolute;left:-9999px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:8px 14px;min-height:40px;border:1px solid var(--line2);background:transparent;color:#c9d3d0;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+tr.arow{border-top:1px solid var(--line);cursor:pointer}
+tr.arow:hover,tr.arow.on{background:#141d21}
+td{padding:12px 10px;vertical-align:middle}
+td.d{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap}
+td.k{font-family:var(--mono);font-size:11px;text-transform:uppercase}
+td.t button{background:none;border:0;color:var(--ink);font-size:14px;text-align:left;padding:0;cursor:pointer}
+td.r span{display:flex;gap:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+textarea{width:100%;font-size:15px;padding:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);min-height:88px;resize:vertical}
+.btn{font-family:var(--mono);font-size:13px;border:1px solid var(--line2);background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{margin:0;color:var(--mute);font-size:14px}
+.answer{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:16px;max-width:80ch;display:none;font-size:15px;line-height:1.55}
+.answer.on{display:block}
+.since{position:relative;margin:12px 28px 0;padding:12px 44px 12px 16px;background:#101a1e;border:1px solid #2c4a52;display:flex;flex-direction:column;gap:6px}
+.sincerow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;align-items:baseline}
+.slink{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;font-size:14px}
+.chg{font-size:14px}
+.sclose{position:absolute;right:6px;top:6px;width:36px;height:36px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+em.new{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:1px;background:#2c4a52;color:#bfe9ff;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.replay{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.replay .btn{display:inline-flex;gap:6px;align-items:center}
+.replay input[type=range]{flex:1 1 220px;accent-color:#ff9f1c;min-height:32px}
+.market{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+.mstat{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);background:var(--bg)}
+.mstat b{font-size:24px;font-weight:800}.mstat .mono{font-size:11px;color:var(--mute)}.mstat small{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.mchart{width:100%;height:auto;display:block}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted #8a9ba0;cursor:help}
+.term:hover{color:var(--ink);border-bottom-color:var(--amber)}
+#gloss{position:absolute;z-index:20;background:#0c1418;border:1px solid #3a4a50;border-top:3px solid var(--amber);padding:12px 40px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;line-height:1.45}
+#gloss p{margin:6px 0 0;color:var(--ink2)}#gloss .gclose{position:absolute;right:4px;top:4px;width:32px;height:32px;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer}
+details summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.wholist{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px 24px}
+.wholist dt{font-weight:700;font-size:14px}.wholist dd{margin:2px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:640px){.since{margin:10px 14px 0}}
+footer{padding:18px 28px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:640px){header,.status,main,section.band,footer,.ticker{padding-left:14px;padding-right:14px}.brief h1{font-size:25px}}
+.figtip{display:none;margin:0;font-size:12.5px}
+@media(max-width:760px){
+ .figwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px;scrollbar-width:thin}
+ .figwrap .fig{min-width:700px}
+ .figtip{display:block}
+ .status{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:12px}
+ .status .st{flex:0 0 78%;scroll-snap-align:start}
+ main{flex-direction:column;flex-wrap:nowrap}.mapcol,aside.brief{align-self:stretch;flex:none}
+ aside.brief{order:-1}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 40%;white-space:nowrap}
+ .tbl table{min-width:0}
+ .tbl tr.arow{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;padding:12px 4px}
+ .tbl td{padding:0}.tbl td.t{grid-column:1 / -1;order:-1}.tbl td.t button{font-size:15px;padding:4px 0;min-height:36px;text-align:left}
+ .tbl td.r{justify-self:end}
+ nav a{padding:10px 12px}
+ .slink{padding:8px 0}
+ .replay input[type=range]{min-height:44px}
+ .lbtn{flex:1 1 auto;justify-content:center}
+}
+/* wallpaper mode: open with #wall */
+html.wall{--mw:min(calc(var(--mh,800px)*1.322),62vw)}
+html.wall,html.wall body{height:100%;overflow:hidden}
+html.wall nav,html.wall section.band,html.wall footer,html.wall .mapbar,html.wall .mchips,html.wall .evlist,html.wall .links,html.wall .mapsrc,html.wall .figtip,html.wall .mapleg{display:none!important}
+html.wall main{flex-wrap:nowrap!important;flex-direction:row!important;align-items:flex-start;padding-bottom:0}
+html.wall .mapcol{flex:none!important;width:var(--mw);align-self:flex-start}
+html.wall .figwrap{overflow:visible;margin:0;padding:0}
+html.wall .figwrap .fig{min-width:0;height:calc(var(--mw)/1.322)}
+html.wall .fig>svg{height:100%}
+html.wall aside.brief{position:static;order:0;flex:1 1 auto!important;height:var(--mh,800px)!important;overflow:hidden!important;padding:0 8px 0 24px;border-left:1px solid var(--line)}
+html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);letter-spacing:1px}
+</style></head>
+<body>
+<header>
+  <div class="brand"><span class="blip" aria-hidden="true"></span><b>UKRAINE WATCH</b><span id="updated">CONNECTING…</span></div>
+  <nav aria-label="Views"><a href="#today" data-v="today">TODAY</a><a href="#week" data-v="week">WEEK</a><a href="#month" data-v="month">MONTH</a><a href="#archive" data-v="archive">ARCHIVE</a><a href="#ask" data-v="ask">ASK CLAUDE</a></nav>
+</header>
+<div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
+<section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+
+<main>
+  <section class="mapcol" aria-label="Incident map">
+    <div class="mapbar">
+      <div class="seg" id="mmode" role="group" aria-label="Map layer"><button data-m="incidents" aria-pressed="true">INCIDENTS</button><button data-m="situation" aria-pressed="false">SITUATION</button><button data-m="control" aria-pressed="false">FRONT CONTROL</button></div>
+      <div class="seg" role="group" aria-label="Time range"><button id="r2" aria-pressed="true">48H</button><button id="r7" aria-pressed="false">7 DAYS</button></div>
+    </div>
+    <div class="mchips" id="mfocus" role="group" aria-label="Map focus"><button data-f="theatre" aria-pressed="true">WHOLE THEATRE</button><button data-f="east" aria-pressed="false">DONBAS &amp; KHARKIV</button><button data-f="south" aria-pressed="false">SOUTH &amp; CRIMEA</button><button data-f="north" aria-pressed="false">NORTH &amp; BORDER</button><button data-f="russia" aria-pressed="false">INSIDE RUSSIA</button></div>
+    <div class="figwrap"><div class="fig">
+      <svg id="map" viewBox="0 0 960 700" role="img" aria-label="Map of Ukraine and the surrounding region with recent incidents"></svg>
+      <div id="moverlay"></div>
+      <div class="hud"><span id="hudtxt">INCIDENTS</span></div>
+    </div></div>
+    <p class="note figtip">Swipe the map sideways to see all of it, or pick an area above to zoom in.</p>
+<div class="mapleg" id="mapleg"></div>
+    <ol class="evlist" id="evlist"></ol>
+    <p class="mapsrc">Borders, coasts, rivers: Natural Earth 1:50m · oblasts: geoBoundaries (ODbL) · incident positions are approximate; occupied shares are checked against ISW and DeepState in each daily briefing</p>
+    <div class="links">
+      <a class="lbtn" href="https://deepstatemap.live/en" target="_blank" rel="noopener">DEEPSTATE MAP ↗</a>
+      <a class="lbtn" href="https://liveuamap.com/" target="_blank" rel="noopener">LIVEUAMAP UKRAINE ↗</a>
+      <a class="lbtn" href="https://www.understandingwar.org/" target="_blank" rel="noopener">ISW ASSESSMENTS ↗</a>
+    </div>
+  </section>
+  <aside class="brief" id="brief"><p class="empty">Loading…</p></aside>
+</main>
+
+<section class="band" id="archive-sec" aria-labelledby="archh">
+  <div class="row"><h2 id="archh">ARCHIVE</h2>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.5 12.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr">Search briefings</span><input id="aq" type="search" placeholder="Search briefings — e.g. Pokrovsk, drones, talks"></label>
+  </div>
+  <div class="chips" id="achips" role="group" aria-label="Filter by region"></div>
+  <div class="tbl"><table><tbody id="arch"></tbody></table></div>
+  <p class="empty" id="archempty" hidden>No briefings match.</p>
+</section>
+
+<section class="band" id="ask" aria-labelledby="askh">
+  <h2 id="askh">ASK CLAUDE</h2>
+  <p class="note">Claude answers from the briefings and incidents saved here (it doesn't browse the web from this page). Reports from parties to a conflict are claims, and the answers treat them as such.</p>
+  <div class="presets" id="presets"></div>
+  <textarea id="q" aria-label="Your question" placeholder="e.g. Why does Pokrovsk matter so much?"></textarea>
+  <div class="row" style="justify-content:flex-start"><button class="btn primary" id="go">ASK</button><button class="btn" id="stop" disabled>STOP</button><span id="askmsg" class="note"></span></div>
+  <div class="answer" id="ans" aria-live="polite"></div>
+</section>
+<footer>Briefings are written by Claude each morning (daily), on Sundays (weekly) and on the 1st of each month (month in review) from news searches; every section lists its sources. Trend arrows compare each region with the previous briefing. Claims by Russia and Ukraine about losses and gains are reported as claims. Map is schematic.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:null;
+const REG={east:["Donbas & Kharkiv","#ff4d5e"],south:["South & Crimea","#ff9f1c"],north:["North & border","#3ecf8e"],rear:["Strikes on Ukraine","#4d9fff"],russia:["Inside Russia","#c084fc"],talks:["Talks & sanctions","#d7c49e"],nato:["Europe & NATO flank","#9aa8ad"],other:["Region","#9aa8ad"]};
+const REGKEYS=["east","south","north","rear","russia","talks","nato"];
+const regName=k=>(REG[k]||[k||"Region"])[0];
+const regCol=k=>(REG[k]||REG.other)[1];
+const LV={escalating:["#ff4d5e","88%",3],tense:["#ff9f1c","56%",2],stable:["#3ecf8e","24%",1]};
+const ARW={up:'<path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/>',down:'<path d="M7 2v10M2.5 7.5 7 12l4.5-4.5"/>',same:'<path d="M2 7h10M8 3l4 4-4 4"/>',new:'<circle cx="7" cy="7" r="3.5" fill="currentColor" stroke="none"/>'};
+const TRN={up:["Worse than last briefing","#ff4d5e"],down:["Better than last briefing","#3ecf8e"],same:["Same as last briefing","#9aa8ad"],new:["New this briefing","#c084fc"]};
+const arrow=t=>`<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ARW[t]}</svg>`;
+let briefs=[],events=[],view="today",current=null,range=2,selEv=-1,aReg="all";
+
+function fmtDate(d){if(!d)return"";const [y,m,da]=String(d).split("-").map(Number);if(!y)return esc(d);return new Date(y,m-1,da).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+function fmtTime(iso){const t=new Date(iso);if(isNaN(t))return"";return t.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"})+" CET"}
+const KIND={daily:["Daily","Daily briefing","#9aa8ad"],weekly:["Weekly","Weekly recap","#ff9f1c"],monthly:["Monthly","Month in review","#4cc3ad"]};
+const kindLabel=b=>(KIND[b.type]||KIND.daily)[1];
+function shortDate(d){const [y,m,da]=String(d).split("-").map(Number);if(!y||!m||!da)return String(d??"");return new Date(y,m-1,da).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function monthName(b){const [y,m]=String(b.month||b.from||b.date).split("-").map(Number);if(!y||!m)return esc(b.date);return new Date(y,m-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}
+function dateLabel(b){if(b.type==="monthly")return monthName(b);if(b.type==="weekly"&&b.from)return fmtDate(b.from).replace(/ \d{4}$/,"")+" – "+fmtDate(b.date);return fmtDate(b.date)}
+function latest(type){return briefs.find(b=>b.type===type)||null}
+function previous(b){return briefs.find(x=>x.type===b.type&&String(x.date)<String(b.date))||null}
+
+/* ---- status strip with trend vs previous briefing of the same kind ---- */
+function renderStatus(b){
+  const s=(b&&Array.isArray(b.status))?b.status:[];
+  const prev=b?previous(b):null;const pmap={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pmap[x.region]=x.level);
+  $("status").innerHTML=s.map(x=>{
+    const lv=LV[x.level]||LV.tense;
+    let t="new";if(prev&&pmap[x.region]){const a=(LV[x.level]||LV.tense)[2],p=(LV[pmap[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}
+    if(!prev)t=null;
+    return `<div class="st"><div class="top"><b>${esc(regName(x.region))}</b><span class="lvl" style="color:${lv[0]}">${esc(x.level)}</span></div><div class="bar"><i style="width:${lv[1]};background:${lv[0]}"></i></div>${t?`<span class="tr" style="color:${TRN[t][1]}">${arrow(t)}${TRN[t][0]}</span>`:""}<p>${esc(x.line)}</p></div>`}).join("");
+}
+function renderTicker(b){
+  const heads=(b&&b.sections||[]).map(s=>s.headline).filter(Boolean);
+  $("ticker").hidden=!heads.length;
+  const txt=heads.map(esc).join("  ·  ");
+  $("tickrun").innerHTML=heads.length?`${txt}  ·  ${txt}  ·  `:"";
+}
+function headLabel(b){const k=b.type==="weekly"?"WEEKLY":b.type==="monthly"?"MONTH IN REVIEW":"DAILY";const d=b.type==="monthly"?monthName(b):b.type==="weekly"&&b.from?shortDate(b.from)+" – "+shortDate(b.date):fmtDate(b.date);return `${k} · ${d}`.toUpperCase()+(b.generatedAt?" · "+fmtTime(b.generatedAt):"")}
+function renderBrief(b){
+  const el=$("brief");
+  if(briefs.length)$("updated").textContent=b?headLabel(b):view==="week"?"NO WEEKLY RECAP YET":view==="month"?"NO MONTH IN REVIEW YET":"WAITING FOR FIRST BRIEFING";
+  if(!b){el.innerHTML=`<p class="empty">${view==="week"?"No weekly recap yet. The next one arrives on Sunday.":view==="month"?"No month in review yet. It is written on the 1st of each month.":"No briefing yet."}</p>`;renderStatus(null);return}
+  current=b;el.scrollTop=0;const seenT=new Set();
+  const secs=(b.sections||[]).map(s=>`<article class="sec"><span class="rg" style="color:${regCol(s.region)}">${esc(regName(s.region))}</span><h3>${esc(s.headline)}</h3><ul>${(s.points||[]).map(p=>`<li>${termify(p,seenT)}</li>`).join("")}</ul>${(s.sources||[]).length?`<span class="src">SRC · ${(s.sources||[]).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join("")}</span>`:""}</article>`).join("");
+  const tl=(b.timeline||[]).length?`<div class="sec"><span class="kick">Key dates</span><ol class="tl">${b.timeline.map(t=>`<li><time>${esc(shortDate(t.date))}</time><span class="dot" style="background:${regCol(t.region)}"></span><span>${esc(t.text)}</span></li>`).join("")}</ol></div>`:"";
+  const watch=(b.watch||[]).length?`<div class="watch"><span class="kick">Watch next</span><ul>${b.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  el.innerHTML=`<span class="kick">${kindLabel(b)} · ${dateLabel(b)}</span><h1>${esc(b.title)}</h1><p class="lede">${termify(b.lede,seenT)}</p>${tl}${secs}${watch}`;
+  renderStatus(b);renderTicker(b);if(typeof drawMap==='function')drawMap();
+  document.querySelectorAll("tr.arow").forEach(r=>r.classList.toggle("on",briefs[+r.dataset.i]===b));
+}
+
+/* ---- archive: search + region filter ---- */
+const hay=b=>[b.title,b.lede,...(b.sections||[]).flatMap(s=>[s.headline,...(s.points||[])]),...(b.watch||[])].join(" ").toLowerCase();
+const regsOf=b=>[...new Set((b.sections||[]).map(s=>s.region).filter(Boolean))];
+function renderChips(){
+  const keys=["all",...REGKEYS];
+  $("achips").innerHTML=keys.map(k=>`<button class="chip" data-r="${k}" aria-pressed="${aReg===k}">${k==="all"?"All regions":`<span class="dot" style="background:${regCol(k)}"></span>${esc(regName(k))}`}</button>`).join("");
+}
+function renderArchive(){
+  const q=$("aq").value.trim().toLowerCase();
+  const rows=briefs.map((b,i)=>({b,i})).filter(({b})=>(aReg==="all"||regsOf(b).includes(aReg))&&(!q||q.split(/\s+/).every(w=>hay(b).includes(w))));
+  $("arch").innerHTML=rows.map(({b,i})=>`<tr class="arow${b===current?" on":""}" data-i="${i}"><td class="d">${dateLabel(b)}</td><td class="k" style="color:${(KIND[b.type]||KIND.daily)[2]}">${(KIND[b.type]||KIND.daily)[0]}</td><td class="t"><button data-i="${i}">${esc(b.title)}</button>${isNewBrief(b)?'<em class="new">NEW</em>':""}</td><td class="r"><span aria-label="Regions: ${esc(regsOf(b).map(regName).join(", "))}">${regsOf(b).map(r=>`<span class="dot" style="background:${regCol(r)}"></span>`).join("")}</span></td></tr>`).join("");
+  $("archempty").hidden=!!rows.length||!briefs.length;
+  if(!briefs.length)$("arch").innerHTML=`<tr><td class="empty">No briefings yet.</td></tr>`;
+}
+$("achips").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;aReg=b.dataset.r;renderChips();renderArchive()});
+$("aq").addEventListener("input",renderArchive);
+$("arch").addEventListener("click",e=>{const r=e.target.closest("[data-i]");if(!r)return;const b=briefs[+r.dataset.i];if(b){renderBrief(b);$("brief").scrollIntoView({behavior:"smooth",block:"start"})}});
+
+/* ---- map: real outlines (Natural Earth 1:50m + geoBoundaries oblasts), switchable layer / focus / range ---- */
+const GEO={"c":{"UZB":"3100,2046 -5,9 -20,9 -13,-5 -19,3 -20,-1 -18,9 -2,4 4,6 -3,8 6,2 -5,5 -8,4 2,12 -6,4 -25,1 -10,10 -14,2 -15,11 -5,-6 -11,1 -5,-3 13,-11 3,-5 -4,0 -6,6 -13,3 -10,-15 -27,-3 -16,-13 3,-20 5,-5 -5,-5 -52,3 0,46 0,138 123,27 11,-2 117,-55 8,-12 42,-33","UKR":"1911,2355 -34,-1 -10,-8 -15,-2 -12,-8 -12,2 -14,-5 -23,-2 -21,-12 -7,-9 -10,-5 11,9 1,5 -3,3 -9,-9 -10,-3 0,-11 7,-12 -3,-1 -7,4 0,5 -6,4 -11,-1 -5,5 -17,2 -11,5 -7,1 -3,-6 -9,-2 -11,6 -36,-5 -22,9 -11,1 -2,2 11,2 0,4 -14,2 -8,4 40,-4 11,7 -11,-3 -16,4 -5,7 0,10 -9,12 8,-15 -2,-13 -17,0 1,6 -8,-8 -30,-3 -7,-15 -22,-20 -20,-6 -9,-1 -2,-6 3,-3 2,-14 -15,8 -25,-7 -6,2 -1,-4 -22,5 -5,6 14,3 0,7 12,10 0,4 10,5 3,7 -3,5 1,9 11,3 1,-7 5,4 16,-3 4,2 7,-4 15,3 -11,6 1,9 -3,5 -15,7 -3,7 1,9 -20,10 4,15 -5,9 -10,0 -7,8 -12,2 -4,-3 -6,2 0,4 -2,1 -11,1 -13,8 -14,3 -16,-5 -19,0 -11,-6 -16,-3 -7,-10 -35,-4 -28,-10 -21,11 -15,-2 -39,5 -13,4 -13,-7 -6,8 -9,2 -11,6 -5,7 -6,0 0,8 8,6 12,20 15,-2 -7,7 2,6 -5,12 3,3 51,39 13,2 5,6 1,4 -6,8 6,5 -22,21 -3,16 5,1 14,-2 19,13 45,4 33,-1 61,-8 8,-8 19,-1 1,-5 8,6 8,-2 8,2 21,-3 2,-4 5,-1 5,5 13,4 12,-12 41,5 8,-4 1,-4 10,-3 5,5 -5,12 2,4 9,11 11,7 30,3 27,-2 8,3 4,8 4,1 18,-2 17,4 30,0 9,-4 10,-14 14,-10 -1,-3 -13,-2 8,-18 -3,-3 27,-5 15,2 5,-7 8,-1 6,-16 -1,-9 9,-9 4,-1 11,5 11,-2 9,-6 10,0 6,-4 7,5 33,6 8,-6 6,-10 17,-9 5,1 2,4 4,2 33,-12 13,2 6,-6 8,-1 16,-7 15,0 1,-16 -10,-10 -11,-3 4,-4 12,-5 -10,-1 -5,-3 -3,-7 10,-3 3,-9 -3,-3 6,-2 -9,-15 0,-4 -6,-2 -38,1 -13,-10 -14,-2 -4,-3 -4,-12 4,-2 -4,-5 1,-4|1601,2310 7,-2 -8,0 -22,5 -3,6 7,-5 19,-4","TKM":"2799,2066 52,-3 5,5 -5,5 -3,20 16,13 27,3 10,15 13,-3 6,-6 4,0 -3,5 -13,11 5,3 11,-1 5,6 15,-11 14,-2 10,-10 25,-1 6,-4 -2,-12 8,-4 5,-5 -6,-2 3,-8 -4,-6 2,-4 18,-9 20,1 19,-3 13,5 20,-9 5,-9 0,-46 -458,0 -5,20 10,32 10,-11 10,-2 14,2 7,-8 5,-1 17,4 9,-1 -3,7 17,1 3,5 -1,6 -5,6 -25,16 -13,29 -4,1 -30,-1 -10,-6 -7,-13 3,-3 -1,-23 -18,29 26,17 33,9 22,2 37,-19 19,-25 10,-8 5,-2 22,3","TUR":"1298,2007 -14,0 12,5 2,-5|2076,2076 15,-4 5,3 27,-3 7,7 9,-1 2,-3 16,-10 3,-5 12,-2 1,-5 9,-7 4,-10 -8,-12 7,-16 -2,-2 14,-5 23,-1 -909,0 5,1 21,19 27,3 3,-4 7,-3 12,0 6,3 -5,5 7,2 5,-2 -3,-5 2,-1 52,2 3,1 -14,6 9,5 44,5 -24,3 -12,7 -4,3 5,11 39,-3 21,2 24,-6 22,1 10,11 42,20 54,15 68,-3 13,5 8,-2 -2,-6 9,-9 13,-4 18,4 7,-2 6,-13 11,-7 5,-1 7,5 7,0 11,-4 3,-5 66,-13 52,9 19,-6 23,-1 41,15 22,13|1401,2098 -2,-5 11,-15 43,-17 -5,-11 -9,-1 -30,5 -13,-4 -21,-1 -12,-15 -24,-9 -23,-19 -6,-2 3,12 27,15 -35,0 -3,5 15,12 0,14 14,8 -2,10 -13,6 0,3 10,2 5,7 31,7 15,-9 24,2","SWE":"954,2892 -13,-7 -1,-11 5,-4 -6,-2 -4,-6 -11,-4 -7,-9 -10,-3 7,8 -9,10 3,3 -1,11 20,14 13,0 5,4 9,-4|900,3150 25,-1 -2,-4 -14,-5 -9,2 2,-12 -2,0 0,-104 13,-8 15,-5 -1,-5 12,-4 11,-13 -1,-3 -20,-10 -29,-9 0,-3 7,0 18,4 6,-4 -10,-1 -5,-8 -16,-6|958,2896 -1,-3 -5,3 5,3 10,-1 -9,-2","SVK":"1127,2454 -12,-20 -8,-6 -2,-8 -19,-3 -13,11 -20,-3 -29,1 -7,-11 -22,-8 -17,4 -5,-5 -33,-6 -4,-11 -36,-1 0,63 4,2 4,10 22,12 17,0 1,-5 10,0 5,6 9,4 9,-10 8,-1 -1,-9 15,-1 5,7 10,3 13,1 12,-4 7,1 4,4 28,0 13,-4 6,-7 26,-6","SRB":"1135,2212 -4,-2 -1,-6 -9,-4 -3,-11 10,-16 21,-14 -2,-4 -12,-11 -12,-2 -1,-11 5,-7 -6,-8 -9,2 -34,-6 -2,4 4,3 8,14 -19,5 1,4 -17,13 -11,4 -2,4 -9,-3 2,-5 -2,-3 -7,-4 -1,-5 -6,-2 -3,6 -33,12 -20,13 -2,4 4,3 10,-1 2,4 -13,16 15,1 2,3 -23,16 2,8 7,9 2,9 -17,1 4,1 -1,11 4,3 12,-1 1,2 -20,9 3,6 -7,4 1,3 -5,9 3,5 8,3 11,0 13,8 33,-2 25,-19 4,0 0,-13 12,-8 24,-9 -7,-7 9,-5 -9,-4 27,-8 10,-6 20,8 7,-2 5,-4 -9,-2 -3,-5 10,-10","RUS":"3100,3150 0,-451 -4,-2 -29,5 -5,-1 -5,-3 -1,-10 -7,-7 13,-3 14,0 -1,-4 -14,-2 -3,-5 2,-3 23,-3 17,-5 0,-8 -48,1 -13,-15 11,-17 -17,-9 -12,-2 -20,-9 18,-8 4,-6 45,-11 10,-6 1,-4 -10,-19 -22,-8 -15,-2 -18,2 -8,7 -6,0 -9,-13 -15,-4 -1,5 -31,5 -17,14 -18,5 -18,0 -8,-8 -11,-2 -13,8 -8,1 -20,-4 -7,2 -17,-9 -4,-6 -19,-7 -16,4 -36,18 -5,-4 6,-14 -5,-6 -4,2 -3,10 -14,13 -40,22 -39,0 -11,10 -6,1 -11,-1 -20,-10 -13,0 -4,6 -5,2 -18,5 -28,-23 -21,-7 -16,-3 -9,-11 -26,-13 -9,1 11,-30 -4,-5 -16,-5 -5,2 -32,26 -5,2 -9,-3 -6,-7 0,-8 -15,-10 -6,-8 -4,-17 12,-10 -17,-18 -5,-11 3,-8 20,-9 3,-6 -1,-9 10,-10 9,3 34,-5 22,-22 18,-24 -4,-4 -16,3 -3,-3 2,-5 35,-13 0,-2 -6,-1 -2,-5 -20,-5 2,-9 -12,2 -16,-10 -16,-4 -7,1 -3,-5 -9,5 3,-4 0,-5 -5,-4 -1,-6 -16,-24 -4,3 -2,-5 -10,-6 -2,-5 2,-7 13,-4 14,-12 8,-27 5,14 4,2 -7,-18 -2,-24 9,-7 4,-11 18,-16 15,-20 10,-6 -10,-12 -16,-7 -10,-12 -3,-1 -24,4 -9,12 -20,15 -8,-1 -2,3 -29,9 -16,8 4,14 -3,2 -16,0 -9,8 -14,4 -5,-7 -7,6 -7,0 -27,-9 -7,1 -4,2 2,6 -34,12 -6,6 -11,3 -10,0 -7,3 -42,0 -11,6 -14,2 -22,8 -25,1 -8,-7 -63,43 -27,7 -16,14 -8,-2 -10,2 -15,14 -27,7 -2,3 16,5 -11,5 4,1 3,1 18,-7 21,5 2,5 -3,1 0,3 11,12 5,10 4,2 3,-5 5,8 16,-1 -21,16 -8,0 -8,12 10,-1 14,4 13,-2 -3,8 42,11 1,3 -5,8 -9,1 -5,-5 -13,-2 -5,1 10,5 -9,-1 -18,-7 -1,4 4,5 -4,2 4,12 18,5 9,9 46,0 2,2 0,4 9,15 -6,2 3,3 -3,9 -10,3 3,7 5,3 10,1 -12,5 -4,4 11,3 10,10 -1,16 -15,0 -16,7 -8,1 -6,6 -13,-2 -33,12 -4,-2 -2,-4 -5,-1 -17,9 -6,10 -8,6 -33,-6 -7,-5 -6,4 -10,0 -9,6 -11,2 -11,-5 -4,1 -9,9 1,9 -6,16 -8,1 -5,7 -15,-2 -27,5 3,3 -8,18 13,2 1,3 -14,10 -10,14 -9,4 -30,0 -17,-4 -18,2 -4,-1 -4,-8 -8,-3 -18,2 -9,11 2,11 -5,5 2,6 -15,13 8,9 12,0 10,-5 14,0 28,12 0,4 -11,6 -3,4 1,4 -12,4 -22,1 3,12 -21,8 -11,13 -5,2 4,6 -18,8 1,7 8,7 -1,4 -7,7 4,6 0,9 -33,13 -15,0 -23,-8 -6,5 1,8 -15,4 -14,-4 -12,8 -14,-2 -7,4 3,6 -5,14 -5,3 -8,13 -10,-1 10,18 0,5 -15,6 -2,4 -7,1 2,7 7,7 12,4 -5,3 -9,14 2,11 -5,17 16,14 7,11 13,5 -7,5 2,4 -2,8 2,3 14,-4 9,7 21,-1 10,9 49,-6 3,4 -23,12 -33,0 -21,9 -7,8 6,-2 2,6 -7,3 -17,-5 -19,-2 30,18 43,19 96,60 18,20 -5,6|1048,2764 -18,-15 14,-4 15,2 3,16 7,1 35,-11 24,0 3,-4 10,-5 -7,-16 4,-10 -158,5 13,9 6,14 27,4 19,14 3,0","ROU":"1411,2273 5,-6 22,-5 1,4 6,-2 25,7 15,-8 -7,-21 -26,-4 0,8 3,3 -6,1 -4,-4 1,-5 -6,-13 4,1 -12,-14 1,-16 -4,-12 -18,2 -9,2 -8,8 -7,-1 -16,3 -17,7 -43,-8 -20,-12 -16,-4 -114,10 -15,-2 -3,5 8,7 -16,8 -10,10 3,5 7,1 1,2 -11,5 -20,-8 -10,6 -27,8 9,4 -9,5 7,7 -24,9 -12,8 0,13 -4,0 -23,18 13,3 6,-1 7,5 18,2 7,7 3,9 9,5 -1,3 9,14 17,18 0,5 14,11 17,2 26,16 13,-4 39,-5 20,2 16,-11 28,10 35,4 7,10 21,3 13,-5 32,-41 23,-18 8,-17 0,-9 -7,-24 3,-17 -4,-2 7,-7","POL":"1180,2576 4,-6 -1,-5 22,-21 -6,-5 6,-8 -1,-4 -5,-6 -13,-2 -16,-10 -38,-32 5,-12 -2,-6 7,-5 -2,-3 -39,9 -6,7 -13,4 -28,0 -4,-4 -7,-1 -12,4 -13,-1 -10,-3 -5,-7 -15,1 1,9 -8,1 -9,10 -9,-4 -5,-6 -10,0 -1,5 -5,1 -2,5 -10,7 -2,6 -28,6 0,241 16,1 22,-8 2,-2 -18,5 7,-11 4,-4 16,-5 21,2 10,4 128,-5 29,-1 4,3 27,-10 6,-6 6,-24 10,-16 5,-19 0,-10 -25,-9 -11,-12 24,-12 -2,-12 -4,-4 3,-10","MNE":"960,2177 1,-5 20,-13 16,-5 20,-11 -7,-5 -7,0 0,-11 -14,-3 -3,8 -3,-1 -19,-22 4,-6 -1,-10 -8,4 -14,15 -13,7 0,3 -6,0 -4,4 5,6 -4,7 0,11 8,1 3,11 9,5 8,-2 -3,11 12,1","MDA":"1331,2413 11,6 19,0 16,5 14,-3 13,-8 11,-1 2,-1 0,-4 6,-2 4,3 12,-2 7,-8 10,0 5,-9 -4,-15 20,-10 -1,-9 3,-7 15,-7 3,-5 -1,-9 11,-6 -15,-3 -7,4 -4,-2 -16,3 -5,-4 -1,7 -11,-3 -1,-9 3,-5 -3,-7 -10,-5 0,-4 -12,-10 0,-7 -14,-3 -7,7 4,2 -3,17 7,24 0,9 -8,17 -23,18 -32,41 -10,5 -8,0","MKD":"1078,2112 36,6 15,-13 11,-4 10,-14 -3,-19 -8,-1 -3,-8 -6,-2 -30,0 -11,-9 -10,-5 -9,2 -22,-2 -4,3 -7,-1 -13,19 -1,12 3,3 2,14 8,1 3,10 14,5 11,-4 5,6 9,1","LTU":"1048,2764 -3,0 11,17 -1,-7 -7,-10|1138,2718 -4,10 7,16 -10,5 -3,4 -24,0 -35,11 -7,-1 0,10 -9,18 -1,13 31,12 21,4 40,0 8,-4 8,2 46,-5 18,1 11,5 10,1 8,-10 30,-5 31,-17 16,-5 -7,-16 16,-3 -9,-7 -15,0 -6,-7 -16,-4 -7,-10 0,-8 -9,-11 10,-4 1,-4 -4,-2 -8,1 -3,7 -21,-8 -8,0 -6,-8 -22,-4 -6,3 -32,-2 -4,1 0,7 -6,6 -23,10 -7,-2","LVA":"1330,2783 -16,5 -31,17 -30,5 -11,11 -18,-7 -18,-1 -46,5 -8,-2 -8,4 -40,0 -21,-4 -31,-12 0,28 2,9 14,10 5,15 13,13 42,7 4,-6 25,-14 7,-12 18,-5 15,1 22,13 -3,31 40,9 7,-3 1,2 36,-10 15,-12 8,-3 25,3 26,-4 3,-5 15,-6 0,-5 -10,-18 10,1 8,-13 5,-3 5,-14 -3,-6 -12,-3 -13,-8 -3,-6 -26,2 -12,-7 -11,-2","XKX":"1017,2141 6,2 1,5 7,4 2,3 -2,5 9,3 2,-4 11,-4 17,-13 -1,-4 19,-5 -8,-14 -4,-3 2,-4 -9,-1 -5,-6 -11,4 -14,-5 -3,-10 -7,-1 -5,18 -12,6 -9,10 0,11 7,0 7,3","KAZ":"2509,2243 -4,-1 -5,5 1,5 5,2 -4,-7 7,-4|2634,2271 -6,3 5,2 1,-5|3100,2175 -42,33 -8,12 -117,55 -11,2 -123,-27 0,-184 -22,-3 -5,2 -10,8 -19,25 -37,19 -22,-2 -31,-8 -28,-18 -2,16 8,16 -1,17 -5,3 -11,-1 -5,3 -14,0 -14,15 -16,1 0,15 -12,13 -11,23 -25,6 -4,7 2,6 5,2 23,0 16,-6 18,2 -12,4 -12,10 -2,5 11,10 9,12 50,2 25,-4 14,1 -18,8 -3,4 18,31 -4,14 6,9 -6,10 -7,5 -22,2 -17,-9 -6,4 -14,2 -6,5 -22,4 -30,-12 -8,0 -27,-14 -27,-4 1,-5 -4,1 -4,-3 2,-2 -3,0 -32,13 -2,5 3,3 16,-3 4,4 -18,24 -22,22 -34,5 -9,-3 -10,10 1,9 -3,6 -20,9 -3,8 5,11 17,18 -12,10 4,17 6,8 15,10 0,8 4,5 6,4 10,-1 26,-22 11,-6 16,5 4,5 -11,30 9,-1 26,13 9,11 16,3 21,7 28,23 18,-5 5,-2 4,-6 13,0 20,10 11,1 6,-1 11,-10 39,0 40,-22 14,-13 3,-10 4,-2 5,6 -6,14 5,4 36,-18 16,-4 19,7 4,6 17,9 7,-2 20,4 8,-1 13,-8 11,2 8,8 27,-1 26,-18 29,-4 3,-2 0,-4 15,4 7,11 5,2 11,-7 11,-2 22,2 14,4 8,4 10,19 -1,4 -10,6 -45,11 -4,6 -18,8 20,9 12,2 17,9 -11,17 13,15 48,-1 0,8 -17,5 -23,3 -2,3 3,5 14,2 1,4 -14,0 -13,3 7,7 1,10 5,3 5,1 29,-5 4,2","HUN":"1107,2420 6,0 5,-7 11,-6 9,-2 6,-8 -13,-9 -17,-2 -14,-11 0,-5 -17,-18 -9,-14 1,-3 -9,-5 -3,-9 -7,-7 -18,-2 -7,-5 -6,1 -13,-3 -31,3 -21,-9 -6,2 -8,-4 -13,-2 -11,-7 -22,0 0,100 36,1 4,11 33,6 5,5 17,-4 22,8 7,11 29,-1 20,3 13,-11 21,3","GRC":"1239,2031 -7,-2 -6,5 5,6 5,-1 3,-4 0,-4|1284,2021 -5,-1 -7,4 6,2 6,-5|1316,2086 13,-6 2,-10 -14,-8 1,-12 -13,-13 -3,-1 -9,6 -38,8 -15,-7 -16,4 -20,-11 -16,1 -1,-3 7,-7 -2,-3 1,-3 18,-5 6,-9 -9,7 -12,4 -10,-2 0,-2 12,-8 1,-6 -7,1 -9,10 -12,2 -2,-2 3,-5 8,-6 -11,0 -3,11 -21,9 -2,5 3,5 -15,-5 -2,-19 2,-6 -113,0 15,6 7,16 10,6 1,5 -3,10 22,2 9,-2 10,5 11,9 25,-1 11,3 3,8 43,2 19,4 2,3 23,2 4,-6 9,-4 3,2 8,-2 13,-6 33,4 12,6 -4,13 12,1","GEO":"2172,2055 -2,4 -12,3 -1,3 -19,14 -8,0 -7,-7 -27,3 -5,-3 -15,4 9,9 3,14 -14,34 -3,4 -15,4 -3,6 -11,6 -19,4 -24,14 8,7 25,-1 22,-8 14,-2 11,-6 42,0 7,-3 10,0 11,-3 6,-6 34,-12 -2,-6 4,-2 7,-1 27,9 7,0 7,-6 5,7 14,-4 9,-8 18,-1 -3,-15 16,-8 24,-7 -7,-7 -5,-1 -1,-4 6,-8 19,-11 -7,-10 -5,0 -13,6 -13,-1 -10,4 0,4 -22,5 -15,-8 -8,-1 1,-2 -31,0 -39,-6","FIN":"1572,3150 5,-6 -18,-20 -96,-60 -43,-19 -30,-18 -17,-4 -13,4 -33,-6 3,9 -1,1 -10,-10 -9,-1 -12,4 4,-7 -14,-4 -5,4 -53,-11 -8,-5 -49,-2 -22,-8 -3,0 12,10 -10,4 -4,6 -3,0 -5,-8 -15,-2 -1,7 7,3 -3,3 3,5 -36,6 -3,5 -9,-3 -10,5 -2,21 5,6 1,15 3,0 -3,4 5,2 -11,16 -6,3 4,15 -1,3 -8,4 -3,10 2,6 16,13|1100,3017 -9,2 0,4 9,-6|1109,3019 12,-4 -5,-2 2,-5 -5,0 -9,6 5,5|1073,3026 -1,-2 -7,0 -4,6 2,2 10,-6|1092,3007 -7,-1 3,4 5,0 -1,-3","EST":"1368,2876 -20,4 -25,-3 -8,3 -15,12 -36,10 -1,-2 -7,3 -40,-9 12,21 -2,3 -9,1 -11,-6 -18,5 -3,7 -9,8 8,6 -9,1 -3,6 4,4 -3,2 3,3 -1,5 29,5 -1,4 16,5 53,2 4,2 -1,4 56,-4 18,-5 46,-2 6,3 7,-5 -13,-5 -7,-11 -16,-14 5,-17 -2,-11 9,-14 5,-3 -12,-4 -7,-7 -2,-7|1131,2931 17,-1 18,-7 -10,-1 -20,-10 -17,-1 -6,-3 -5,-10 -8,-1 -1,3 10,8 -15,5 -1,2 6,4 -6,6 20,0 3,4 15,2|1146,2941 -4,-2 -4,2 -5,-6 -6,-1 -3,2 -3,7 -18,4 20,2 9,5 4,-3 9,-1 5,-8 -4,-1|1167,2928 -14,3 5,3 9,-2 0,-4","CZE":"942,2476 -12,-1 -22,-12 -4,-10 -4,-2 0,49 28,-6 2,-6 10,-7 2,-5","HRV":"900,2288 22,0 11,7 12,2 -3,-5 5,-9 -1,-3 7,-4 -3,-6 17,-7 3,-4 -13,1 -4,-3 1,-11 -7,-3 -8,3 -2,5 -4,3 -33,3|922,2128 4,-6 -26,14 0,2 22,-10","BGR":"1401,2098 -24,-2 -15,9 -31,-7 -5,-7 -8,-1 -2,-4 -11,0 -2,-2 4,-8 0,-7 -11,-3 -33,-4 -13,6 -8,2 -3,-2 -15,10 -21,-2 -2,-3 -19,-4 -36,-2 4,20 -8,13 -13,5 -12,11 9,6 -4,9 1,11 12,2 14,15 -24,17 -7,13 2,10 10,5 1,6 4,2 16,-8 -8,-7 3,-5 15,2 114,-10 16,4 20,12 43,8 17,-7 16,-3 7,1 8,-8 9,-2 18,-2 -1,-12 -5,-6 -7,2 -9,-1 -11,-11 -2,-22 -6,-2 -14,-12 11,-5 16,-20","BIH":"960,2177 -12,-1 3,-11 -8,2 -9,-5 -3,-11 -8,-1 0,-11 4,-7 -3,-3 -9,1 -15,8 0,119 33,-3 9,-10 25,0 -2,-9 -7,-9 -2,-8 23,-17 -17,-3 13,-16 -2,-4 -8,2 -5,-3","BLR":"1588,2605 -34,-1 -16,-9 -11,-15 5,-12 -5,-5 -10,3 -1,4 -8,4 -41,-5 -12,12 -13,-4 -5,-5 -5,1 -2,4 -21,3 -8,-2 -8,2 -8,-6 -1,5 -19,1 -8,8 -68,8 -71,-3 -19,-13 -14,2 -5,-1 0,-5 -3,10 4,4 2,12 -24,12 11,12 22,7 4,5 -3,18 -13,24 -6,17 36,1 6,-3 22,4 6,8 8,0 21,8 3,-7 11,0 0,5 -10,4 9,11 3,14 4,4 16,4 3,6 18,1 9,7 -16,3 7,16 11,2 12,7 26,-2 3,6 13,8 11,3 8,-4 14,2 12,-8 14,4 15,-4 -1,-8 6,-5 23,8 15,0 33,-13 0,-9 -4,-6 7,-7 1,-4 -8,-7 -1,-7 18,-8 -4,-6 5,-2 11,-13 21,-8 -3,-12 22,-1 12,-4 -1,-4 3,-4 11,-6 0,-4 -28,-12 -14,0 -10,5 -12,0 -8,-9 15,-13 -2,-6 5,-5 -2,-11 9,-11","AZE":"2280,2000 14,1 4,11 -19,9 -6,6 -4,7 10,8 -8,7 -17,5 5,3 -9,8 14,7 22,-5 0,-4 10,-4 13,1 13,-6 5,0 7,10 -19,11 -6,8 1,4 5,1 7,7 5,-2 2,-3 8,1 20,-15 9,-12 24,-4 3,1 10,12 16,7 10,12 24,-23 8,-18 12,-11 13,-10 20,-3 9,-6 3,-7 -11,2 -17,-2 -12,-4 -5,-10","ARM":"2220,2000 -23,1 -14,5 2,2 -7,16 8,12 -4,10 -10,9 39,6 31,0 -1,2 9,2 9,-8 -5,-3 17,-5 8,-7 -10,-8 4,-7 6,-6 19,-9 -4,-11 -14,-1","ALB":"967,2093 1,10 -4,6 21,23 4,-8 14,3 9,-10 12,-6 5,-15 -4,-11 1,-6 -3,-3 1,-12 11,-18 12,-1 4,-12 -3,-8 -8,-3 -7,-16 -15,-6 -24,0 -24,14 -4,6 7,0 -6,13 6,14 -1,24 7,11 0,7 -12,4"},"o":{"UA-65":"1762,2290 -4,7 8,2 7,8 -9,6 -10,2 -1,9 -8,1 0,3 -7,-1 -2,4 2,0 -1,3 -5,0 -1,2 6,1 1,4 3,0 -1,3 -2,0 -1,4 -6,1 -3,2 0,4 -2,0 -1,7 1,1 -2,3 2,1 -11,-4 -4,10 -13,0 -1,3 -15,-2 -3,2 1,2 -1,2 -5,-1 0,-2 -8,-1 1,-1 -1,-1 -2,3 -3,0 1,2 -7,0 0,-3 2,1 0,-6 -3,0 -1,3 -1,-4 4,0 -1,-6 4,-2 -4,-1 -7,-2 -3,-3 8,-5 -2,-2 -4,1 2,-3 -7,-2 5,-2 -12,-2 -1,2 -7,1 0,-3 -9,0 -1,-1 -6,2 2,-1 -3,-1 1,-1 -8,-2 1,-3 -7,-1 -7,-9 2,-6 -34,2 4,0 1,-8 6,-6 12,-4 58,-11 38,10 3,2 -1,2 3,2 -1,4 1,1 5,-3 5,1 17,-7 8,0 7,-6 4,3 3,-1 9,-4 0,-4 8,-3 14,2","UA-07":"1256,2514 2,3 -1,1 3,1 -6,5 4,-1 -2,5 9,-1 1,1 -1,4 5,-1 -2,1 1,3 4,-2 7,3 5,0 0,-2 4,0 2,-3 4,11 7,0 -2,1 0,4 -2,1 7,2 0,3 -8,1 0,2 6,1 0,2 -11,8 0,2 -7,0 -4,6 -3,0 2,4 -3,3 2,-1 3,3 2,4 -2,2 0,2 3,3 -25,3 -13,-3 -1,1 -27,-2 -4,-4 1,-2 -16,-9 -6,1 2,2 -7,1 -9,-2 3,-2 -1,-1 2,-3 -3,0 4,-4 -3,-5 0,-2 3,1 2,-4 6,-3 0,-3 3,-1 0,-4 3,-2 8,-5 -8,-1 -1,-2 3,-2 0,-2 3,0 0,-4 4,0 3,-2 5,-1 3,1 4,-3 4,1 3,-4 0,-3 5,-2 1,-2 11,0 0,2 9,-5","UA-56":"1256,2514 4,0 -2,-4 3,-1 -1,-2 7,-7 7,5 -2,1 2,2 7,0 12,2 3,3 12,-1 3,1 -2,-3 5,-1 6,4 5,0 16,13 8,0 7,4 1,-2 5,0 -2,3 4,5 -2,4 1,5 -2,1 1,1 -2,3 6,2 4,8 4,2 -2,4 4,1 -1,6 6,-3 -2,4 4,1 4,5 -9,2 -2,0 0,-3 -3,2 -11,-1 2,3 -3,0 -1,6 -10,-1 -2,-1 -8,1 -5,3 -11,-1 -3,2 -1,2 -12,-1 -7,4 -21,-1 5,-1 -3,-3 0,-2 2,-2 -2,-4 -3,-3 -2,1 3,-3 -2,-4 3,0 4,-6 7,0 0,-2 11,-8 0,-2 -6,-1 0,-2 8,-1 0,-3 -7,-2 2,-1 0,-4 2,-1 -7,0 -4,-11 -2,3 -4,0 0,2 -5,0 -7,-3 -4,2 -1,-3 2,-1 -5,1 1,-4 -1,-1 -9,1 2,-5 -4,1 6,-5 -3,-1 1,-1 -2,-3","UA-18":"1360,2528 5,-3 -3,-5 4,-2 0,-1 10,-6 4,2 1,-5 2,2 1,-2 -2,-1 -1,-3 3,-2 -7,-1 2,-4 -2,-2 4,0 1,-5 4,0 -1,-2 4,-2 23,5 7,-2 2,2 5,0 2,-2 4,2 5,-1 1,2 6,2 4,-2 1,-2 -2,-1 3,-2 -3,-3 4,-2 -2,-2 7,-1 8,0 0,2 5,0 1,2 5,-1 0,4 -3,0 1,2 -1,2 11,3 -2,1 6,3 -3,5 1,1 -3,2 3,3 -3,1 3,3 -2,1 2,3 -4,1 1,2 -4,2 -5,-1 2,2 -2,2 3,0 -3,2 1,1 1,2 -3,2 8,5 -2,3 -4,0 2,1 -2,1 3,0 -6,6 0,2 3,0 -1,2 3,2 -9,5 -1,-1 -3,6 5,1 2,5 -4,0 -1,4 -2,2 0,3 -3,1 -1,4 -3,0 -6,-4 -9,-1 -3,-7 -1,2 -3,-1 -2,6 1,0 -9,2 -6,-3 -5,4 0,3 -10,-6 -6,0 2,2 -3,-1 0,2 -4,1 1,-5 -5,-3 -5,2 -4,-2 2,-4 -6,3 1,-6 -4,-1 2,-4 -4,-2 -4,-8 -6,-2 2,-3 -1,-1 2,-1 -1,-5 2,-4 -4,-3 2,-5 -2,0","UA-32":"1475,2482 2,0 -2,-2 4,-5 -2,-1 3,-2 -5,-3 6,-4 1,-3 4,1 2,-4 6,0 4,4 -1,3 4,1 5,-3 1,3 3,-1 -1,-2 10,-2 3,6 4,-2 4,3 6,-2 9,1 1,3 9,4 6,10 -1,8 9,2 -5,3 1,1 7,0 -1,-4 4,-3 4,3 2,0 0,-2 5,0 5,5 4,-1 0,4 4,2 -4,0 1,2 3,1 -2,2 8,3 -1,3 3,1 1,3 -4,1 1,2 -2,-1 -2,3 -2,0 4,4 -5,0 -5,5 -4,-2 0,-2 -7,0 0,-2 -6,1 -4,-2 -3,2 -3,-2 -8,5 3,1 -1,1 1,2 -5,5 -14,-1 2,1 -7,0 2,5 -5,1 -2,5 -7,1 0,7 2,1 -2,2 3,1 -12,6 2,1 -1,2 -5,3 -11,1 -11,-3 -3,1 -1,3 -7,-3 -2,1 -2,-4 -7,-1 2,-3 -2,-2 -5,-1 3,-6 1,1 9,-5 -3,-2 1,-2 -3,0 0,-2 6,-6 -3,0 2,-1 -2,-1 4,0 2,-3 -8,-5 3,-2 -2,-3 3,-2 -3,0 2,-2 -3,-1 6,0 4,-2 -1,-2 4,-1 -2,-3 2,-1 -3,-3 3,-1 -3,-3 3,-2 -1,-1 3,-5 -6,-3 2,-1 -11,-3 1,-2 -1,-2 3,0 0,-4","UA-74":"1607,2517 6,1 0,1 4,2 8,-1 1,-3 14,0 11,7 5,6 1,6 5,1 -4,3 0,4 2,1 0,3 -3,0 -1,2 -4,0 2,2 -1,1 -6,2 3,2 -1,2 5,4 0,2 -2,0 2,2 -3,3 6,-1 0,6 3,1 -2,2 3,1 -5,3 3,3 -5,4 3,2 -1,2 3,3 11,2 -4,4 9,0 0,2 -9,3 0,4 2,1 3,5 -1,2 -11,0 -1,-2 -14,-5 -2,2 -7,-2 -7,4 -5,0 -5,0 2,-4 -4,-1 0,-3 2,-1 -13,-5 -9,0 2,2 -5,2 -22,1 -8,-5 -6,3 -10,-1 0,-3 -12,-8 -1,-3 -3,-2 2,0 -2,-2 -3,-1 1,-3 -4,-2 4,-3 -1,-1 3,-3 -2,-1 4,-5 -3,-1 1,-2 -4,-1 1,-1 -3,-1 2,-2 -2,-1 0,-7 5,0 4,-6 5,-1 -2,-5 7,0 -2,-2 14,2 5,-5 -1,-2 1,-1 -3,-1 8,-5 3,2 3,-2 4,2 6,-1 0,2 7,0 0,2 4,2 5,-5 5,0 -1,-2 -4,-1 4,-4 3,1 -1,-2 4,0 -1,-2","UA-59":"1653,2526 8,-1 2,3 9,-4 7,1 8,-2 11,4 7,-3 6,3 2,-5 16,-11 -3,-2 1,-2 5,-1 3,0 2,2 15,0 5,4 6,0 3,2 -1,0 2,2 2,-1 2,2 5,-2 0,1 8,1 -4,1 -1,4 -5,2 -4,5 1,1 -1,2 5,2 -2,0 1,5 -3,1 -1,6 -4,1 2,2 -2,2 4,1 -4,2 -7,-1 -2,1 2,2 -3,2 2,3 -2,1 -4,-2 -3,2 -8,-4 -7,1 -1,3 -21,1 5,5 -6,2 4,6 -4,3 -3,3 -4,1 16,3 2,2 -1,3 -9,3 1,1 -4,3 -4,2 -2,4 3,3 -3,3 -6,2 0,2 -5,2 -1,2 -7,0 -7,-2 1,-1 -4,1 2,2 -3,0 -4,-2 -1,-4 -2,-1 0,-4 9,-3 0,-2 -9,0 4,-4 -11,-2 -3,-3 1,-2 -3,-2 5,-4 -3,-3 5,-3 -3,-1 2,-2 -3,-1 0,-6 -6,1 3,-3 -2,-2 2,0 0,-2 -5,-4 1,-2 -3,-2 6,-2 1,-1 -2,-2 4,0 1,-2 3,0 0,-3 -2,-1 0,-4 4,-3 -5,-1 0,-3 -4,-7","UA-63":"1747,2508 1,-4 -5,-5 0,-2 6,-3 12,-3 -1,-3 3,-1 -1,-2 10,-1 2,-5 -4,-1 5,-3 -8,0 -1,-2 2,-1 -1,-2 2,0 -3,-1 -2,-5 -13,2 -2,-3 2,-5 8,0 2,-2 -1,0 5,-1 9,-6 7,0 9,-3 7,4 5,-4 -1,-2 2,-4 5,-1 -1,-3 7,-3 -1,-2 3,-2 -2,-2 1,0 3,0 6,6 6,-3 7,1 -3,8 2,1 5,-1 7,1 3,-2 1,0 -2,2 5,3 5,-2 0,3 6,2 -1,3 4,1 0,2 5,1 0,2 5,1 -4,3 3,3 14,-2 6,4 -4,2 1,4 -3,2 0,3 10,8 -1,3 -3,1 5,2 -2,3 4,0 -9,10 -8,2 -6,5 0,7 -8,2 1,5 -9,-1 -8,-4 -14,-1 -12,-6 -4,2 1,1 -7,3 -7,-2 -8,7 -15,0 -5,-4 -4,0 2,-1 -2,-2 -16,1 -2,-2 1,0 -3,-2 -6,0 -5,-4 -4,1 -1,-1","UA-09":"1894,2462 3,-1 -2,-2 1,-2 8,0 -1,-4 2,-3 -5,-3 11,0 0,-5 5,-1 -3,-3 3,-1 0,-3 -5,-2 2,0 1,-5 2,-2 -2,-1 5,-3 3,1 1,-3 2,-1 -3,-1 -1,-3 8,-1 1,-4 11,-3 0,-5 11,-1 3,-8 13,2 3,-3 3,2 2,-2 11,0 3,3 1,5 -2,3 5,0 -2,1 5,8 4,2 -1,3 -4,-3 -4,3 5,1 0,2 -5,5 1,4 -10,2 2,3 0,3 5,6 9,-2 5,4 -2,2 -2,-3 -9,1 -3,5 -5,1 2,3 12,0 5,6 9,3 -2,2 1,3 -9,6 1,3 6,2 -1,3 -17,-3 -7,3 -2,6 -17,1 -5,6 -6,-3 -6,-1 -2,3 -10,4 1,2 -2,1 -2,-2 -8,0 -6,2 -2,4 -7,0 2,-5 -9,-3 3,-4 -4,0 2,-3 -5,-2 3,-1 1,-3 -10,-8 0,-3 3,-2 -1,-4 4,-2 -4,-2","UA-14":"1837,2431 2,-3 6,-1 -4,-3 2,-3 -3,-4 1,-1 5,-1 1,-5 -3,-1 1,-5 -2,-2 -10,3 -4,-1 0,-6 2,0 1,-2 -5,-1 3,-2 -1,-4 5,1 2,-6 4,0 -4,-1 2,-1 -1,-2 5,1 3,-4 2,2 11,-6 4,0 -2,-5 -5,1 1,-2 -4,-2 -6,1 2,-6 -5,0 7,-4 -1,-2 7,-2 -2,-2 3,-1 -6,-3 7,-10 12,-1 11,6 26,2 10,6 -6,7 1,5 5,2 0,2 -6,0 4,5 -1,7 4,2 0,2 13,1 2,3 6,-1 0,7 5,2 10,0 1,4 -3,1 0,2 -11,1 0,5 -11,3 -1,4 -8,1 1,3 3,1 -2,1 -1,3 -3,-1 -5,3 2,1 -2,2 -1,5 -2,0 5,2 0,3 -3,1 3,3 -5,1 0,5 -11,0 5,3 -2,3 1,4 -8,0 -1,2 2,2 -19,1 -3,-3 4,-3 -5,-1 0,-2 -5,-1 0,-2 -4,-1 1,-3 -6,-2 0,-3 -5,2 -5,-4 2,-2 -4,3 -7,-1 -5,1 -2,-1 3,-8","UA-23":"1773,2307 6,6 13,7 7,-4 11,0 15,10 10,-3 10,2 5,3 1,4 7,4 -7,10 6,3 -3,1 2,2 -7,2 1,2 -7,4 5,0 -2,6 6,-1 4,2 -1,2 5,-1 2,5 -4,0 -11,6 -2,-2 -3,4 -5,-1 1,2 -2,1 4,1 -4,0 -2,6 -5,-1 1,4 -16,-2 -4,2 -6,-1 -1,2 3,-1 0,2 -4,6 1,0 0,2 -4,-1 0,3 -8,-2 -6,4 -9,-3 -11,3 -15,-3 -7,3 1,-4 -2,0 0,-2 4,-4 -6,-1 1,-3 4,0 0,-5 3,0 -1,-4 -2,0 3,-7 -5,-1 -14,2 -22,-4 5,-2 3,-9 11,4 -2,-2 3,-2 -2,-1 3,-11 3,-2 6,-1 1,-4 2,0 1,-3 -3,0 0,-3 -7,-2 1,-2 5,0 -1,-5 2,-2 7,1 0,-3 8,-1 1,-9 10,-2 9,-6","UA-46":"1205,2532 -1,-7 -4,-4 -14,-2 -2,-2 -20,-12 -32,-29 3,-1 2,-7 -1,-7 1,0 -2,-2 3,0 -1,-1 8,-3 -2,-3 3,-3 -2,-2 5,-5 6,1 5,-5 8,1 6,-3 3,0 2,3 -1,2 2,3 -2,2 0,3 6,3 1,3 36,3 1,4 -4,0 0,1 -3,1 0,2 4,-1 2,4 -3,3 3,0 1,5 14,-2 0,3 11,2 4,7 2,-1 3,1 -2,2 0,2 10,0 5,2 0,4 2,0 -11,10 1,2 -3,1 2,4 -7,1 0,2 -6,2 0,-2 -11,0 -1,2 -5,2 0,3 -3,4 -4,-1 -4,3 -3,-1 -5,1 -3,2 -3,0","UA-26":"1177,2436 8,-4 4,0 1,-2 3,-2 3,0 0,-5 10,4 3,-9 4,0 2,2 9,-6 0,-2 3,-1 -2,-3 6,-6 -3,-4 3,0 4,-6 6,-1 3,-5 2,0 4,7 -5,7 5,4 -1,2 8,3 -2,2 11,8 7,1 8,-1 -1,8 -1,5 4,3 -3,1 2,1 -9,5 -1,2 -1,-2 -10,0 1,5 -5,-3 -1,6 -8,0 -3,2 1,2 4,0 -1,2 -6,2 4,4 -5,1 -1,3 2,1 -2,2 -2,0 -3,6 -8,2 -3,-1 -1,1 -2,0 -1,-5 -3,0 4,-3 -3,-4 -4,0 3,-1 0,-2 4,0 0,-3 -37,-4 -1,-3 -6,-3 0,-3 2,-2 -2,-3 1,-2 -2,-3","UA-21":"1144,2450 -16,4 -1,-4 -3,0 -5,-7 -2,-9 -8,-5 -2,-9 6,0 -1,-1 4,-1 3,-6 5,1 5,-3 1,-5 11,1 3,-3 -2,-4 3,-1 2,0 -1,3 9,-1 1,4 2,2 5,-1 1,-3 5,-2 6,-2 1,3 15,-2 2,-2 7,1 11,-3 6,1 5,3 6,-1 3,4 -6,6 2,3 -9,8 -4,1 -1,-2 -4,0 -3,9 -10,-4 0,5 -3,0 -3,2 -1,2 -4,0 -4,3 -11,2 -2,2 -8,-1 -5,5 -5,-2 -5,5 -1,2 2,1 -2,1","UA-61":"1267,2500 4,-3 -2,0 0,-4 -5,-2 -10,0 0,-2 2,-2 -3,-1 -2,1 -3,-6 -12,-3 3,-9 2,0 2,-2 -2,-3 6,-2 -4,-4 6,-2 1,-2 -4,0 -1,-2 3,-2 8,0 1,-7 4,4 0,-5 12,1 0,-1 9,-5 -2,-1 3,-1 -2,-1 6,-2 3,2 2,-4 9,1 2,1 -1,-3 2,-2 2,1 -1,2 1,1 2,-5 10,-1 4,2 -4,0 0,2 -3,2 1,0 -2,1 1,1 -4,1 1,4 -2,2 3,1 -3,2 1,3 -2,0 1,2 -1,0 2,2 -2,10 4,4 -1,6 -5,5 4,3 -1,2 4,3 -4,3 2,1 -3,5 1,1 -3,2 1,1 -1,3 3,1 -1,1 2,1 -1,3 4,0 -5,5 2,3 -3,-1 -12,1 -3,-3 -12,-2 -7,0 -2,-2 2,-1 -7,-5","UA-77":"1246,2386 10,2 5,7 5,1 43,4 8,9 14,3 0,2 4,2 -1,2 7,-3 0,2 -5,4 8,0 6,-3 2,1 -1,2 3,1 3,-3 7,0 3,3 5,-2 5,3 -3,2 -1,5 -4,2 -3,-2 -3,1 -1,-1 1,-1 -1,-1 -13,2 -5,-3 -4,3 -2,-3 -2,2 0,-2 -5,0 4,-3 -4,1 0,-2 -1,0 -6,4 -6,-2 -10,1 -2,5 -1,-1 1,-2 -1,-1 -3,2 1,3 -8,-3 -3,1 -2,4 -3,-2 -6,2 -2,-2 2,-13 -8,1 -7,-2 -6,-5 -5,-2 2,-2 -8,-3 1,-2 -4,-3 0,-4 4,-4 -4,-7","UA-51":"1558,2320 2,13 -2,4 1,1 -1,4 -6,3 -1,3 14,3 -2,8 -8,-1 0,1 3,0 1,4 -8,-1 -1,2 -5,0 -2,3 2,0 -1,4 -2,1 2,5 -5,0 -2,2 2,0 0,3 -6,-2 0,2 -12,0 -2,6 3,2 -5,1 -2,5 -3,2 -1,3 2,0 -3,2 8,2 -3,2 -12,0 -3,5 -3,0 -2,-3 -3,2 -9,-1 0,-5 -3,2 -2,-2 -5,1 -9,-1 -4,1 3,1 -6,0 -3,3 -2,-4 -5,2 -1,-3 -4,-1 4,-6 8,-1 1,2 4,1 1,-6 4,0 -4,-3 4,-1 -4,-4 2,-4 -3,-3 -3,-1 2,-3 1,1 -1,-3 2,0 0,-2 2,2 0,-2 2,1 2,0 1,-3 3,0 1,-4 3,0 0,3 5,1 0,-12 -4,0 2,-3 4,1 -1,-7 -2,0 8,-1 1,-4 7,1 1,-3 3,1 -1,-2 2,-2 -2,-10 -3,-1 3,-2 2,1 2,-4 7,-1 -3,-2 -8,1 -2,-2 -5,1 -3,5 0,-2 -4,0 1,-4 -4,0 -8,7 -2,-4 -2,4 -3,-2 1,-2 -4,-2 -2,0 2,2 0,7 -13,-4 2,-1 -4,0 3,-7 -2,-3 5,-3 -5,-5 2,-3 -1,-2 -11,-2 1,-6 -4,-1 0,-2 -9,-2 -2,-3 3,-5 -2,0 1,-4 -5,-1 -6,3 -4,-3 3,-2 3,-6 19,-5 4,1 -2,2 2,1 0,2 7,-3 1,3 14,5 9,0 12,-5 2,-7 13,-2 8,-5 11,1 6,5 0,8 -7,5 -12,0 -1,3 19,11 11,12 13,8 6,13 6,1","UA-48":"1655,2379 -7,1 3,1 -2,5 5,1 -2,2 2,5 0,2 -4,0 -1,6 -5,0 1,-3 -11,0 3,-2 -4,-1 1,-2 -1,-3 -15,-2 -6,2 0,-3 -5,-1 -4,4 -11,-2 2,6 -2,3 -4,-1 -2,5 3,0 -1,3 -9,1 -4,-3 -1,3 -12,0 -5,5 -8,0 0,-2 -4,-1 -9,2 -5,-2 -13,1 -3,-2 3,-2 -8,-2 3,-2 -2,0 4,-5 2,-5 5,-1 -3,-2 2,-6 12,0 0,-2 6,2 0,-3 -2,0 2,-2 5,0 -2,-5 2,-1 1,-4 -2,0 2,-3 5,0 1,-2 8,1 -1,-4 -3,0 0,-1 8,1 2,-8 -14,-3 1,-3 6,-3 1,-4 -1,-1 2,-4 -2,-13 34,-2 -2,6 7,9 7,1 -1,3 8,2 -1,1 3,1 -2,1 6,-2 1,1 9,0 0,3 7,-1 1,-2 12,2 -5,2 7,2 -2,3 4,-1 2,2 -7,3 0,3 2,2 4,0 2,2 2,-1 3,2 -4,2 1,6 -4,0 1,4 1,-3 3,0 0,6 -2,-1 0,3","UA-43":"1639,2291 -24,-12 -5,-8 4,-10 15,-5 13,2 9,-7 33,-12 -3,-2 0,-1 8,-1 -3,-4 5,-2 5,-8 -8,-2 -3,-9 25,1 15,7 12,11 22,1 23,12 11,-2 20,1 14,4 3,2 -3,13 6,8 0,13 -16,3 -18,-3 -10,1 -6,-2 -4,-6 -17,16 -14,-2 -8,3 0,4 -9,4 -3,1 -4,-3 -7,6 -8,0 -17,7 -5,-1 -5,3 -1,-1 1,-4 -3,-2 1,-2 -3,-2 -38,-10","UA-05":"1391,2487 -3,-2 3,-3 -3,-3 2,-2 -3,0 0,-2 3,-1 -2,-2 5,-1 -2,-3 2,-1 -1,-4 3,-4 -6,0 -2,-2 -5,1 -3,-2 -4,1 0,-4 -3,0 -3,-3 2,-1 -1,-2 1,-7 -2,-2 2,-3 -2,-3 4,-2 2,-6 14,-2 9,-6 6,0 1,-4 4,1 1,-3 8,2 0,-2 -3,-3 6,2 0,-3 4,-3 0,5 4,1 5,-3 8,0 1,-3 3,2 1,3 5,-2 1,4 4,-3 6,0 -2,-2 6,0 6,1 5,-1 2,2 3,-2 0,5 6,0 -2,4 4,3 -2,1 12,8 -1,3 -3,1 3,2 -7,3 0,3 -5,1 -3,6 2,0 -4,2 2,3 -5,3 7,3 -2,5 2,0 -1,2 -4,-1 -1,3 -6,4 5,3 -3,2 2,1 -4,5 2,2 -5,1 -3,-2 -5,0 0,-2 -14,1 1,2 -4,2 3,3 -3,2 2,1 -1,2 -5,2 -5,-2 -2,-2 -4,1 -4,-2 -2,2 -5,0 -2,-2 -7,2 -21,-4","UA-68":"1311,2509 3,-4 -4,0 1,-3 -2,-1 1,-1 -3,-1 1,-3 -1,-1 3,-2 -1,-1 3,-5 -2,-1 4,-3 -4,-3 1,-2 -4,-3 5,-5 1,-6 -4,-4 2,-6 -2,-1 2,-3 -2,0 2,-1 -2,0 1,-1 -1,-2 2,0 -1,-3 3,-2 -3,-1 2,-2 -1,-4 4,-1 -1,-1 2,-1 -1,0 3,-2 0,-2 6,0 6,-4 1,0 0,2 5,0 -5,3 5,-1 0,2 3,-2 1,3 4,-3 5,3 13,-2 1,3 3,-1 3,2 1,6 1,11 -2,1 3,3 3,0 0,3 20,3 -3,4 1,4 -2,1 2,3 -5,1 2,2 -3,1 0,2 3,0 -2,2 3,2 -3,4 4,1 -7,2 1,2 -4,0 -1,5 -4,0 2,2 -2,4 7,1 -3,2 1,3 2,1 -1,2 -2,-2 -1,5 -4,-2 -10,6 0,1 -4,2 3,5 -9,5 -7,-4 -4,1 -6,-2 0,-2 -2,1 -1,-3 -6,-3 -5,-5 -5,0 -6,-4 -3,0","UA-71":"1487,2461 -2,0 2,-5 -7,-3 5,-3 -2,-3 4,-2 -2,0 3,-6 5,-1 0,-3 7,-3 -3,-2 3,-1 1,-3 -3,-2 8,-1 2,2 3,-1 8,2 1,3 8,-1 -2,3 4,2 -1,3 6,2 9,-1 3,2 9,-3 6,2 7,-2 9,5 1,5 5,-1 1,2 5,0 6,-3 5,3 6,-1 0,2 4,1 1,4 2,1 4,0 2,-3 2,2 4,-6 8,2 10,1 -3,0 0,4 4,1 0,1 -7,2 5,4 -12,1 -8,4 2,3 12,-2 -4,4 1,3 3,1 1,3 -3,1 0,3 -6,2 -1,4 -6,1 -3,4 3,0 -1,4 -3,4 -5,2 -1,2 3,1 -6,1 -3,3 -9,-3 2,-2 -3,-1 -1,-2 4,-1 -4,-1 0,-4 -4,1 -5,-5 -5,0 0,2 -2,0 -4,-3 -4,3 1,4 -7,0 -1,-1 5,-3 -9,-2 1,-8 -4,-5 1,-2 -2,0 -1,-3 -5,-4 -4,0 -1,-3 -9,-1 -6,2 -4,-3 -2,2 -3,-1 -2,-5 -10,2 1,2 -3,1 -1,-3 -5,3 -4,-1 1,-3 -4,-4 -6,0 -1,2","UA-53":"1606,2511 3,-3 6,-1 -3,-1 1,-2 5,-2 3,-4 1,-4 -3,0 3,-4 6,-1 1,-4 6,-2 0,-3 3,-1 -1,-3 -3,-1 -1,-3 4,-4 -12,2 -2,-4 8,-3 18,-1 1,-2 6,-1 4,-5 2,0 0,4 3,-2 -2,-1 3,-2 0,-6 8,1 0,-2 5,0 4,3 18,-6 14,-7 2,3 -2,0 0,2 3,1 -3,3 3,4 -2,1 5,3 -1,2 8,-2 2,3 8,1 1,2 7,-1 1,2 4,-2 -2,5 3,4 12,-3 2,5 3,1 -2,0 1,2 -2,1 1,2 7,-1 0,2 -4,2 4,1 -2,5 -10,1 1,2 -3,1 1,3 -12,3 -6,3 0,2 5,5 -1,4 -10,0 -2,-2 -8,1 -1,2 3,2 -16,11 -2,5 -6,-3 -7,3 -11,-4 -8,2 -7,-1 -9,4 -2,-3 -10,0 -11,-8 -14,0 -1,3 -9,1 -3,-2 0,-1 -6,-1 0,-2 -3,-1 2,-3","UA-12":"1707,2374 22,4 14,-2 5,1 -3,7 2,0 1,4 -3,0 0,5 -4,0 -1,3 6,1 -4,4 0,2 2,0 -1,4 3,0 0,-2 19,2 11,-3 9,3 6,-4 7,2 1,-3 4,1 -1,-5 4,-2 0,-3 -3,1 1,-2 6,1 4,-2 15,1 -2,3 5,1 -4,5 2,4 12,-3 3,2 -1,5 3,1 -1,5 -5,1 -1,1 3,4 -2,3 4,3 -6,1 -2,3 -7,-1 -6,3 -6,-6 -3,0 -1,0 2,2 -3,2 1,2 -7,3 1,3 -5,1 -2,4 1,2 -5,4 -7,-4 -9,3 -7,0 -10,6 -4,1 1,0 -2,2 -8,-1 -4,3 -2,-3 -3,3 -11,-4 -3,-3 -8,2 1,-2 -5,-3 2,-1 -3,-4 3,-3 -3,-1 0,-2 2,0 -2,-3 -20,9 -2,-6 -7,2 -7,-1 2,-4 9,-2 -3,-3 -13,-4 1,-7 -2,-2 3,-2 1,-4 -5,-4 -7,-1 0,-2 -1,3 -3,0 1,-2 -3,0 2,-1 -4,-1 1,-2 -3,1 -3,-1 -2,-3 0,-3 4,0 0,-2 -2,-5 2,-2 -5,-1 2,-5 -3,-2 14,0 -1,-2 3,0 2,-3 1,1 -1,1 8,1 0,2 5,1 1,-2 -1,-2 3,-2 15,2 1,-3 9,1","UA-35":"1515,2407 3,2 13,-1 5,2 9,-2 4,1 0,2 8,0 5,-5 12,0 1,-3 4,3 9,-1 1,-3 -3,0 2,-5 4,1 2,-3 -2,-6 11,2 4,-4 5,1 0,3 6,-2 15,2 1,3 -1,2 4,1 -3,2 11,0 -1,3 5,0 2,-3 1,3 3,1 3,-1 -1,2 4,1 -2,1 3,0 -1,2 3,0 1,-3 0,2 7,1 5,4 -1,4 -3,2 2,2 -1,7 13,4 3,3 -9,2 -2,4 7,1 7,-2 2,6 -3,2 -9,2 -4,-3 -9,2 0,-2 -4,2 -1,3 1,1 -3,3 2,1 -2,2 -1,0 0,-4 -4,1 -3,4 -5,1 -1,2 -6,0 -5,-4 7,-2 0,-1 -4,-1 0,-4 3,0 -2,-1 -8,0 0,-1 -7,0 -1,-1 -4,6 -2,-2 -2,3 -4,0 -2,-1 -1,-4 -4,-1 0,-2 -6,1 -5,-3 -6,3 -5,0 -1,-2 -5,1 -1,-5 -9,-5 -7,2 -6,-2 -9,3 -15,-1 -3,-2 1,-3 -4,-2 2,-3 -8,1 -1,-3 -8,-2 -3,1 -2,-2 -8,1 -9,-6 2,-1 -4,-3 3,-4 5,-1 2,3 3,0 3,-5 12,0","UA-30":"1541,2520 -4,5 4,2 0,1 -5,2 0,-2 -8,-1 0,-1 -5,3 -8,0 2,-1 -4,-2 -1,-5 5,2 10,-7 3,-5 2,1 -1,6 4,-1 6,3","UA-40":"1665,2247 -3,-9 -5,-4 -2,-5 1,-5 7,-6 22,-8 3,9 8,2 -4,5 -3,5 -3,0 3,4 -8,1 0,1 3,2 -19,8"},"r":["2597,2785 -10,0 -4,-5 -7,-1 -2,-4 -6,-2 -7,2 -57,-6 -27,-6 -15,-7","2685,2910 -4,8 -10,4 4,7 -13,12 -2,6 1,8 -11,5 -9,15 -10,5 -1,4 4,3 4,-1 11,12 21,5 6,4 15,3 11,7 11,1 13,-6 31,-2 22,6 7,8 8,1 13,-5 1,-12 6,-1 2,-10 11,-6 7,-13 0,-9 -22,-7 -3,-7 4,-15 -9,-7 1,-4 15,-7 -4,-18 -24,-7 -6,7 -3,-1 -9,-8 -12,-1 -1,-2 6,-4 5,-9 5,-2 -4,-10 -11,-2 -8,2 -5,-11 -38,-7 -3,-2 -1,-6 -7,-4 -6,4 -7,-1 6,-20 9,-3 7,-8 -9,-8 -11,2 -12,-5 -2,-3 -11,-2 -29,5 -9,-5 -9,1 0,-9 -20,0","1524,2305 -11,11","1677,2342 16,15 7,14 8,3 14,3 32,-1 3,7 -2,9","1660,2455 -66,23","1572,2500 2,-3 -1,-9","1525,2561 -1,-24 2,-7","2105,2380 37,12 15,23 19,16 -3,6 3,4 9,5 10,2 4,9 -1,2 -11,1 -4,10 -6,5","1552,2998 12,5 7,9","1571,3012 9,8 24,11 14,2 13,-3 10,-6","2283,2511 9,7 0,5 -8,12 15,6 3,5 -10,13 1,7 6,7 19,14 21,0","2453,2774 11,-12 -2,-6 -11,-4 -6,-7 -1,-8 -5,-6 -14,-7 -2,-11 19,-14 6,-8 2,-12 5,-5 40,-1","2172,2834 -5,3 -13,19 5,10 -23,6 -7,-1","1858,2838 -14,1 -18,-7 -7,3","1888,2865 9,1 7,3 11,10","2067,2875 -7,1 -18,14 -17,-2 -25,-10","1922,2901 -6,3 0,3 4,7 15,-8","907,2388 43,3 4,-1 2,-3 -3,-13 -5,-6 -4,-10 5,-21 -5,-8 2,-15 -10,-13 11,-18 -1,-3 7,-4 -3,-6 14,-6 21,-2 8,1 20,-6 3,-2 2,-9 14,-5 5,-6 31,6 14,-5 13,-3 10,-6 20,8 7,-2 5,-5 -9,-1 -3,-5 9,-10 17,-8 -8,-7 0,-4 3,-1 15,2 50,-6 11,2 36,-6 17,0 9,2 27,14 13,4 30,4 17,-1 30,10 3,7 -4,9 -8,7 9,28 10,5 12,-8 15,-3","1604,2845 -1,-1 13,-6 -2,-8 -10,-10 -1,-10 -3,-1 -1,-4 -25,-3 -5,-3 0,-5 3,-7 -1,-4 -12,-3 -6,-5 -33,-7 -9,-4 -4,-4 -16,0 -5,-4 -11,-3 -29,20 -42,8 -10,10 -21,-1 -22,5 -27,0 -15,18 -1,4 -20,13 -35,1 -42,14 -8,8","1687,2794 8,-8 -7,-8 -7,0 -2,-3 -1,-11 -8,-18","1142,2463 12,10 15,5 11,0 27,-6 11,-10 12,-3 33,-17 13,-2 7,-6 12,-4 7,1 3,-3 20,-2 5,-3 10,6 32,0 7,-6 12,-2 13,-8 11,-1 2,-1 0,-4 10,-2 3,-5 8,-1 9,-4 4,-5 0,-11 4,-7 2,-15 9,-1 2,-5 -2,-3 5,0 6,-8 5,1 2,-7 4,-4 19,-9 4,0 2,-5","1629,2331 24,7 24,4","1755,2392 1,7 -2,5 6,6 -4,10 -70,27 -26,8","1594,2478 -21,10","1572,2500 -10,-1 -19,7 -12,10 -5,14","1670,2746 -21,4 -12,-4 -11,-11 -26,4 -64,-8 -15,-6 -6,-9 5,-21 -4,-1 -3,-11 6,-18 -5,-2 -1,-7 -5,0 -6,-3 0,-5 2,-8 9,-10 5,-10 9,-5 -1,-1 3,-4 11,-10 -1,-5 -11,-12 3,-16 -6,-6","2105,2380 -4,-2 -31,2 -11,-3 -9,1 -1,3 -20,-6 -15,-11 -8,-3 -41,-6","2177,2475 -8,-1 -6,-6 -8,-2 -18,13 -51,2 -20,-2 -4,8 -16,4 -4,7 -10,0 -7,8 -3,1 -6,-4 -14,2 -3,9 4,6 -9,12 -6,5 3,5 -2,6 -32,3 6,8 -10,12 -2,9 5,13 1,8","1957,2601 1,5 -8,6 -5,10 1,13 9,12 3,9 -2,16 -6,7 -23,9 -1,5 -11,10","1552,2998 -12,-7 -23,6 -9,-2","1641,3024 9,2 22,11 7,1 17,10 8,-2 38,5","2392,2337 14,-3 5,-4 5,-10 18,-16","2283,2511 -12,-8 -3,-11 -13,-16 -6,-16 -23,-30 17,-7 24,-2 11,2 15,-5 11,-7 4,-5 -1,-6 3,-4 15,-8 19,-16 6,-2 4,-4 0,-5 19,-10 6,-4 2,-4 4,0 5,-4 10,-14 0,-7 -22,-29 4,-6","2495,2673 7,0 3,-3 2,-5 -1,-3 -4,-2 -9,1 -22,-3 -15,3 -30,-6 -1,-2 3,-7 -3,-5 -8,-7 -22,-28 -31,-7 -25,-12","2172,2834 11,-9 25,-11 5,-5 15,-5 36,3 8,-2 18,5 11,-1 24,8 9,-2 9,-5 15,-2 33,-1 12,-11 37,-7 10,-4 3,-11","1857,2838 17,9 4,8 10,10","1630,2863 6,-16 17,0 23,-6 22,-13 1,-3 -6,-4 40,-11 12,7 2,10 14,4 6,4 17,7 19,0 14,-4 2,-3","2067,2875 19,-3 23,2 20,-3","2000,2878 -7,5 -3,5 -14,7 -41,11","1915,2879 9,15 -2,7"],"l":["1492,3061 3,4 9,-3 1,3 5,1 -1,3 4,4 -1,3 11,-2 7,3 0,3 13,9 8,-3 4,-5 7,1 3,-2 3,1 6,-3 6,-7 2,2 13,-7 31,-10 4,-6 8,-6 4,-8 5,-4 -6,-8 -11,3 4,-7 -4,-2 1,-6 -2,-2 -11,-3 -15,4 -18,1 -5,-4 0,-1 -3,-5 1,-4 -3,-2 -20,0 -3,2 5,2 -2,4 0,3 -7,6 -6,9 -3,0 -3,6 -9,4 -2,3 1,6 -1,1 -10,8 -22,9 -1,2","1821,3070 -3,-12 -24,-11 1,-2 -2,-1 -15,3 -8,5 -13,-2 -2,2 -8,2 -5,-3 -2,5 2,4 2,0 14,0 4,-2 -9,-1 2,-2 17,-2 4,-2 3,1 3,3 -1,5 -4,5 -7,4 -39,14 -12,7 -3,3 11,-2 2,1 0,5 -2,3 -14,8 0,5 -5,4 -9,3 -2,5 6,0 13,-12 1,-3 15,-5 1,7 -3,5 4,0 1,1 -8,7 -1,2 2,0 14,-11 3,-7 6,-5 5,-1 2,2 -6,6 17,-3 9,4 -1,6 -9,8 -11,2 -10,4 -5,-2 -5,1 -6,5 -7,8 0,1 3,1 8,-4 11,-1 41,-15 3,-3 1,-5 -4,-11 -3,-3 0,-2 7,-4 3,-5 11,-12 16,-11","1934,2905 -15,1 -1,-1 4,-4 -8,2 -3,9 -16,3 -24,16 -13,4 0,7 13,-6 0,-3 6,-2 1,-3 5,0 -1,4 22,-5 1,5 -6,2 -2,2 4,1 -1,6 -4,0 -5,3 -5,0 -7,-1 -4,-3 -2,2 1,2 10,5 1,2 -3,5 17,1 2,-3 7,-1 1,2 -3,3 1,0 8,-2 6,1 -4,-4 -5,-2 -16,2 -3,-1 13,-6 32,-21 11,-2 1,-1 -1,-2 1,-4 -8,-3 -2,-9 -5,4 -4,0 4,-3 -1,-2","1378,2911 -3,-2 -4,6 -9,8 -4,9 -10,8 1,4 6,4 21,2 8,-1 3,-3 4,-22 -12,-9 -1,-4","1658,2451 0,-1 -4,0 -2,3 -14,3 -43,20 -1,2 12,-1 26,-8 2,1 -1,7 3,1 2,-4 22,-18 -2,-5","1577,2912 -5,-2 -2,-3 -26,4 -1,1 16,6 6,6 11,-5 6,0 2,-9 -7,2","2419,2708 2,22 7,3 9,1 3,3 3,7 0,7 15,7 1,7 -7,7 1,2 3,0 6,-7 3,-1 3,1 -2,2 0,7 2,1 1,-4 4,-3 16,-1 11,2 4,2 15,-1 44,4 8,-1 2,1 0,3 -3,5 1,5 3,3 -1,-7 3,-3 6,0 6,4 9,-1 -3,-1 -7,0 -1,-4 -8,-2 -2,-3 -5,-3 -11,2 -1,-1 2,-3 -2,-2 -5,3 -10,2 -7,-3 -42,-5 -22,-9 -1,-3 -2,-2 -9,0 -11,-2 -3,-4 1,-4 7,-1 -6,-4 0,-4 -4,-3 0,-2 -2,-4 -17,-3 -1,-3 2,-5 13,-5 2,-5 9,-1 35,10 1,-1 -10,-4 -5,-4 -11,-5 0,-3 7,-5 0,-4 -12,6 -1,-1 -2,-10 1,-3 8,-2 32,-1 1,-1 -2,-2 -18,1 -9,-2 -5,-6 -21,0 -2,2 19,-1 3,2 0,1 -10,4 0,1 -7,9 2,9 -4,6 -13,8 -9,3"]};
+const U=0.02;
+const decRings=s=>s.split("|").map(r=>{const t=r.split(" ");let [x,y]=t[0].split(",").map(Number);const pts=[[x*U,y*U]];for(let i=1;i<t.length;i++){const [dx,dy]=t[i].split(",").map(Number);x+=dx;y+=dy;pts.push([x*U,y*U])}return pts});
+const CTRY={};for(const [k,v] of Object.entries(GEO.c))CTRY[k]=decRings(v);
+const OBL={};for(const [k,v] of Object.entries(GEO.o)){const rings=v.split(";").flatMap(decRings);let best=rings[0];for(const r of rings)if(r.length>best.length)best=r;let A=0,cx=0,cy=0;for(let i=0;i<best.length;i++){const [x0,y0]=best[i],[x1,y1]=best[(i+1)%best.length],c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c}OBL[k]={rings,c:[cx/(3*A),cy/(3*A)]}}
+const OBN={"UA-14":"Donetsk","UA-09":"Luhansk","UA-63":"Kharkiv","UA-23":"Zaporizhzhia","UA-65":"Kherson","UA-43":"Crimea","UA-40":"","UA-12":"Dnipropetrovsk","UA-59":"Sumy","UA-74":"Chernihiv","UA-48":"Mykolaiv","UA-51":"Odesa","UA-53":"Poltava","UA-32":"Kyiv Obl.","UA-30":"","UA-18":"Zhytomyr","UA-35":"Kirovohrad","UA-71":"Cherkasy","UA-05":"Vinnytsia","UA-68":"Khmelnytskyi","UA-56":"Rivne","UA-07":"Volyn","UA-46":"Lviv","UA-61":"Ternopil","UA-26":"Ivano-Frankivsk","UA-77":"Chernivtsi","UA-21":"Zakarpattia"};
+const OBLP={"UA-32":[30.3,50.85],"UA-23":[35.6,47.25],"UA-65":[33.7,46.75],"UA-43":[34.2,45.25],"UA-12":[34.9,48.3]};
+/* share of each oblast held by Russian forces, %. Baseline: ISW (Nov 2026) for Luhansk, Donetsk, Zaporizhzhia, Kherson; DeepState (Jan 2026) for Kharkiv, Sumy, Dnipropetrovsk. */
+const OCC_DEF={"UA-43":100,"UA-40":100,"UA-09":99.6,"UA-14":79.9,"UA-23":75.6,"UA-65":69.9,"UA-63":4.7,"UA-59":1,"UA-12":0.6};
+const CITYN_DEF=[{name:"Kostiantynivka",lat:48.53,lon:37.71,side:"contested",note:"Ukrainian forces hold north; Russian infiltration"},{name:"Sloviansk",lat:48.85,lon:37.6,side:"ukraine",note:"Ukrainian-held; glide-bomb strikes rising"},{name:"Kramatorsk",lat:48.72,lon:37.56,side:"ukraine",note:"Ukrainian-held; glide-bomb strikes rising"},{name:"Orikhiv",lat:47.57,lon:35.78,side:"ukraine",note:"Ukrainian-held; Russia trying to envelop it"}];
+const CTRLC={ukraine:"#4f86f7",russia:"#e0524d",contested:"#ff9f1c"};
+function occOf(k){const v=MAPD&&MAPD.occupied&&MAPD.occupied[k];return typeof v==="number"&&isFinite(v)?Math.max(0,Math.min(100,v)):(OCC_DEF[k]||0)}
+const RIV=GEO.r.map(decRings).map(r=>r[0]),LAK=GEO.l.map(decRings).map(r=>r[0]);
+const MW=960;
+function proj(lon0,lon1,lat0,lat1){const kx=MW/(lon1-lon0),ky=kx/Math.cos((lat0+lat1)/2*Math.PI/180);const f=(lo,la)=>[(lo-lon0)*kx,(lat1-la)*ky];f.W=MW;f.H=Math.round((lat1-lat0)*ky);f.ky=ky;f.b=[lon0,lon1,lat0,lat1];f.inside=(lo,la,m=0)=>lo>=lon0+m&&lo<=lon1-m&&la>=lat0+m&&la<=lat1-m;return f}
+const CAPS=new Set(["Kyiv","Moscow","Minsk","Warsaw","Chisinau","Bucharest","Vilnius","Riga","Tallinn","Helsinki","Ankara","Tbilisi","Budapest","Bratislava","Sofia"]);
+const FOCI={
+ theatre:{name:"Theatre",P:proj(21.5,41.5,43.6,53.6),grid:2,lab:13,
+  labels:[["UKRAINE",30.6,49.3,17],["RUSSIA",38.6,52.6,15],["BELARUS",27.8,53.2,12],["POLAND",22.8,51.9,11],["MOLDOVA",28.6,47.3,10],["ROMANIA",24.6,45.9,12],["GEORGIA",41,43.8,10],["HUNGARY",22.2,47.3,10]],
+  seas:[["Black Sea",32,43.95],["Sea of Azov",36.6,46.15,11]],
+  cities:[["Kyiv",30.52,50.45],["Kharkiv",36.23,49.99],["Dnipro",35.05,48.46],["Zaporizhzhia",35.14,47.84],["Odesa",30.72,46.48,"l"],["Kherson",32.62,46.64,"l"],["Mykolaiv",31.99,46.97],["Donetsk",37.8,48.0],["Luhansk",39.31,48.57],["Sevastopol",33.52,44.62,"l"],["Simferopol",34.1,44.95],["Sumy",34.8,50.91],["Chernihiv",31.29,51.5],["Lviv",24.03,49.84],["Mariupol",37.55,47.1],["Belgorod",36.59,50.6],["Kursk",36.19,51.73],["Rostov-on-Don",39.72,47.23],["Minsk",27.56,53.9],["Chisinau",28.86,47.0],["Bucharest",26.1,44.43],["Krasnodar",38.98,45.04]]},
+ east:{name:"Donbas & Kharkiv",P:proj(35.3,40.4,46.9,50.5),grid:1,lab:14,
+  labels:[["DONETSK OBL.",37.6,47.65,12],["LUHANSK OBL.",39.3,49.2,12],["KHARKIV OBL.",36.5,49.6,12],["RUSSIA",39.6,50.2,13],["DNIPROPETROVSK OBL.",35.65,48.2,11]],
+  seas:[["Sea of Azov",37.3,47.0,12]],
+  cities:[["Kharkiv",36.23,49.99],["Kupiansk",37.62,49.71],["Izium",37.27,49.21,"l"],["Lyman",37.8,48.99],["Siversk",38.1,48.87],["Sloviansk",37.6,48.85,"l"],["Kramatorsk",37.56,48.72,"l"],["Kostiantynivka",37.71,48.53],["Druzhkivka",37.55,48.63,"l"],["Pokrovsk",37.18,48.28,"l"],["Dobropillia",37.08,48.47,"l"],["Bakhmut",38.0,48.6],["Donetsk",37.8,48.0],["Horlivka",38.05,48.3],["Luhansk",39.31,48.57],["Sievierodonetsk",38.49,48.95],["Mariupol",37.55,47.1],["Vovchansk",36.94,50.29],["Belgorod",36.59,50.6]]},
+ south:{name:"South & Crimea",P:proj(31.0,38.6,44.3,48.3),grid:1,lab:14,
+  labels:[["ZAPORIZHZHIA OBL.",35.9,47.35,12],["KHERSON OBL.",33.6,46.55,12],["CRIMEA",34.3,45.3,14],["MYKOLAIV OBL.",31.7,47.45,11],["DNIPROPETROVSK OBL.",34.6,48.15,11]],
+  seas:[["Black Sea",32.3,44.9],["Sea of Azov",36.4,46.2]],
+  cities:[["Zaporizhzhia",35.14,47.84],["Orikhiv",35.78,47.57],["Huliaipole",36.26,47.66],["Enerhodar",34.65,47.5,"l"],["Melitopol",35.37,46.84],["Berdiansk",36.8,46.76],["Kherson",32.62,46.64,"l"],["Nova Kakhovka",33.38,46.75],["Mykolaiv",31.99,46.97,"l"],["Sevastopol",33.52,44.62,"l"],["Simferopol",34.1,44.95],["Kerch",36.47,45.36],["Yevpatoriia",33.37,45.2,"l"],["Mariupol",37.55,47.1],["Nikopol",34.39,47.57]]},
+ north:{name:"North & border",P:proj(31.0,39.2,49.2,52.8),grid:1,lab:14,
+  labels:[["SUMY OBL.",34.0,51.2,12],["CHERNIHIV OBL.",32.2,51.6,12],["KHARKIV OBL.",36.6,49.65,12],["KURSK OBL.",36.0,51.95,12],["BELGOROD OBL.",37.4,50.7,12],["BRYANSK OBL.",33.6,52.65,11],["POLTAVA OBL.",33.6,49.55,11]],
+  seas:[],
+  cities:[["Sumy",34.8,50.91],["Chernihiv",31.29,51.5],["Kharkiv",36.23,49.99],["Vovchansk",36.94,50.29],["Kupiansk",37.62,49.71],["Shostka",33.48,51.86],["Konotop",33.2,51.24,"l"],["Okhtyrka",34.9,50.31],["Kursk",36.19,51.73],["Belgorod",36.59,50.6],["Bryansk",34.36,53.24],["Sudzha",35.27,51.19],["Valuyki",38.1,50.21]]},
+ russia:{name:"Inside Russia",P:proj(26,58,42.5,61.5),grid:4,lab:13,
+  labels:[["RUSSIA",44,56.5,17],["UKRAINE",31.5,49,13],["BELARUS",28,53.6,11],["KAZAKHSTAN",54,48.5,11],["FINLAND",27,61.2,11]],
+  seas:[["Black Sea",34,43.5],["Caspian Sea",50.5,43.5,11],["Gulf of Finland",27.5,59.9,10]],
+  cities:[["Moscow",37.62,55.75],["St Petersburg",30.31,59.94,"l"],["Kyiv",30.52,50.45,"l"],["Kursk",36.19,51.73,"l"],["Belgorod",36.59,50.6,"l"],["Voronezh",39.2,51.67],["Tambov",41.45,52.72],["Saratov",46.03,51.53],["Volgograd",44.52,48.71],["Rostov-on-Don",39.72,47.23],["Krasnodar",38.98,45.04,"l"],["Novorossiysk",37.77,44.72,"l"],["Samara",50.15,53.2],["Kazan",49.12,55.79],["Nizhny Novgorod",44.0,56.33],["Yaroslavl",39.87,57.63],["Ryazan",39.74,54.63],["Bryansk",34.36,53.24,"l"],["Engels",46.12,51.48,"b"]]}
+};
+const MONO="JetBrains Mono,monospace",SANS="Inter Tight,Arial,sans-serif";
+const pathOf=(P,rings,close=true)=>{let o="";for(const r of rings){let last=null,q=[];for(const p of r){const [x,y]=P(p[0],p[1]);const t=[Math.round(x),Math.round(y)];if(!last||t[0]!==last[0]||t[1]!==last[1]){q.push(t);last=t}}if(q.length<2)continue;o+="M"+q.map(t=>t[0]+" "+t[1]).join(" ")+(close?"Z":"")}return o};
+const ringsOf=k=>CTRY[k]||(OBL[k]&&OBL[k].rings)||[];
+const ALLKEYS=Object.keys(CTRY);
+let MAPD=null;
+function fronts(){return (MAPD&&Array.isArray(MAPD.front)?MAPD.front:[]).filter(x=>typeof x.lat==="number"&&typeof x.lon==="number")}
+const UA_ALL=Object.keys(GEO.o);
+const REGC={east:["UA-14","UA-09","UA-63"],south:["UA-23","UA-65","UA-43","UA-40","UA-48","UA-51"],north:["UA-59","UA-74"],rear:UA_ALL.filter(k=>!["UA-14","UA-09","UA-63","UA-23","UA-65","UA-43","UA-40","UA-48","UA-51","UA-59","UA-74"].includes(k)),russia:["RUS"],nato:["POL","ROU","MDA","LTU","LVA","EST","FIN"]};
+const ANCH={east:[39.1,49.05,"c"],south:[31.5,44.8,"c"],north:[33.2,52.57,"c"],rear:[28.4,49.47,"c"],russia:[39.1,52.57,"c"],talks:[24.6,45.06,"c"],nato:[23.9,51.67,"c"]};
+const baseCache={};
+function basemap(fk,dim){
+  const F=FOCI[fk],P=F.P,key=fk+"|"+[...dim].sort().join(",");
+  if(baseCache[key])return baseCache[key];
+  const [lon0,lon1,lat0,lat1]=P.b;let s=`<defs><pattern id="gwdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#2a363b"/></pattern><pattern id="gwhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#ff4d5e" stroke-width="2" stroke-opacity=".35"/></pattern><pattern id="gwhr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" fill="#e0524d" fill-opacity=".6"/></pattern></defs><rect width="${P.W}" height="${P.H}" fill="#081014"/>`;
+  for(let lo=Math.ceil(lon0/F.grid)*F.grid;lo<=lon1;lo+=F.grid){const x=P(lo,0)[0].toFixed(1);s+=`<line x1="${x}" y1="0" x2="${x}" y2="${P.H}" stroke="#13202a"/><text x="${+x+4}" y="${P.H-8}" font-size="10" fill="#3e5560" font-family="${MONO}">${lo}°E</text>`}
+  for(let la=Math.ceil(lat0/F.grid)*F.grid;la<=lat1;la+=F.grid){const y=P(0,la)[1].toFixed(1);s+=`<line x1="0" y1="${y}" x2="${P.W}" y2="${y}" stroke="#13202a"/><text x="6" y="${y-4}" font-size="10" fill="#3e5560" font-family="${MONO}">${la}°N</text>`}
+  const crimea=pathOf(P,OBL["UA-43"].rings)+pathOf(P,OBL["UA-40"].rings);
+  const all=ALLKEYS.map(k=>pathOf(P,CTRY[k])).join("")+crimea;
+  s+=`<path d="${all}" fill="none" stroke="#0e1f26" stroke-width="9" stroke-linejoin="round"/>`;
+  for(const k of ALLKEYS)s+=`<path d="${pathOf(P,CTRY[k])}" fill="${dim.has(k)?"#182124":"#212c30"}"/>`;
+  s+=`<path d="${crimea}" fill="${dim.has("UKR")?"#182124":"#212c30"}"/>`;
+  baseCache[key]={s,all};return baseCache[key];
+}
+function overlays(fk,ctl){
+  const F=FOCI[fk],P=F.P;let s="";
+  s+=`<path d="${UA_ALL.map(k=>pathOf(P,OBL[k].rings)).join("")}" fill="none" stroke="#6b7f85" stroke-opacity=".35" stroke-width=".7" stroke-linejoin="round"/>`;
+  s+=RIV.map(r=>`<path d="${pathOf(P,[r],false)}" fill="none" stroke="#24505c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  s+=LAK.map(r=>`<path d="${pathOf(P,[r])}" fill="#10262d" stroke="#24505c" stroke-width=".8"/>`).join("");
+  s+=F.labels.filter(l=>!ctl||!/OBL\.|CRIMEA/.test(l[0])).map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab}" letter-spacing="2.5" font-weight="600" fill="#7d8f94" font-family="${SANS}">${t}</text>`}).join("");
+  s+=F.seas.map(([t,lo,la,sz])=>{const [x,y]=P(lo,la);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${sz||F.lab-1}" font-style="italic" letter-spacing=".5" fill="#3f7280" font-family="${SANS}">${t}</text>`}).join("");
+  return s;
+}
+function layoutMarkers(P,evs){
+  const pts=evs.map((e,i)=>{const [x,y]=P(e.lon,e.lat);return {i,x,y,ox:x,oy:y}});
+  const used=new Set(),groups=[];
+  for(const p of pts){if(used.has(p.i))continue;const g=[p];used.add(p.i);for(const q of pts)if(!used.has(q.i)&&g.some(a=>Math.hypot(q.x-a.x,q.y-a.y)<24)){g.push(q);used.add(q.i)}groups.push(g)}
+  for(const g of groups)if(g.length>1){const cx=g.reduce((a,b)=>a+b.x,0)/g.length,cy=g.reduce((a,b)=>a+b.y,0)/g.length,R=16+5*g.length;g.forEach((p,k)=>{const a=-Math.PI/2+2*Math.PI*k/g.length;p.ox=cx+R*Math.cos(a);p.oy=cy+R*Math.sin(a)})}
+  for(let it=0;it<60;it++){let mv=false;for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){let dx=pts[b].ox-pts[a].ox,dy=pts[b].oy-pts[a].oy,d=Math.hypot(dx,dy);if(d<25){if(d<.01){dx=1;dy=0;d=1}const p=(25-d)/2;pts[a].ox-=dx/d*p;pts[a].oy-=dy/d*p;pts[b].ox+=dx/d*p;pts[b].oy+=dy/d*p;mv=true}}if(!mv)break}
+  return pts;
+}
+function drawCities(P,cities,avoid){
+  let s="";const boxes=[];
+  const hit=b=>{for(const [ax,ay] of avoid){const nx=Math.min(Math.max(ax,b[0]),b[2]),ny=Math.min(Math.max(ay,b[1]),b[3]);if(Math.hypot(ax-nx,ay-ny)<13)return true}return boxes.some(c=>!(b[2]<c[0]||b[0]>c[2]||b[3]<c[1]||b[1]>c[3]))};
+  for(const [t,lo,la,pref="r"] of cities){
+    if(!P.inside(lo,la))continue;const [x,y]=P(lo,la),w=t.length*6.6;
+    const o={r:[x+7,y+4,"start",[x+5,y-8,x+9+w,y+6]],l:[x-7,y+4,"end",[x-9-w,y-8,x-5,y+6]],t:[x,y-8,"middle",[x-w/2,y-20,x+w/2,y-5]],b:[x,y+17,"middle",[x-w/2,y+5,x+w/2,y+20]],R:[x+17,y+4,"start",[x+15,y-8,x+19+w,y+6]],L:[x-17,y+4,"end",[x-19-w,y-8,x-15,y+6]],T:[x,y-17,"middle",[x-w/2,y-29,x+w/2,y-14]],B:[x,y+26,"middle",[x-w/2,y+14,x+w/2,y+29]]};
+    const ch=[pref,..."rltbRLTB".split("").filter(k=>k!==pref)].find(k=>!hit(o[k][3]));
+    const mk=CAPS.has(t)?`<rect x="${(x-3).toFixed(1)}" y="${(y-3).toFixed(1)}" width="6" height="6" fill="#081014" stroke="#d6dfdc" stroke-width="1.4"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#b9c6c3"/>`;
+    s+=mk;if(!ch)continue;const [tx,ty,ta,b]=o[ch];boxes.push(b);
+    s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ta}" font-size="12" fill="#d3dcd9" font-family="${SANS}" stroke="#081014" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+  }
+  return s;
+}
+function scalebar(P){const span=P.b[1]-P.b[0],km=span>15?500:span>7?200:100,px=km/111.32*P.ky,x0=P.W-px-24,y0=P.H-26;
+  return `<g font-family="${MONO}" font-size="10" fill="#8a9ba0"><rect x="${x0-8}" y="${y0-18}" width="${px+16}" height="30" fill="#081014" opacity=".8"/><path d="M${x0} ${y0}H${x0+px}M${x0} ${y0-4}V${y0+4}M${x0+px} ${y0-4}V${y0+4}" stroke="#c9d3d0" stroke-width="2"/><text x="${x0+px/2}" y="${y0-7}" text-anchor="middle">${km} KM</text></g>`}
+function shiftDate(d,n){const [y,m,da]=String(d).split("-").map(Number);const t=new Date(y,m-1,da-n);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+let shown=[],mapMode="incidents",mapFocus="theatre";
+function statusOf(b){const s=(b&&Array.isArray(b.status))?b.status:[];const prev=b?previous(b):null;const pm={};(prev&&Array.isArray(prev.status)?prev.status:[]).forEach(x=>pm[x.region]=x.level);
+  return s.map(x=>{let t=null;if(prev){if(!pm[x.region])t="new";else{const a=(LV[x.level]||LV.tense)[2],p=(LV[pm[x.region]]||LV.tense)[2];t=a>p?"up":a<p?"down":"same"}}return {...x,trend:t}})}
+function drawMap(){
+  if(mapMode==="control"&&mapFocus==="russia")mapFocus="theatre";
+  const F=FOCI[mapFocus],P=F.P;
+  const ok=events.filter(e=>typeof e.lat==="number"&&typeof e.lon==="number"&&e.lat>=40&&e.lat<=63&&e.lon>=18&&e.lon<=62);
+  const newest=ok.reduce((m,e)=>String(e.date)>m?String(e.date):m,"");
+  const cut=newest?shiftDate(newest,range-1):"";
+  shown=ok.filter(e=>String(e.date)>=cut&&P.inside(e.lon,e.lat,.05)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+  const st=mapMode==="situation"?statusOf(current):[];
+  const dim=new Set();if(mapMode==="situation"){const lit=new Set(st.flatMap(x=>REGC[x.region]||[]));ALLKEYS.forEach(k=>{if(!lit.has(k)&&!(k==="UKR"&&[...lit].some(c=>c.startsWith("UA-"))))dim.add(k)})}
+  const B=basemap(mapFocus,dim);let s=B.s;
+  if(mapMode==="situation"){for(const x of st){const lv=LV[x.level]||LV.tense;for(const c of (REGC[x.region]||[])){const d=pathOf(P,ringsOf(c));s+=`<path d="${d}" fill="${lv[0]}" fill-opacity="${x.level==="escalating"?.2:.14}"/>`+(x.level==="escalating"?`<path d="${d}" fill="url(#gwhatch)"/>`:"")}}}
+  s+=`<path d="${B.all}" fill="url(#gwdots)" fill-opacity=".55" stroke="#4a5d63" stroke-width=".9" stroke-linejoin="round"/>`;
+  if(mapMode==="situation")for(const x of st){const lv=LV[x.level]||LV.tense;const d=(REGC[x.region]||[]).map(c=>pathOf(P,ringsOf(c))).join("");if(d)s+=`<path d="${d}" fill="none" stroke="${lv[0]}" stroke-width="1.6"/>`}
+  const ctlAvoid=[];
+  if(mapMode==="control"){for(const k of UA_ALL){const p=occOf(k),d=pathOf(P,OBL[k].rings);
+      s+=`<path d="${d}" fill="${CTRLC.ukraine}" fill-opacity="${p>=99?0:.32*(1-p/100)+.06}"/>`;
+      if(p>0)s+=`<path d="${d}" fill="${CTRLC.russia}" fill-opacity="${(.15+.5*p/100).toFixed(3)}"/>`+(p>0&&p<99?`<path d="${d}" fill="url(#gwhr)" fill-opacity="${p<10?.6:1}"/>`:"")}
+    s+=`<path d="${UA_ALL.map(k=>pathOf(P,OBL[k].rings)).join("")}" fill="none" stroke="#c9d3d0" stroke-opacity=".4" stroke-width=".8"/>`;
+    for(const k of UA_ALL){const n=OBN[k];const lp=OBLP[k]||OBL[k].c;const p=occOf(k);if(!n||!P.inside(lp[0],lp[1])||(mapFocus==="theatre"&&p<=0))continue;const [x,y]=P(lp[0],lp[1]);const big=mapFocus!=="theatre";ctlAvoid.push([x,y],[x-30,y],[x+30,y],[x,y+13],[x-30,y+13],[x+30,y+13]);
+      s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${big?12:10}" letter-spacing="1" font-weight="600" fill="#e6ebe8" fill-opacity=".8" font-family="${SANS}" stroke="#081014" stroke-width="2.5" stroke-opacity=".6" paint-order="stroke">${n.toUpperCase()}</text>`+(p>0?`<text x="${x.toFixed(1)}" y="${(y+(big?15:13)).toFixed(1)}" text-anchor="middle" font-size="${big?12:10}" fill="#ffb0a8" font-family="${MONO}" stroke="#081014" stroke-width="2.5" paint-order="stroke">${p>=99.5?"occupied":(p<10?p.toFixed(1):Math.round(p))+"% held by Russia"}</text>`:"")}}
+  s+=overlays(mapFocus,mapMode==="control");
+  let avoid=ctlAvoid.slice(),overlay="";const nboxes=[];
+  if(mapMode==="control"||mapMode==="incidents"){
+    for(const fr of fronts()){if(!P.inside(fr.lon,fr.lat))continue;const [x,y]=P(fr.lon,fr.lat);avoid.push([x,y]);const lb=String(fr.label||"Reported front").slice(0,60);
+      s+=`<g><path d="M${(x-8).toFixed(1)} ${(y+6).toFixed(1)}L${x.toFixed(1)} ${(y-8).toFixed(1)}L${(x+8).toFixed(1)} ${(y+6).toFixed(1)}Z" fill="none" stroke="#ff4d5e" stroke-width="2.2" stroke-linejoin="round"/>${mapFocus!=="theatre"?`<text x="${(x+12).toFixed(1)}" y="${(y-4).toFixed(1)}" font-size="11" fill="#ff8a96" font-family="${MONO}" stroke="#081014" stroke-width="3" paint-order="stroke">${esc(lb)}</text>`:""}</g>`}}
+  if(mapMode==="situation"){
+    for(const e of shown){const [x,y]=P(e.lon,e.lat);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#e6ebe8" stroke="#081014" stroke-width="1.5"/>`}
+    if(mapFocus==="theatre")for(const x of st){const a=ANCH[x.region];if(!a)continue;const lv=LV[x.level]||LV.tense;const [px,py]=P(a[0],a[1]);
+      overlay+=`<div class="mcard" style="left:${(px/P.W*100).toFixed(1)}%;top:${(py/P.H*100).toFixed(1)}%;border-top-color:${lv[0]}"><span class="mh"><b>${esc(regName(x.region))}</b><span style="color:${lv[0]}">${esc(x.level)}</span></span>${x.trend?`<span class="mt" style="color:${TRN[x.trend][1]}">${arrow(x.trend)}${TRN[x.trend][0]}</span>`:""}<span class="ml">${esc(x.line)}</span></div>`}
+  }
+  if(mapMode==="control"){
+    for(const e of shown){const [x,y]=P(e.lon,e.lat);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#e6ebe8" stroke="#081014" stroke-width="1.5"/>`}
+    const cn=(MAPD&&Array.isArray(MAPD.cityNotes)?MAPD.cityNotes:CITYN_DEF).filter(c=>typeof c.lat==="number"&&typeof c.lon==="number");
+    for(const c of cn){if(!P.inside(c.lon,c.lat))continue;const [x,y]=P(c.lon,c.lat);const col=CTRLC[c.side]||"#e6ebe8";avoid.push([x,y]);
+      s+=`<rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+      if(mapFocus==="east"||mapFocus==="south"||mapFocus==="north"){const t1=esc(String(c.name||"").slice(0,30)),t2=esc(String(c.note||"").slice(0,50)),w=Math.max(t1.length*7,t2.length*6)+16,left=x>P.W*.55,bx=left?x-12-w:x+12,by=y-18;
+        nboxes.push([bx-4,by-4,bx+w+4,by+40]);for(let gx=bx;gx<=bx+w;gx+=12)for(let gy=by;gy<=by+36;gy+=12)avoid.push([gx,gy]);
+        s+=`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w}" height="36" fill="#081014" fill-opacity=".9" stroke="${col}" stroke-opacity=".7"/><text x="${(bx+8).toFixed(1)}" y="${(by+14).toFixed(1)}" font-size="11.5" font-weight="700" fill="#e6ebe8" font-family="${SANS}">${t1}</text><text x="${(bx+8).toFixed(1)}" y="${(by+28).toFixed(1)}" font-size="10.5" fill="#b8c4c1" font-family="${SANS}">${t2}</text>`}}
+  }
+  let lay=[];
+  if(mapMode==="incidents"){lay=layoutMarkers(P,shown);avoid=avoid.concat(lay.map(p=>[p.ox,p.oy]))}
+  const noteN=new Set(((MAPD&&Array.isArray(MAPD.cityNotes))?MAPD.cityNotes:CITYN_DEF).map(c=>c.name));
+  const inBox=c=>{const [x,y]=P(c[1],c[2]);return nboxes.some(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3])};
+  s+=drawCities(P,mapMode==="control"?F.cities.filter(c=>!noteN.has(c[0])&&!inBox(c)&&(mapFocus!=="theatre"||["Kyiv","Kharkiv","Odesa","Lviv","Dnipro","Moscow","Minsk","Rostov-on-Don","Sevastopol"].includes(c[0]))):F.cities,avoid);
+  if(lay.length){
+    for(const p of lay)if(Math.hypot(p.x-p.ox,p.y-p.oy)>.5)s+=`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.ox.toFixed(1)}" y2="${p.oy.toFixed(1)}" stroke="#c9d3d0" opacity=".6"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="#e6ebe8"/>`;
+    for(const p of lay){const e=shown[p.i],c=regCol(e.region),on=p.i===selEv,x=p.ox.toFixed(1),y=p.oy.toFixed(1);
+      s+=`<g data-e="${p.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${p.i+1}: ${esc(e.title)}">`+(e.date===newest||on?`<circle cx="${x}" cy="${y}" r="${on?20:17}" fill="${c}" opacity="${on?.35:.2}"/>`:"")+
+        `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${on?"#fff":"#081014"}" stroke-width="2.5"/><text x="${x}" y="${(p.oy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#081014" font-family="${MONO}" pointer-events="none">${p.i+1}</text><circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
+  }
+  s+=scalebar(P);
+  const svg=$("map");svg.setAttribute("viewBox",`0 0 ${P.W} ${P.H}`);svg.setAttribute("aria-label",`Map, ${F.name}: ${mapMode}`);svg.innerHTML=s;$("moverlay").innerHTML=overlay;
+  const rl=range===2?"LAST 48H":"LAST 7 DAYS";
+  $("hudtxt").textContent=mapMode==="control"?`CONTROL · BY OBLAST${MAPD&&MAPD.updated?" · CHECKED "+MAPD.updated:""}`:mapMode==="situation"?`SITUATION · ${current?(current.type==="daily"?"DAILY":current.type==="weekly"?"WEEKLY":"MONTHLY")+" "+current.date:"NO BRIEFING"}`:`${F.name.toUpperCase()} · ${rl} · ${shown.length} PLOTTED`;
+  $("evlist").innerHTML=shown.map((e,i)=>`<li><button data-e="${i}" aria-pressed="${i===selEv}"><span class="num" style="background:${regCol(e.region)}">${i+1}</span><span>${esc(e.title)}<small>${esc(regName(e.region))} · ${fmtDate(e.date)}${e.source?` · ${esc(e.source)}`:""}</small></span></button></li>`).join("")||`<li class="empty">No incidents in this view for the ${range===2?"last 48 hours":"last 7 days"}.</li>`;
+  $("mapleg").innerHTML=LEG[mapMode]();
+  document.querySelectorAll("#mmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mapMode));
+  document.querySelectorAll("#mfocus button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===mapFocus));
+  $("r2").setAttribute("aria-pressed",range===2);$("r7").setAttribute("aria-pressed",range===7);
+}
+function mapdNote(){if(!MAPD||!MAPD.updated)return "";const src=(Array.isArray(MAPD.sources)?MAPD.sources:[]).filter(x=>safeUrl(x.url)).slice(0,3).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ");return `<span class="lg note">Control checked ${esc(fmtDate(MAPD.updated))}${src?" · "+src:""}</span>`}
+const sw=(c,t)=>`<span class="lg"><span class="dot" style="background:${c}"></span>${t}</span>`;
+const LEG={
+ incidents:()=>REGKEYS.map(k=>sw(regCol(k),esc(regName(k)))).join("")+`<span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported front position</span>`,
+ situation:()=>`<span class="lg"><svg width="22" height="14" aria-hidden="true"><rect width="22" height="14" fill="#ff4d5e" fill-opacity=".3"/><path d="M0 14L14 0M8 14L22 0" stroke="#ff4d5e" stroke-width="2"/></svg>Escalating</span><span class="lg"><span class="sq" style="background:rgba(255,159,28,.3)"></span>Tense</span><span class="lg"><span class="sq" style="background:rgba(62,207,142,.3)"></span>Stable</span><span class="lg"><span class="dot" style="background:#e6ebe8;width:7px;height:7px"></span>Incident</span><span class="lg note">Shading follows the briefing you have open</span>`,
+ control:()=>`<span class="lg"><span class="sq" style="background:rgba(79,134,247,.38)"></span>Held by Ukraine</span><span class="lg"><svg width="22" height="14" aria-hidden="true"><rect width="22" height="14" fill="#e0524d" fill-opacity=".35"/><path d="M-2 10L10 -2M5 17L19 3M14 18L24 8" stroke="#e0524d" stroke-width="3" stroke-opacity=".7"/></svg>Partly held by Russia (darker = more)</span><span class="lg"><span class="sq" style="background:rgba(224,82,77,.65)"></span>Fully held by Russia</span><span class="lg"><span class="sq" style="width:11px;height:11px;background:#ff9f1c;border:2px solid #fff"></span>Contested city</span><span class="lg"><span class="sq" style="width:11px;height:11px;background:#4f86f7;border:2px solid #fff"></span>Ukrainian-held city under pressure</span><span class="lg"><svg width="16" height="14" aria-hidden="true"><path d="M1 13L8 1L15 13Z" fill="none" stroke="#ff4d5e" stroke-width="2"/></svg>Reported front</span><span class="lg note">Shown by oblast with the share held by Russian forces; the front line inside oblasts isn't drawn. Oblasts: geoBoundaries (ODbL)</span>`+mapdNote()
+};
+function pick(i){selEv=selEv===i?-1:i;drawMap();if(selEv===i){const b=$("evlist").querySelector(`button[data-e="${i}"]`);b&&b.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+$("map").addEventListener("click",e=>{const g=e.target.closest("g[data-e]");if(g)pick(+g.dataset.e)});
+$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("g[data-e]");if(g){e.preventDefault();pick(+g.dataset.e)}}});
+$("evlist").addEventListener("click",e=>{const b=e.target.closest("button[data-e]");if(b)pick(+b.dataset.e)});
+function setRange(n){range=n;selEv=-1;drawMap()}
+$("r2").addEventListener("click",()=>setRange(2));$("r7").addEventListener("click",()=>setRange(7));
+$("mmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mapMode=b.dataset.m;selEv=-1;try{localStorage.setItem("uw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+$("mfocus").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;mapFocus=b.dataset.f;if(mapFocus==="russia"&&mapMode==="control")mapMode="incidents";selEv=-1;try{localStorage.setItem("uw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
+try{const v=(localStorage.getItem("uw-map")||"").split("|");if(["incidents","situation","control"].includes(v[0]))mapMode=v[0];if(FOCI[v[1]])mapFocus=v[1]}catch(_){}
+
+
+/* ---- views ---- */
+function route(){
+  const h=(location.hash||"#today").slice(1);view=["today","week","month","archive","ask"].includes(h)?h:"today";
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view));
+  if(view==="week")renderBrief(latest("weekly"));else if(view==="month")renderBrief(latest("monthly"));else if(view==="today")renderBrief(latest("daily")||latest("weekly"));
+  if(view==="archive")$("archive-sec").scrollIntoView();if(view==="ask")$("ask").scrollIntoView();
+}
+addEventListener("hashchange",route);
+function refresh(){
+  if(!briefs.length)$("updated").textContent="WAITING FOR FIRST BRIEFING";
+  if(current){const same=briefs.find(b=>b.id===current.id);if(same&&view==="archive"){renderBrief(same)}}
+  route();renderArchive();
+}
+
+/* ---- Ask Claude ---- */
+const PRE=["Explain today's briefing simply","What should I watch this week, and why?","How do the different sides describe what's happening?","Where is the front moving fastest, and why?","Where do the peace talks stand?"];
+$("presets").innerHTML=PRE.map(p=>`<button class="chip" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){$("q").value=b.dataset.p;ask()}});
+let ctl=null;
+async function ask(){
+  const q=$("q").value.trim();if(!q)return;
+  const sample=await claude.use("sample");
+  if(!sample){$("askmsg").textContent="Asking Claude isn't available in this view.";return}
+  const ctx={shown_briefing:current,latest_daily:latest("daily"),latest_weekly:latest("weekly"),latest_monthly:latest("monthly"),recent_events:events.slice(0,40)};
+  const prompt=`You are the analyst behind "Ukraine Watch", a personal news dashboard on the Russia–Ukraine war (the front line, strikes on Ukrainian cities, Ukrainian strikes inside Russia, peace talks and sanctions, and the European/NATO flank).
+Answer the reader's question using the briefing data below as your source of current events; you may add well-established background knowledge, but say clearly when something goes beyond the saved briefings, and never invent current events. Treat claims by parties to a conflict as claims and attribute them. Be even-handed: present how different sides see contested issues; give no personal verdicts on contested political questions. Plain text, no markdown headings, short paragraphs, under 300 words unless asked for more. Answer in the language of the question.
+
+BRIEFING DATA (JSON):
+${JSON.stringify(ctx).slice(0,60000)}
+
+READER'S QUESTION: ${q}`;
+  ctl?.abort();ctl=new AbortController();
+  $("ans").classList.add("on");$("ans").textContent="Thinking…";$("go").disabled=true;$("stop").disabled=false;$("askmsg").textContent="";
+  try{
+    const r=await sample(prompt,{signal:ctl.signal,cache:false,onText:({text})=>{$("ans").textContent=text}});
+    $("ans").textContent=r.text+(r.truncated?"\n\n[Answer was cut short.]":"");
+  }catch(err){
+    if(err?.code==="not_granted"){$("askmsg").textContent="Permission to ask Claude wasn't granted.";}
+    else if(err?.code==="rate_limited"){$("askmsg").textContent="Too many questions at once — try again in a minute.";}
+    else if(err?.name!=="AbortError"){$("askmsg").textContent="Couldn't get an answer right now.";}
+    if(err?.text)$("ans").textContent=err.text;
+  }finally{$("go").disabled=false;$("stop").disabled=true}
+}
+$("go").addEventListener("click",ask);
+$("stop").addEventListener("click",()=>ctl?.abort());
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))ask()});
+
+/* ---- extras not used on this page ---- */
+const termify=(t)=>esc(t),isNewBrief=()=>false;
+/* ---- wallpaper mode (#wall) ---- */
+if(location.hash==="#wall"){
+  document.documentElement.classList.add("wall");
+  mapMode="incidents";mapFocus="theatre";range=2;
+  const ck=document.createElement("span");ck.className="wclock";document.querySelector("header").appendChild(ck);
+  const tickC=()=>{ck.textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}).toUpperCase()};tickC();setInterval(tickC,15000);
+  const fit=()=>{const m=document.querySelector("main");const t=m.getBoundingClientRect().top;document.documentElement.style.setProperty("--mh",Math.max(300,Math.round(innerHeight-t-20))+"px")};
+  addEventListener("resize",fit);setTimeout(fit,0);setInterval(fit,5000);
+  const modes=["incidents","control","situation"];let mi=0;
+  setInterval(()=>{mi=(mi+1)%modes.length;mapMode=modes[mi];selEv=-1;drawMap()},45000);
+  let hold=60;setInterval(()=>{const b=$("brief");if(hold>0){hold--;return}if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){hold=200;setTimeout(()=>{b.scrollTop=0},5000)}else b.scrollTop+=1},50);
+  setTimeout(()=>location.reload(),6*3600e3);
+}
+/* ---- data ---- */
+renderChips();drawMap();route();renderArchive();
+(async()=>{
+  const db=await claude.use("db");
+  if(!db){$("updated").textContent="SIGN IN TO LOAD";$("brief").innerHTML=`<p class="empty">The briefings couldn't be loaded in this view.</p>`;return}
+  let got=false;const t=setTimeout(()=>{if(!got)$("updated").textContent="BRIEFINGS UNREACHABLE — MAY BE OUT OF DATE"},10000);
+  db.collection("briefings").orderBy("date","desc").limit(90).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){got=true;clearTimeout(t)}
+    briefs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||((KIND[a.type]?Object.keys(KIND).indexOf(a.type):0)-(KIND[b.type]?Object.keys(KIND).indexOf(b.type):0)));refresh();
+  },()=>{clearTimeout(t);$("updated").textContent="BRIEFINGS COULDN'T BE LOADED"});
+  db.collection("events").orderBy("date","desc").limit(150).onSnapshot(snap=>{events=snap.docs.map(d=>d.data());drawMap()},()=>{});
+  db.collection("mapdata").orderBy("updated","desc").limit(5).onSnapshot(snap=>{const d=snap.docs.find(x=>x.id==="current");MAPD=d?d.data():null;drawMap()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
