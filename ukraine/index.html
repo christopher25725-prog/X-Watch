@@ -166,6 +166,47 @@ footer{padding:18px 28px 40px;font-size:13px;color:var(--mute);border-top:1px so
  .replay input[type=range]{min-height:44px}
  .lbtn{flex:1 1 auto;justify-content:center}
 }
+/* upcoming dates */
+.dates[hidden]{display:none}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:0 28px 6px;scrollbar-width:thin}
+.dchip{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid;min-width:180px;max-width:260px}
+.dchip b{font-family:var(--mono);font-size:19px;font-weight:700;line-height:1.1}
+.dchip b small{font-size:10px;color:var(--mute);font-weight:400;margin-left:5px;letter-spacing:1px}
+.dchip span{font-size:13px;line-height:1.35}
+.dchip i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
+@media(max-width:640px){.dates{padding:0 14px 6px}}
+/* trackers */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;gap:12px;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.tcard h3{font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tcard h3 small{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mute);letter-spacing:1px}
+.tstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tstat{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);background:var(--bg)}
+.tstat b{font-size:22px;font-weight:800;line-height:1.1}.tstat span{font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:1px;text-transform:uppercase}.tstat small{font-size:12px;color:var(--ink2)}
+.tchart{width:100%;height:auto;display:block}
+.tcard>div{display:flex;flex-direction:column;gap:12px}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#a9b6b3;align-items:center}
+.tnote{margin:0;font-size:12px;color:var(--mute);line-height:1.45}.tnote a{color:var(--mute);margin-right:8px}
+.tcard details summary{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:1px}
+.ttab{width:100%;min-width:0;font-size:12.5px;margin-top:8px}.ttab td,.ttab th{padding:4px 6px;text-align:right;border-top:1px solid var(--line);font-weight:400}.ttab th{color:var(--mute);font-family:var(--mono);font-size:10.5px}.ttab td:first-child,.ttab th:first-child{text-align:left}
+.dirs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dirs li{display:grid;grid-template-columns:minmax(120px,170px) auto 1fr;gap:10px;align-items:baseline;font-size:13.5px;border-top:1px solid var(--line);padding-top:6px}
+.dirs b{font-weight:700}.dirs .who{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.pace{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border:1px solid;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.gstat{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gbadge{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:1.5px;padding:6px 10px;color:#081014}
+.gline{font-size:14.5px;color:var(--ink);line-height:1.45}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{font-size:12.5px;padding:4px 9px;border:1px solid var(--line2);display:inline-flex;gap:6px;align-items:center}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tlist li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tlist .k{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;gap:5px}
+.tlist .st2{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;padding:2px 6px;border:1px solid var(--line2);color:var(--ink);align-self:flex-start}
+.tlist p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}.tlist p b{color:var(--ink)}
+.tlist small{display:block;font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:3px}.tlist small a{color:var(--mute)}
+#ttip{position:fixed;z-index:50;pointer-events:none;background:#0c1418;border:1px solid #3a4a50;padding:8px 10px;font-size:12.5px;line-height:1.45;max-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#ttip b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--mute);margin-bottom:2px}
+@media(max-width:640px){.dirs li{grid-template-columns:1fr auto}.dirs li .who{grid-column:1 / -1}.tlist li{grid-template-columns:1fr}}
 /* wallpaper mode: open with #wall */
 html.wall{--mw:min(calc(var(--mh,800px)*1.322),62vw)}
 html.wall,html.wall body{height:100%;overflow:hidden}
@@ -185,6 +226,7 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
 </header>
 <div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
 <section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+<section class="dates" id="dates" aria-label="Upcoming dates" hidden></section>
 
 <main>
   <section class="mapcol" aria-label="Incident map">
@@ -206,10 +248,21 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
       <a class="lbtn" href="https://deepstatemap.live/en" target="_blank" rel="noopener">DEEPSTATE MAP ↗</a>
       <a class="lbtn" href="https://liveuamap.com/" target="_blank" rel="noopener">LIVEUAMAP UKRAINE ↗</a>
       <a class="lbtn" href="https://www.understandingwar.org/" target="_blank" rel="noopener">ISW ASSESSMENTS ↗</a>
+      <a class="lbtn" href="https://alerts.in.ua/en" target="_blank" rel="noopener">LIVE AIR-RAID ALERTS ↗</a>
     </div>
   </section>
   <aside class="brief" id="brief"><p class="empty">Loading…</p></aside>
 </main>
+
+<section class="band" id="trackers" aria-labelledby="trkh">
+  <div class="row"><h2 id="trkh">TRACKERS</h2><span class="note mono" id="trkupd" style="font-size:12px"></span></div>
+  <div class="tgrid">
+    <article class="tcard" aria-labelledby="th-strikes"><h3 id="th-strikes">Overnight strikes on Ukraine <small>LAST 30 DAYS</small></h3><div id="trk-strikes"><p class="empty">Loading…</p></div></article>
+    <article class="tcard" aria-labelledby="th-ground"><h3 id="th-ground">Ground change <small>NET, KM²</small></h3><div id="trk-ground"><p class="empty">Loading…</p></div></article>
+    <article class="tcard" aria-labelledby="th-grid"><h3 id="th-grid">Power grid <small>UKRENERGO</small></h3><div id="trk-grid"><p class="empty">Loading…</p></div></article>
+    <article class="tcard" aria-labelledby="th-talks"><h3 id="th-talks">Talks, sanctions &amp; aid</h3><div id="trk-talks"><p class="empty">Loading…</p></div></article>
+  </div>
+</section>
 
 <section class="band" id="archive-sec" aria-labelledby="archh">
   <div class="row"><h2 id="archh">ARCHIVE</h2>
@@ -542,6 +595,109 @@ if(true){
   let hold=60;setInterval(()=>{const b=$("brief");if(hold>0){hold--;return}if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){hold=200;setTimeout(()=>{b.scrollTop=0},5000)}else b.scrollTop+=1},50);
   setTimeout(()=>location.reload(),6*3600e3);
 }
+/* ---- trackers ---- */
+let TRK=null;
+const num=v=>typeof v==="number"&&isFinite(v)?v:null;
+const fmtN=n=>n==null?"–":Math.round(n).toLocaleString("en-GB");
+const srcLinks=arr=>(Array.isArray(arr)?arr:[]).filter(x=>x&&x.name).slice(0,5).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join("");
+const SURF="#11181b",C_DR="#4d9fff",C_MI="#d97a14",C_RU="#e0524d",C_UA="#4f86f7";
+const ttip=document.createElement("div");ttip.id="ttip";ttip.hidden=true;document.body.appendChild(ttip);
+document.addEventListener("pointerover",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(!t){ttip.hidden=true;return}ttip.innerHTML=t.dataset.tip;ttip.hidden=false});
+document.addEventListener("pointermove",e=>{if(ttip.hidden)return;const w=ttip.offsetWidth,h=ttip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;ttip.style.left=x+"px";ttip.style.top=y+"px"});
+document.addEventListener("pointerleave",()=>{ttip.hidden=true});
+const tipAttr=(title,rows)=>`data-tip="${esc(`<b>${esc(title)}</b>`+rows.filter(Boolean).map(r=>esc(r)).join("<br>"))}"`;
+const legSq=(c,t)=>`<span class="lg"><span class="sq" style="width:12px;height:12px;background:${c}"></span>${t}</span>`;
+const topBar=(x,y0,w,h,c)=>{if(h<=0)return "";const r=Math.min(3,h,w/2);return `<path d="M${x} ${y0+h}V${y0+r}Q${x} ${y0} ${x+r} ${y0}H${x+w-r}Q${x+w} ${y0} ${x+w} ${y0+r}V${y0+h}Z" fill="${c}"/>`};
+const botBar=(x,y0,w,h,c)=>{if(h<=0)return "";const r=Math.min(3,h,w/2);return `<path d="M${x} ${y0}V${y0+h-r}Q${x} ${y0+h} ${x+r} ${y0+h}H${x+w-r}Q${x+w} ${y0+h} ${x+w} ${y0+h-r}V${y0}Z" fill="${c}"/>`};
+function renderStrikes(){
+  const el=$("trk-strikes"),S=(TRK&&TRK.strikes)||{};
+  const nights=(Array.isArray(S.nights)?S.nights:[]).filter(n=>n&&/^\d{4}-\d{2}-\d{2}$/.test(n.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!nights.length){el.innerHTML=`<p class="empty">No strike figures yet. The daily briefing adds each night.</p>`;return}
+  const end=nights[nights.length-1].date,days=[];for(let i=29;i>=0;i--)days.push(shiftDate(end,i));
+  const by={};nights.forEach(n=>by[n.date]=n);
+  const tot=n=>(num(n.drones)||0)+(num(n.missiles)||0);
+  const W=640,H=230,L=42,R=6,T=10,B=24,pw=W-L-R,ph=H-T-B,bw=pw/30;
+  const mx=Math.max(100,...days.map(d=>by[d]?tot(by[d]):0)),stp=mx>800?200:mx>400?100:50,ym=Math.ceil(mx/stp)*stp,Y=v=>T+ph-v/ym*ph;
+  let s="";for(let v=0;v<=ym;v+=stp){const yy=Y(v).toFixed(1);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1f2a2e"/><text x="${L-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6f8085" font-family="${MONO}">${v}</text>`}
+  days.forEach((d,i)=>{const x=L+i*bw+1,w=bw-2,n=by[d];
+    if(i%5===4||i===29)s+=`<text x="${(x+w/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#6f8085" font-family="${MONO}">${esc(shortDate(d))}</text>`;
+    if(!n){s+=`<line x1="${(x+w/2).toFixed(1)}" x2="${(x+w/2).toFixed(1)}" y1="${Y(0)-3}" y2="${Y(0)}" stroke="#3a4a50"/>`;return}
+    const dr=num(n.drones)||0,mi=num(n.missiles)||0,y0=Y(0),yd=Y(dr),ym2=Y(dr+mi);
+    s+=mi>0?`<rect x="${x.toFixed(1)}" y="${yd.toFixed(1)}" width="${w.toFixed(1)}" height="${(y0-yd).toFixed(1)}" fill="${C_DR}"/>`+topBar(+x.toFixed(1),+ym2.toFixed(1),+w.toFixed(1),+(yd-ym2-2).toFixed(1),C_MI):topBar(+x.toFixed(1),+yd.toFixed(1),+w.toFixed(1),+(y0-yd).toFixed(1),C_DR);
+    const dd=num(n.dronesDown),md=num(n.missilesDown);
+    if(dd!=null||md!=null){const dv=(dd||0)+(md||0);s+=`<circle cx="${(x+w/2).toFixed(1)}" cy="${Y(dv).toFixed(1)}" r="4" fill="#e6ebe8" stroke="${SURF}" stroke-width="2"/>`}
+    s+=`<rect x="${(L+i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent" ${tipAttr(fmtDate(d),[`Drones launched: ${fmtN(num(n.drones))}`,`Missiles launched: ${fmtN(num(n.missiles))}`,(dd!=null||md!=null)?`Shot down / suppressed: ${dd!=null?fmtN(dd)+" drones":""}${dd!=null&&md!=null?", ":""}${md!=null?fmtN(md)+" missiles":""}`:"Interceptions not reported",n.note?String(n.note).slice(0,140):""])}/>`});
+  const inWin=(a,b)=>nights.filter(n=>n.date>shiftDate(end,a)&&n.date<=shiftDate(end,b));
+  const avg=a=>a.length?a.reduce((t,n)=>t+tot(n),0)/a.length:null;
+  const a7=avg(inWin(7,0)),p7=avg(inWin(14,7));
+  const full=nights.filter(n=>!n.partial&&num(n.drones)&&num(n.dronesDown)!=null&&days.includes(n.date));
+  const rate=full.length?full.reduce((t,n)=>t+n.dronesDown,0)/full.reduce((t,n)=>t+n.drones,0):null;
+  const last=nights[nights.length-1],chg=a7!=null&&p7?Math.round((a7/p7-1)*100):null;
+  const rows=nights.filter(n=>days.includes(n.date)).slice().reverse();
+  el.innerHTML=`<div class="tstats"><div class="tstat"><span>Latest · ${esc(shortDate(last.date))}</span><b>${fmtN(tot(last))}</b><small>${fmtN(num(last.drones))} drones${num(last.missiles)?" · "+fmtN(last.missiles)+" missiles":""}</small></div><div class="tstat"><span>7-night average</span><b>${fmtN(a7)}</b><small>${chg==null?"no earlier week to compare":(chg>0?"▲ ":chg<0?"▼ ":"")+Math.abs(chg)+"% vs the week before"}</small></div><div class="tstat"><span>Drones stopped</span><b>${rate==null?"–":Math.round(rate*100)+"%"}</b><small>${full.length} nights with full figures</small></div></div>
+  <svg class="tchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Drones and missiles Russia launched at Ukraine each night, last 30 days">${s}</svg>
+  <div class="tleg">${legSq(C_DR,"Drones launched")}${legSq(C_MI,"Missiles launched")}<span class="lg"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#e6ebe8"/></svg>Shot down or suppressed</span></div>
+  <p class="tnote">Figures are Ukraine's Air Force claims, usually as of 08:00; a day's daytime strikes are added to the night before. Short ticks mean no figures recorded yet.${S.sources?"<br>"+srcLinks(S.sources):""}</p>
+  <details><summary>SHOW AS TABLE</summary><table class="ttab"><tr><th>Date</th><th>Drones</th><th>Missiles</th><th>Downed</th></tr>${rows.map(n=>`<tr><td>${esc(shortDate(n.date))}</td><td>${fmtN(num(n.drones))}</td><td>${fmtN(num(n.missiles))}</td><td>${num(n.dronesDown)==null&&num(n.missilesDown)==null?"–":fmtN((num(n.dronesDown)||0)+(num(n.missilesDown)||0))}</td></tr>`).join("")}</table></details>`;
+}
+function divBars(items,aria){
+  const W=640,H=200,L=42,R=6,T=14,B=24,pw=W-L-R,ph=H-T-B;
+  const mx=Math.max(20,...items.map(i=>Math.abs(i.net))),stp=mx>400?200:mx>200?100:mx>80?50:mx>40?20:10,ym=Math.ceil(mx/stp)*stp;
+  const Y=v=>T+ph/2-v/ym*(ph/2),bw=pw/items.length,w=Math.min(64,bw-10);
+  let s="";for(let v=-ym;v<=ym;v+=stp){const yy=Y(v).toFixed(1);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${v===0?"#6f8085":"#1f2a2e"}"/><text x="${L-6}" y="${(+yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#6f8085" font-family="${MONO}">${v>0?"+"+v:v}</text>`}
+  items.forEach((it,i)=>{const cx=L+i*bw+bw/2,x=+(cx-w/2).toFixed(1),y0=Y(0),yv=Y(it.net);
+    s+=it.net>=0?topBar(x,+yv.toFixed(1),w,+(y0-yv).toFixed(1),C_RU):botBar(x,+y0.toFixed(1),w,+(yv-y0).toFixed(1),C_UA);
+    s+=`<text x="${cx.toFixed(1)}" y="${(it.net>=0?yv-5:yv+13).toFixed(1)}" text-anchor="middle" font-size="11" fill="#c3ceca" font-family="${MONO}">${it.net>0?"+":""}${Math.round(it.net)}</text>`;
+    s+=`<text x="${cx.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#6f8085" font-family="${MONO}">${esc(it.label)}</text>`;
+    s+=`<rect x="${(L+i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent" ${tipAttr(it.title,it.rows)}/>`});
+  return `<svg class="tchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}">${s}</svg>`;
+}
+const PACE={fast:["#ff4d5e","Fast","▲▲"],moderate:["#ff9f1c","Moderate","▲"],slow:["#3ecf8e","Slow","●"],static:["#9aa8ad","Static","■"]};
+const WHO={russia:"Russian advance",ukraine:"Ukrainian advance",none:"No change",both:"Both sides gaining"};
+function renderGround(){
+  const el=$("trk-ground"),G=(TRK&&TRK.ground)||{};
+  const per=p=>{const n=num(p.net);return n==null?null:{net:n,rows:[`Russian forces seized: ${fmtN(num(p.ruGain))} km²`,`Ukrainian forces retook: ${fmtN(num(p.uaGain))} km²`,`Net: ${n>0?"+":""}${n.toFixed(1)} km² ${n>0?"for Russia":n<0?"for Ukraine":""}`,p.source?`Source: ${p.source}`:"",p.note?String(p.note).slice(0,140):""]}};
+  const months=(Array.isArray(G.months)?G.months:[]).filter(m=>/^\d{4}-\d{2}$/.test(m.month)).sort((a,b)=>a.month.localeCompare(b.month)).slice(-6).map(m=>{const p=per(m);if(!p)return null;const [y,mo]=m.month.split("-").map(Number);const lb=new Date(y,mo-1,1).toLocaleDateString("en-GB",{month:"short"});return {...p,label:lb,title:new Date(y,mo-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}}).filter(Boolean);
+  const weeks=(Array.isArray(G.weeks)?G.weeks:[]).filter(w=>/^\d{4}-\d{2}-\d{2}$/.test(w.to)).sort((a,b)=>a.to.localeCompare(b.to)).slice(-8).map(w=>{const p=per(w);return p&&{...p,label:shortDate(w.to),title:`Week to ${fmtDate(w.to)}`}}).filter(Boolean);
+  const dirs=(Array.isArray(G.directions)?G.directions:[]).slice(0,8);
+  if(!months.length&&!weeks.length&&!dirs.length){el.innerHTML=`<p class="empty">No ground figures yet.</p>`;return}
+  let h="";
+  if(weeks.length>=3)h+=`<span class="kick">Weekly</span>`+divBars(weeks,"Net territory change per week");
+  if(months.length)h+=`<span class="kick">Monthly${weeks.length>=3?"":" (weekly bars start as recaps come in)"}</span>`+divBars(months,"Net territory change per month");
+  h+=`<div class="tleg">${legSq(C_RU,"Net gain for Russia (above the line)")}${legSq(C_UA,"Net gain for Ukraine (below)")}</div>`;
+  if(dirs.length)h+=`<span class="kick">How fast each front is moving</span><ul class="dirs">${dirs.map(d=>{const p=PACE[d.pace]||PACE.static;return `<li><b>${esc(String(d.name||"").slice(0,40))}</b><span class="pace" style="color:${p[0]};border-color:${p[0]}"><span aria-hidden="true">${p[2]}</span>${p[1]}</span><span class="who">${esc(WHO[d.side]||"")}${d.note?" · "+esc(String(d.note).slice(0,90)):""}</span></li>`}).join("")}</ul>`;
+  h+=`<p class="tnote">Net = ground Russian forces seized minus ground Ukrainian forces retook, as assessed by ISW (DeepState where noted). Claims by either army aren't counted until geolocated.${G.sources?"<br>"+srcLinks(G.sources):""}</p>`;
+  el.innerHTML=h;
+}
+const GST={emergency:["#ff4d5e","EMERGENCY CUTS"],scheduled:["#ff9f1c","SCHEDULED OUTAGES"],normal:["#3ecf8e","NO OUTAGES"]};
+function renderGrid(){
+  const el=$("trk-grid"),g=(TRK&&TRK.grid)||null;
+  if(!g){el.innerHTML=`<p class="empty">No grid status yet.</p>`;return}
+  const st=GST[g.status]||GST.scheduled,regs=(Array.isArray(g.regions)?g.regions:[]).slice(0,25),ls=g.lastStrike||null;
+  el.innerHTML=`<div class="gstat"><span class="gbadge" style="background:${st[0]}">${st[1]}</span>${g.date?`<span class="mono note" style="font-size:12px">${esc(fmtDate(g.date))}</span>`:""}</div>${g.headline?`<p class="gline">${esc(g.headline)}</p>`:""}
+  ${regs.length?`<span class="kick">Regions</span><div class="rchips">${regs.map(r=>{const c=r.state==="emergency"?"#ff4d5e":r.state==="scheduled"?"#ff9f1c":"#3ecf8e";return `<span class="rchip" style="border-color:${c}"><span class="dot" style="background:${c}"></span>${esc(r.name)}<span class="mono" style="font-size:10px;color:var(--mute)">${r.state==="emergency"?"EMERGENCY":r.state==="scheduled"?"SCHEDULED":"OK"}</span></span>`}).join("")}</div>`:""}
+  ${ls?`<div class="watch" style="margin:0"><span class="kick">Last major strike on the grid · ${esc(fmtDate(ls.date))}</span><p style="margin:6px 0 0;font-size:14px;line-height:1.45">${esc(ls.text)}</p>${safeUrl(ls.url)?`<span class="src"><a href="${esc(ls.url)}" target="_blank" rel="noopener">${esc(ls.source||"Source")}</a></span>`:""}</div>`:""}
+  <div class="links"><a class="lbtn" href="https://alerts.in.ua/en" target="_blank" rel="noopener">LIVE AIR-RAID ALERTS ↗</a><a class="lbtn" href="https://www.facebook.com/npcukrenergo" target="_blank" rel="noopener">UKRENERGO UPDATES ↗</a></div>
+  <p class="tnote">Emergency cuts replace the hourly schedules in that region. The alerts map is live; the rest updates with each morning's briefing.${g.sources?"<br>"+srcLinks(g.sources):""}</p>`;
+}
+function renderTalks(){
+  const el=$("trk-talks"),items=(TRK&&TRK.talks&&Array.isArray(TRK.talks.items))?TRK.talks.items:[];
+  if(!items.length){el.innerHTML=`<p class="empty">No tracker entries yet.</p>`;return}
+  el.innerHTML=`<ul class="tlist">${items.slice(0,6).map(it=>`<li><span class="k">${esc(it.label||"")}${it.status?`<span class="st2">${esc(String(it.status).toUpperCase().slice(0,18))}</span>`:""}</span><p>${it.headline?`<b>${esc(it.headline)}</b> `:""}${esc(it.text||"")}<small>${it.date?esc(fmtDate(it.date)):""}${safeUrl(it.url)?` · <a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.source||"Source")}</a>`:it.source?" · "+esc(it.source):""}</small></p></li>`).join("")}</ul><p class="tnote">Statements by Moscow, Kyiv and Washington are reported as their claims.</p>`;
+}
+const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const dayDiff=(a,b)=>{const p=s=>{const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+function renderDates(){
+  const el=$("dates"),D=TRK&&TRK.dates,t=todayISO();
+  const it=(D&&Array.isArray(D.items)?D.items:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&String(x.end||x.date)>=t).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,8);
+  el.hidden=!it.length;
+  el.innerHTML=it.map(x=>{const n=dayDiff(t,x.date),on=n<=0&&String(x.end||x.date)>=t;
+    const big=x.when?esc(x.when):on?"NOW":n===1?"TOMORROW":`${n}<small>DAYS</small>`;
+    const dl=x.when?"":esc(shortDate(x.date)+(x.end&&x.end!==x.date?" – "+shortDate(x.end):""));
+    const lab=safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(x.label)}</a>`:esc(x.label);
+    return `<div class="dchip" style="border-left-color:${regCol(x.region)}"><b>${big}</b><span>${lab}</span><i>${dl}${dl&&x.note?" · ":""}${esc(x.note||"")}</i></div>`}).join("");
+}
+function renderTrackers(){renderDates();$("trkupd").textContent=TRK&&TRK.updated?"UPDATED "+fmtDate(TRK.updated).toUpperCase():"";renderStrikes();renderGround();renderGrid();renderTalks()}
 /* ---- data ---- */
 renderChips();drawMap();route();renderArchive();
 (async()=>{
@@ -553,12 +709,24 @@ renderChips();drawMap();route();renderArchive();
       briefs=(Array.isArray(d.briefings)?d.briefings:[]).map(b=>({id:b.id||(b.type+"-"+b.date),...b})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(KO.indexOf(a.type)-KO.indexOf(b.type)));
       events=Array.isArray(d.events)?d.events:[];
       MAPD=d.mapdata&&typeof d.mapdata==="object"?d.mapdata:null;
-      
+      TRK=d.trackers||null;renderTrackers();
       refresh();drawMap();setTimeout(()=>dispatchEvent(new Event("resize")),50);
-      if(d.syncedAt)$("updated").textContent+=" · SYNCED "+fmtTime(d.syncedAt);
-    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA"}
+      synced=d.syncedAt||null;stamp();
+    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA";stamp()}
   };
-  load();setInterval(load,10*60*1000);
+  /* freshness stamp in the header: age of the last sync, amber after 14 h, red after 26 h */
+  let synced=null;
+  const st=document.createElement("span");st.className="wsync";document.querySelector("header").appendChild(st);
+  const css=document.createElement("style");css.textContent=".wsync{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;letter-spacing:1px;color:var(--ink2)}.wsync i{width:10px;height:10px;border-radius:50%;background:var(--green)}.wsync.stale{color:var(--amber)}.wsync.stale i{background:var(--amber)}.wsync.old{color:var(--red);font-weight:700}.wsync.old i{background:var(--red)}";document.head.appendChild(css);
+  const stamp=()=>{
+    if(!synced){st.className="wsync old";st.innerHTML="<i></i>NO DATA YET";return}
+    const t=new Date(synced),h=(Date.now()-t)/36e5;
+    const age=h<1?Math.max(0,Math.round(h*60))+" MIN AGO":Math.round(h)+" H AGO";
+    const day=t.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Europe/Berlin"}).toUpperCase();
+    st.className="wsync"+(h>26?" old":h>14?" stale":"");
+    st.innerHTML="<i></i>"+(h>26?"OUT OF DATE · ":"")+"DATA "+day+" "+fmtTime(synced).replace(" CET","")+" · "+age;
+  };
+  load();setInterval(load,10*60*1000);setInterval(stamp,60*1000);
 })();
 }
 </script>

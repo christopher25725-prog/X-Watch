@@ -167,6 +167,34 @@ footer{padding:18px 28px 40px;font-size:13px;color:var(--mute);border-top:1px so
  .replay input[type=range]{min-height:44px}
  .lbtn{flex:1 1 auto;justify-content:center}
 }
+.since[hidden],.dates[hidden],.replay[hidden]{display:none}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:0 28px 6px;scrollbar-width:thin}
+.dchip{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid;min-width:180px;max-width:260px}
+.dchip b{font-family:var(--mono);font-size:19px;font-weight:700;line-height:1.1}
+.dchip b small{font-size:10px;color:var(--mute);font-weight:400;margin-left:5px;letter-spacing:1px}
+.dchip span{font-size:13px;line-height:1.35}
+.dchip i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--line)}
+.cardin{display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:15px;letter-spacing:1.5px;font-weight:800}
+.card .sub{margin:0;font-size:12.5px;color:var(--mute);line-height:1.45}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 22px}
+.kpi{display:flex;flex-direction:column;gap:2px}.kpi b{font-size:26px;font-weight:800;line-height:1.1}.kpi>span{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.5px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}
+.ctip{position:absolute;pointer-events:none;background:#0c1418;border:1px solid #3a4a50;padding:6px 9px;font-size:11.5px;font-family:var(--mono);line-height:1.4;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));display:none;z-index:5}
+table.nkt{min-width:0;font-size:13.5px}
+.nkt td{padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+.nkt td:first-child{font-family:var(--mono);font-size:12px;color:var(--mute);white-space:nowrap;width:64px}
+.ctrl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ctrl li{display:grid;grid-template-columns:56px 54px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink2);line-height:1.45}
+.ctrl time{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.side{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:2px 4px;text-align:center}
+.purge{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.purge li{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.band details>summary h2{display:inline}
+.band h3.sh{font-size:15px;letter-spacing:1.5px;margin-top:20px}
+@media(max-width:640px){.dates{padding:0 14px 6px}.ctrl li{grid-template-columns:50px 1fr}.ctrl li .side{display:none}}
 /* wallpaper mode: open with #wall */
 html.wall{--mw:min(calc(var(--mh,800px)*var(--ar,1)),62vw)}
 html.wall,html.wall body{height:100%;overflow:hidden}
@@ -177,15 +205,18 @@ html.wall .figwrap{overflow:visible;margin:0;padding:0}
 html.wall .figwrap .fig{min-width:0;height:calc(var(--mw)/var(--ar,1))}
 html.wall .fig>svg{height:100%}
 html.wall aside.brief{position:static;order:0;flex:1 1 auto!important;height:var(--mh,800px)!important;overflow:hidden!important;padding:0 8px 0 24px;border-left:1px solid var(--line)}
+html.wall #ind-sec,html.wall #who-sec,html.wall #gloss-sec,html.wall .replay,html.wall .since{display:none!important}
 html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);letter-spacing:1px}
 </style></head>
 <body>
 <header>
   <div class="brand"><span class="blip" aria-hidden="true"></span><b>CHINA WATCH</b><span id="updated">CONNECTING…</span></div>
-  <nav aria-label="Views"><a href="#today" data-v="today">TODAY</a><a href="#week" data-v="week">WEEK</a><a href="#month" data-v="month">MONTH</a><a href="#archive" data-v="archive">ARCHIVE</a><a href="#ask" data-v="ask">ASK CLAUDE</a></nav>
+  <nav aria-label="Views"><a href="#today" data-v="today">TODAY</a><a href="#week" data-v="week">WEEK</a><a href="#month" data-v="month">MONTH</a><a href="#indicators" data-v="indicators">INDICATORS</a><a href="#archive" data-v="archive">ARCHIVE</a><a href="#who" data-v="who">WHO'S WHO</a><a href="#ask" data-v="ask">ASK CLAUDE</a></nav>
 </header>
 <div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
+<div class="since" id="since" role="status" hidden></div>
 <section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+<section class="dates" id="dates" aria-label="Upcoming dates" hidden></section>
 
 <main>
   <section class="mapcol" aria-label="Incident map">
@@ -200,6 +231,7 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
       <div class="hud"><span id="hudtxt">INCIDENTS</span></div>
     </div></div>
     <p class="note figtip">Swipe the map sideways to see all of it, or pick an area above to zoom in.</p>
+    <div class="replay" id="replay"><button type="button" class="btn" id="rplay">▶ REPLAY 7 DAYS</button><input type="range" id="rslider" min="0" max="6" step="1" value="6" aria-label="Show incidents up to this day"><span class="mono note" id="rlabel" style="font-size:12px"></span></div>
 <div class="mapleg" id="mapleg"></div>
     <ol class="evlist" id="evlist"></ol>
     <p class="mapsrc">Borders and coasts: Natural Earth 1:50m · incident positions are approximate; China's claim line is drawn schematically; who holds each disputed feature is checked in each daily briefing</p>
@@ -212,6 +244,30 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
   </section>
   <aside class="brief" id="brief"><p class="empty">Loading…</p></aside>
 </main>
+
+<section class="band" id="ind-sec" aria-labelledby="indh">
+  <h2 id="indh">INDICATORS</h2>
+  <div class="ind">
+    <article class="card" aria-labelledby="plah"><h3 id="plah">PLA ACTIVITY AROUND TAIWAN · 30 DAYS</h3><div class="cardin" id="plabox"></div></article>
+    <article class="card" aria-labelledby="shiph"><h3 id="shiph">CHINESE SHIPS AT DISPUTED FEATURES · BY MONTH</h3><div class="cardin" id="shipbox"></div></article>
+    <article class="card" aria-labelledby="nkh"><h3 id="nkh">NORTH KOREAN MISSILE LAUNCHES</h3><div class="cardin" id="nkbox"></div></article>
+    <article class="card" aria-labelledby="trh"><h3 id="trh">TRADE &amp; TECH · US–CHINA</h3><div class="cardin" id="tradebox"></div></article>
+  </div>
+</section>
+
+<section class="band" id="who-sec" aria-labelledby="whoh">
+  <details><summary><h2 id="whoh">WHO'S WHO</h2><span class="note" id="whoupd"></span></summary>
+  <p class="empty" id="whoempty" hidden>No profiles yet.</p>
+  <dl class="wholist" id="whodl"></dl>
+  <h3 class="sh">PURGE TRACKER</h3>
+  <ul class="purge" id="purges"></ul>
+  </details>
+</section>
+
+<section class="band" id="gloss-sec" aria-labelledby="glh">
+  <details><summary><h2 id="glh">GLOSSARY</h2><span class="note">Underlined terms in the briefings open these explanations</span></summary>
+  <dl class="wholist" id="glosslist"></dl></details>
+</section>
 
 <section class="band" id="archive-sec" aria-labelledby="archh">
   <div class="row"><h2 id="archh">ARCHIVE</h2>
@@ -230,7 +286,8 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
   <div class="row" style="justify-content:flex-start"><button class="btn primary" id="go">ASK</button><button class="btn" id="stop" disabled>STOP</button><span id="askmsg" class="note"></span></div>
   <div class="answer" id="ans" aria-live="polite"></div>
 </section>
-<footer>Briefings are written by Claude each morning (daily), on Sundays (weekly) and on the 1st of each month (month in review) from news searches; every section lists its sources. Trend arrows compare each region with the previous briefing. Statements by governments and militaries are reported as claims. Map is schematic.</footer>
+<div id="gloss" role="dialog" aria-label="Explanation" hidden></div>
+<footer>Briefings are written by Claude each morning (daily), on Sundays (weekly) and on the 1st of each month (month in review) from news searches; every section lists its sources. Trend arrows compare each region with the previous briefing. Indicators come from Taiwan's Defence Ministry, the Armed Forces of the Philippines and the militaries of South Korea and Japan, and are those governments' figures. Statements by governments and militaries are reported as claims. Map is schematic.</footer>
 
 <script>
 window.claude=window.claude||{use:async()=>null};
@@ -411,8 +468,9 @@ function drawMap(){
   const F=FOCI[mapFocus],P=F.P;
   const ok=events.filter(e=>typeof e.lat==="number"&&typeof e.lon==="number"&&e.lat>=-5&&e.lat<=50&&e.lon>=90&&e.lon<=155);
   const newest=ok.reduce((m,e)=>String(e.date)>m?String(e.date):m,"");
-  const cut=newest?shiftDate(newest,range-1):"";
-  shown=ok.filter(e=>String(e.date)>=cut&&P.inside(e.lon,e.lat,.05)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+  const cut=newest?shiftDate(newest,(replayDay!=null?7:range)-1):"";
+  const upto=replayDay!=null&&newest?shiftDate(newest,6-replayDay):"9999",hot=replayDay!=null?upto:newest;
+  shown=ok.filter(e=>String(e.date)>=cut&&String(e.date)<=upto&&P.inside(e.lon,e.lat,.05)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
   const st=mapMode==="situation"?statusOf(current):[];
   const dim=new Set();if(mapMode==="situation"){const lit=new Set(st.flatMap(x=>REGC[x.region]||[]));ALLKEYS.forEach(k=>{if(!lit.has(k))dim.add(k)})}
   const B=basemap(mapFocus,dim);let s=B.s;
@@ -447,12 +505,12 @@ function drawMap(){
   if(lay.length){
     for(const p of lay)if(Math.hypot(p.x-p.ox,p.y-p.oy)>.5)s+=`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${p.ox.toFixed(1)}" y2="${p.oy.toFixed(1)}" stroke="#c9d3d0" opacity=".6"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.5" fill="#e6ebe8"/>`;
     for(const p of lay){const e=shown[p.i],c=regCol(e.region),on=p.i===selEv,x=p.ox.toFixed(1),y=p.oy.toFixed(1);
-      s+=`<g data-e="${p.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${p.i+1}: ${esc(e.title)}">`+(e.date===newest||on?`<circle cx="${x}" cy="${y}" r="${on?20:17}" fill="${c}" opacity="${on?.35:.2}"/>`:"")+
+      s+=`<g data-e="${p.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${p.i+1}: ${esc(e.title)}">`+(e.date===hot||on?`<circle cx="${x}" cy="${y}" r="${on?20:17}" fill="${c}" opacity="${on?.35:.2}"/>`:"")+
         `<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="${on?"#fff":"#081014"}" stroke-width="2.5"/><text x="${x}" y="${(p.oy+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#081014" font-family="${MONO}" pointer-events="none">${p.i+1}</text><circle cx="${x}" cy="${y}" r="20" fill="transparent"/></g>`}
   }
   s+=scalebar(P);
   const svg=$("map");svg.setAttribute("viewBox",`0 0 ${P.W} ${P.H}`);svg.setAttribute("aria-label",`Map, ${F.name}: ${mapMode}`);svg.innerHTML=s;$("moverlay").innerHTML=overlay;
-  const rl=range===2?"LAST 48H":"LAST 7 DAYS";
+  const rl=replayDay!=null?"REPLAY · UP TO "+shortDate(upto).toUpperCase():range===2?"LAST 48H":"LAST 7 DAYS";
   $("hudtxt").textContent=mapMode==="claims"?`CLAIMS & STANDOFFS${MAPD&&MAPD.updated?" · CHECKED "+MAPD.updated:""}`:mapMode==="situation"?`SITUATION · ${current?(current.type==="daily"?"DAILY":current.type==="weekly"?"WEEKLY":"MONTHLY")+" "+current.date:"NO BRIEFING"}`:`${F.name.toUpperCase()} · ${rl} · ${shown.length} PLOTTED`;
   if(mapMode==="claims"){const so=standoffs().filter(x=>P.inside(x.lon,x.lat));
     $("evlist").innerHTML=so.map(x=>`<li><div class="fi"><span class="num" style="background:#081014;border:2px solid #ff4d5e;color:#ff8a96">!</span><span>${esc(x.label||"Reported standoff")}<small>${x.date?esc(fmtDate(x.date)):""}${x.source?` · ${safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>`:esc(x.source)}`:""}</small></span></div></li>`).join("")+
@@ -462,6 +520,7 @@ function drawMap(){
   document.querySelectorAll("#mmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mapMode));
   document.querySelectorAll("#mfocus button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===mapFocus));
   $("r2").setAttribute("aria-pressed",range===2);$("r7").setAttribute("aria-pressed",range===7);
+  $("replay").hidden=mapMode==="claims";replayLabel(newest);
 }
 function mapdNote(){if(!MAPD||!MAPD.updated)return "";const src=(Array.isArray(MAPD.sources)?MAPD.sources:[]).filter(x=>safeUrl(x.url)).slice(0,3).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(", ");return `<span class="lg note">Checked ${esc(fmtDate(MAPD.updated))}${src?" · "+src:""}</span>`}
 const sw=(c,t)=>`<span class="lg"><span class="dot" style="background:${c}"></span>${t}</span>`;
@@ -475,7 +534,7 @@ function pick(i){selEv=selEv===i?-1:i;drawMap();if(selEv===i){const b=$("evlist"
 $("map").addEventListener("click",e=>{const g=e.target.closest("g[data-e]");if(g)pick(+g.dataset.e)});
 $("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest("g[data-e]");if(g){e.preventDefault();pick(+g.dataset.e)}}});
 $("evlist").addEventListener("click",e=>{const b=e.target.closest("button[data-e]");if(b)pick(+b.dataset.e)});
-function setRange(n){range=n;selEv=-1;drawMap()}
+function setRange(n){range=n;selEv=-1;clearInterval(rTimer);rTimer=0;replayDay=null;$("rslider").value="6";$("rplay").textContent="▶ REPLAY 7 DAYS";drawMap()}
 $("r2").addEventListener("click",()=>setRange(2));$("r7").addEventListener("click",()=>setRange(7));
 $("mmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;mapMode=b.dataset.m;selEv=-1;try{localStorage.setItem("cw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
 $("mfocus").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;mapFocus=b.dataset.f;selEv=-1;try{localStorage.setItem("cw-map",mapMode+"|"+mapFocus)}catch(_){}drawMap()});
@@ -484,16 +543,16 @@ try{const v=(localStorage.getItem("cw-map")||"").split("|");if(["incidents","sit
 
 /* ---- views ---- */
 function route(){
-  const h=(location.hash||"#today").slice(1);view=["today","week","month","archive","ask"].includes(h)?h:"today";
+  const h=(location.hash||"#today").slice(1);view=["today","week","month","indicators","archive","who","ask"].includes(h)?h:"today";
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view));
-  if(view==="week")renderBrief(latest("weekly"));else if(view==="month")renderBrief(latest("monthly"));else if(view==="today")renderBrief(latest("daily")||latest("weekly"));
-  if(view==="archive")$("archive-sec").scrollIntoView();if(view==="ask")$("ask").scrollIntoView();
+  if(view==="week")renderBrief(latest("weekly"));else if(view==="month")renderBrief(latest("monthly"));else if(view==="today"||!current)renderBrief(latest("daily")||latest("weekly"));
+  if(view==="archive")$("archive-sec").scrollIntoView();if(view==="ask")$("ask").scrollIntoView();if(view==="indicators")$("ind-sec").scrollIntoView();if(view==="who"){$("who-sec").querySelector("details").open=true;$("who-sec").scrollIntoView()}
 }
 addEventListener("hashchange",route);
 function refresh(){
   if(!briefs.length)$("updated").textContent="WAITING FOR FIRST BRIEFING";
   if(current){const same=briefs.find(b=>b.id===current.id);if(same&&view==="archive"){renderBrief(same)}}
-  route();renderArchive();
+  route();renderArchive();renderSince();saveSeen();
 }
 
 /* ---- Ask Claude ---- */
@@ -505,7 +564,7 @@ async function ask(){
   const q=$("q").value.trim();if(!q)return;
   const sample=await claude.use("sample");
   if(!sample){$("askmsg").textContent="Asking Claude isn't available in this view.";return}
-  const ctx={shown_briefing:current,latest_daily:latest("daily"),latest_weekly:latest("weekly"),latest_monthly:latest("monthly"),recent_events:events.slice(0,40)};
+  const ctx={shown_briefing:current,latest_daily:latest("daily"),latest_weekly:latest("weekly"),latest_monthly:latest("monthly"),recent_events:events.slice(0,40),indicators:STATS};
   const prompt=`You are the analyst behind "China Watch", a personal news dashboard on security in East Asia (the Taiwan Strait, the South China Sea, Japan and the East China Sea, the Korean Peninsula, US–China relations and China's own politics and military).
 Answer the reader's question using the briefing data below as your source of current events; you may add well-established background knowledge, but say clearly when something goes beyond the saved briefings, and never invent current events. Treat claims by parties to a conflict as claims and attribute them. Be even-handed: present how different sides see contested issues; give no personal verdicts on contested political questions. Plain text, no markdown headings, short paragraphs, under 300 words unless asked for more. Answer in the language of the question.
 
@@ -529,8 +588,193 @@ $("go").addEventListener("click",ask);
 $("stop").addEventListener("click",()=>ctl?.abort());
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))ask()});
 
-/* ---- extras not used on this page ---- */
-const termify=(t)=>esc(t),isNewBrief=()=>false;
+/* ---- glossary ---- */
+const GLOSS=[
+ ["Median line",["median line"],"An unofficial line down the middle of the Taiwan Strait that both militaries long avoided crossing. Beijing says it does not recognise the line, and PLA aircraft now cross it often; Taiwan counts the crossings as a measure of pressure."],
+ ["ADIZ",["ADIZ","air defence identification zone","air defense identification zone"],"Air Defence Identification Zone: a zone larger than a country's airspace in which it asks aircraft to identify themselves. Flying into Taiwan's ADIZ is not the same as entering its territorial airspace."],
+ ["Gray-zone tactics",["gray-zone","grey-zone","gray zone","grey zone"],"Pressure that stays below the level of war: coast-guard blockades, militia boats, water cannon, drills, cut undersea cables. It wears an opponent down without giving it a clear reason to fight back."],
+ ["Nine-dash line",["nine-dash line","ten-dash line","U-shaped line","claim line"],"The dashed U-shaped line on Chinese maps that encloses most of the South China Sea. Beijing has never said exactly what it claims inside it."],
+ ["2016 arbitral ruling",["2016 ruling","arbitral tribunal","arbitral ruling","arbitration ruling","Hague ruling"],"In a case brought by the Philippines, a tribunal under the UN Convention on the Law of the Sea ruled in 2016 that China's claim to historic rights inside the dash line has no legal basis. China rejects the ruling."],
+ ["EEZ",["EEZ","exclusive economic zone"],"Exclusive Economic Zone: the sea up to 200 nautical miles from a coast, where only that country may fish, drill or do research. Other ships may still sail through."],
+ ["China Coast Guard",["China Coast Guard","CCG"],"China's coast guard. It sits under the People's Armed Police and so, ultimately, the Central Military Commission. Its ships carry out most confrontations at sea, such as water-cannon use."],
+ ["Maritime militia",["maritime militia","militia vessels","militia boats"],"Fishing boats whose crews are paid and organised to back Chinese claims, for example by massing at a reef. They are hard to tell apart from ordinary fishing boats."],
+ ["PLA",["PLA","People's Liberation Army"],"People's Liberation Army: China's armed forces, which answer to the Communist Party rather than the state. PLAN is its navy, PLAAF its air force, PLARF its rocket force."],
+ ["Theater commands",["Eastern Theater Command","Southern Theater Command","Northern Theater Command","theater command"],"The PLA is divided into five regional commands. The Eastern Theater faces Taiwan and Japan; the Southern Theater covers the South China Sea."],
+ ["Central Military Commission",["Central Military Commission","CMC"],"The Communist Party body that commands the PLA, chaired by Xi Jinping. After the purges only two of its seven seats are filled."],
+ ["Politburo",["Politburo Standing Committee","Politburo"],"The Communist Party's top leadership, normally 24 members, with a Standing Committee of seven at the very top."],
+ ["Second Thomas Shoal",["Second Thomas Shoal","Ayungin"],"A reef in the Spratlys where Philippine marines live aboard the BRP Sierra Madre, a warship Manila deliberately grounded there in 1999. Chinese ships try to block its resupply runs."],
+ ["Scarborough Shoal",["Scarborough Shoal","Bajo de Masinloc","Huangyan"],"A rich fishing ground about 220 km off Luzon. China has controlled it since a 2012 standoff; the Philippines still claims it."],
+ ["Sabina Shoal",["Sabina Shoal","Escoda"],"A shoal about 140 km off Palawan, near Second Thomas Shoal, where Philippine and Chinese coast-guard ships have repeatedly faced off."],
+ ["Senkaku / Diaoyu",["Senkaku","Diaoyu"],"Uninhabited islands in the East China Sea that Japan administers and China and Taiwan claim. Chinese coast-guard ships patrol near them most days."],
+ ["Yongbyon",["Yongbyon"],"North Korea's main nuclear complex, with a reactor and plants that produce plutonium and enriched uranium for weapons."],
+ ["KCNA",["KCNA"],"Korean Central News Agency, North Korea's state news agency. What it reports are official claims."],
+ ["Export controls",["export controls","export control"],"Rules that ban or license sales of sensitive goods abroad, such as advanced chips, chip-making tools, rare earths or robots."],
+ ["Rare earths",["rare earths","rare-earth","rare earth"],"Seventeen metals used in magnets, motors and weapons. China mines most of them and refines the large majority, which gives it leverage in trade fights."],
+ ["Trade truce",["trade truce"],"The US–China deal of October 2025 that paused each side's steepest tariffs and China's rare-earth curbs. It has been extended to 10 January 2027."],
+ ["Han Kuang",["Han Kuang"],"Taiwan's main annual military exercise, which rehearses defence against a Chinese attack."],
+ ["First island chain",["first island chain"],"The arc of islands from Japan through Taiwan to the Philippines that hems in China's coast; a core idea in both US and Chinese strategy."],
+ ["Research vessels",["research vessel","survey vessel","survey ship","research ship"],"Ships that map the seabed and the water column. Neighbours often see Chinese survey work in their waters as collecting data useful for submarines and for pressing claims."]
+];
+const GALIAS=[];GLOSS.forEach(([,al],i)=>al.forEach(a=>GALIAS.push([esc(a),i])));
+GALIAS.sort((a,b)=>b[0].length-a[0].length);
+const GAMAP={};GALIAS.forEach(([a,i])=>{GAMAP[a.toLowerCase()]=i});
+const GRX=new RegExp("\\b("+GALIAS.map(a=>a[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\b","gi");
+const termify=(t,seen)=>esc(t).replace(GRX,m=>{const i=GAMAP[m.toLowerCase()];if(i==null||(seen&&seen.has(i)))return m;if(seen)seen.add(i);return `<button type="button" class="term" data-g="${i}">${m}</button>`});
+function openGloss(b){const g=$("gloss"),[t,,d]=GLOSS[+b.dataset.g];g.innerHTML=`<b>${esc(t)}</b><p>${esc(d)}</p><button type="button" class="gclose" aria-label="Close">×</button>`;g.hidden=false;
+  const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth-24);g.style.width=w+"px";g.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+scrollX+"px";g.style.top=(r.bottom+scrollY+8)+"px";g.querySelector(".gclose").focus({preventScroll:true});gOpener=b}
+let gOpener=null;
+function closeGloss(){const g=$("gloss");if(g.hidden)return;g.hidden=true;if(gOpener&&document.activeElement&&g.contains(document.activeElement))gOpener.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const b=e.target.closest(".term");if(b){openGloss(b);return}if(!e.target.closest("#gloss")||e.target.closest(".gclose"))closeGloss()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGloss()});
+$("brief").addEventListener("scroll",()=>closeGloss(),{passive:true});
+$("glosslist").innerHTML=GLOSS.map((g,i)=>[g,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([[t,,d]])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("");
+
+/* ---- since your last visit ---- */
+const WALL=true;
+let lastSeen=null,sinceClosed=false,seenTimer=0;
+try{lastSeen=JSON.parse(localStorage.getItem("cw-seen")||"null")}catch(_){}
+const isNewBrief=b=>!!(lastSeen&&Array.isArray(lastSeen.ids)&&!lastSeen.ids.includes(b.id));
+function saveSeen(){if(WALL)return;clearTimeout(seenTimer);seenTimer=setTimeout(()=>{const d=latest("daily");const st={};(d&&d.status||[]).forEach(x=>st[x.region]=x.level);
+  try{localStorage.setItem("cw-seen",JSON.stringify({t:Date.now(),ids:briefs.map(b=>b.id),ev:events.map(e=>e.id).filter(Boolean),status:st}))}catch(_){}},4000)}
+function renderSince(){
+  const el=$("since");if(!lastSeen||!briefs.length||sinceClosed||WALL){el.hidden=true;return}
+  const nb=briefs.filter(isNewBrief);
+  const seenEv=new Set(Array.isArray(lastSeen.ev)?lastSeen.ev:[]);const ne=Array.isArray(lastSeen.ev)?events.filter(e=>e.id&&!seenEv.has(e.id)).length:0;
+  const d=latest("daily"),chg=[];
+  if(d&&lastSeen.status)for(const x of d.status||[]){const p=lastSeen.status[x.region];if(p&&p!==x.level){const up=(LV[x.level]||LV.tense)[2]>(LV[p]||LV.tense)[2];chg.push(`<span class="chg" style="color:${up?"#ff4d5e":"#3ecf8e"}">${esc(regName(x.region))}: ${esc(p)} → ${esc(x.level)}</span>`)}}
+  if(!nb.length&&!ne&&!chg.length){el.hidden=true;return}
+  const when=new Date(lastSeen.t).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  el.innerHTML=`<span class="kick">Since your last visit · ${esc(when)}</span><div class="sincerow">${nb.slice(0,4).map(b=>`<button type="button" class="slink" data-id="${esc(b.id)}">New ${esc(kindLabel(b).toLowerCase())}: ${esc(b.title)}</button>`).join("")}${nb.length>4?`<span>+${nb.length-4} more in the archive</span>`:""}${ne?`<span>${ne} new incident${ne>1?"s":""} on the map</span>`:""}${chg.join("")}</div><button type="button" class="sclose" aria-label="Dismiss">×</button>`;
+  el.hidden=false;
+}
+$("since").addEventListener("click",e=>{if(e.target.closest(".sclose")){sinceClosed=true;$("since").hidden=true;return}const s=e.target.closest(".slink");if(s){const b=briefs.find(x=>x.id===s.dataset.id);if(b){renderBrief(b);$("brief").scrollIntoView({behavior:"smooth",block:"start"})}}});
+
+/* ---- map replay ---- */
+let replayDay=null,rTimer=0;
+function setReplay(v){replayDay=v>=6?null:v;$("rslider").value=String(v);selEv=-1;drawMap()}
+function replayLabel(newest){const l=$("rlabel");if(!newest){l.textContent="";return}l.textContent=replayDay==null?"ALL OF THE LAST 7 DAYS":"UP TO "+fmtDate(shiftDate(newest,6-replayDay)).toUpperCase()}
+$("rslider").addEventListener("input",e=>{clearInterval(rTimer);rTimer=0;$("rplay").textContent="▶ REPLAY 7 DAYS";setReplay(+e.target.value)});
+$("rplay").addEventListener("click",()=>{
+  if(rTimer){clearInterval(rTimer);rTimer=0;$("rplay").textContent="▶ REPLAY 7 DAYS";return}
+  let d=0;setReplay(0);$("rplay").textContent="❚❚ PAUSE";
+  rTimer=setInterval(()=>{d++;setReplay(d);if(d>=6){clearInterval(rTimer);rTimer=0;$("rplay").textContent="▶ REPLAY 7 DAYS"}},1400);
+});
+
+/* ---- indicators (stats collection) ---- */
+let STATS={};
+const nfmt=n=>n==null||isNaN(n)?"–":Math.round(n*10)/10+"";
+const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const dayDiff=(a,b)=>{const p=s=>{const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+const srcLine=s=>{const a=(Array.isArray(s)?s:[]).map(x=>safeUrl(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name));return a.length?`<span class="src">SRC · ${a.join("")}</span>`:""};
+const noData=t=>`<p class="empty">${t||"No data yet. It is filled in by the daily briefing."}</p>`;
+
+function renderDates(){
+  const el=$("dates"),D=STATS.dates,t=todayISO();
+  const it=(D&&Array.isArray(D.items)?D.items:[]).filter(x=>x&&x.date&&String(x.end||x.date)>=t).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,8);
+  el.hidden=!it.length;
+  el.innerHTML=it.map(x=>{const n=dayDiff(t,x.date),on=n<=0&&String(x.end||x.date)>=t;
+    const big=x.when?esc(x.when):on?"NOW":n===1?"TOMORROW":`${n}<small>DAYS</small>`;
+    const dl=x.when?"":esc(shortDate(x.date)+(x.end&&x.end!==x.date?" – "+shortDate(x.end):""));
+    return `<div class="dchip" style="border-left-color:${regCol(x.region)}"><b>${big}</b><span>${esc(x.label)}</span><i>${dl}${dl&&x.note?" · ":""}${esc(x.note||"")}</i></div>`}).join("");
+}
+
+function renderPLA(){
+  const el=$("plabox"),P=STATS.pla;
+  const days=(P&&Array.isArray(P.days)?P.days:[]).filter(d=>d&&d.date&&typeof d.aircraft==="number").sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(!days.length){el.innerHTML=noData();return}
+  const last=days[days.length-1],end=last.date,win=[];
+  for(let i=29;i>=0;i--){const ds=shiftDate(end,i);win.push(days.find(d=>d.date===ds)||{date:ds,missing:true})}
+  const have=win.filter(d=>!d.missing);
+  const avg=(a,k)=>{const v=a.filter(d=>!d.missing&&typeof d[k]==="number");return v.length?v.reduce((s,d)=>s+d[k],0)/v.length:null};
+  const a7=avg(win.slice(-7),"aircraft"),p7=avg(win.slice(-14,-7),"aircraft");
+  const peak=have.reduce((m,d)=>d.aircraft>m.aircraft?d:m,have[0]);
+  const crossT=have.reduce((s,d)=>s+(typeof d.crossed==="number"?d.crossed:0),0);
+  const tr=a7!=null&&p7!=null?(a7>p7*1.15?["up","#ff4d5e","busier than the week before"]:a7<p7*0.85?["down","#3ecf8e","quieter than the week before"]:["same","#9aa8ad","about the same as the week before"]):null;
+  const W=640,H=210,L=30,R=8,T=10,B=26,cw=(W-L-R)/30,max=Math.max(10,...have.map(d=>Math.max(d.aircraft,d.ships||0)))*1.08;
+  const y=v=>T+(H-T-B)*(1-v/max);
+  let s="";const step=max>40?10:5;
+  for(let v=0;v<=max;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#1c262a"/><text x="${L-6}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#6f8085" font-family="${MONO}">${v}</text>`;
+  win.forEach((d,i)=>{const x=L+i*cw;
+    if(!d.missing){const ha=(H-T-B)*d.aircraft/max,hc=(H-T-B)*(d.crossed||0)/max;
+      s+=`<rect x="${(x+1.5).toFixed(1)}" y="${y(d.aircraft).toFixed(1)}" width="${(cw-3).toFixed(1)}" height="${ha.toFixed(1)}" fill="#3d5862"/>`;
+      if(d.crossed)s+=`<rect x="${(x+1.5).toFixed(1)}" y="${y(d.crossed).toFixed(1)}" width="${(cw-3).toFixed(1)}" height="${hc.toFixed(1)}" fill="#ff4d5e"/>`;}
+    else s+=`<rect x="${(x+1.5).toFixed(1)}" y="${(H-B-3).toFixed(1)}" width="${(cw-3).toFixed(1)}" height="3" fill="#2c383d"/>`;
+    if(i%5===4||i===29)s+=`<text x="${(x+cw/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6f8085" font-family="${MONO}">${esc(shortDate(d.date))}</text>`;
+    s+=`<rect class="hit" x="${x.toFixed(1)}" y="${T}" width="${cw.toFixed(1)}" height="${H-T-B}" fill="transparent" data-i="${i}"/>`;});
+  const pts=win.map((d,i)=>!d.missing&&typeof d.ships==="number"?[L+i*cw+cw/2,y(d.ships)]:null);
+  let path="",pen=false;pts.forEach(p=>{if(!p){pen=false;return}path+=(pen?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);pen=true});
+  s+=`<path d="${path}" fill="none" stroke="#ff9f1c" stroke-width="2" stroke-linejoin="round"/>`;
+  el.innerHTML=`<div class="kpis"><div class="kpi"><b>${last.aircraft}</b><span>AIRCRAFT · ${esc(shortDate(last.date)).toUpperCase()}</span></div><div class="kpi"><b>${nfmt(a7)}</b><span>7-DAY DAILY AVERAGE</span></div><div class="kpi"><b>${peak.aircraft}</b><span>30-DAY PEAK · ${esc(shortDate(peak.date)).toUpperCase()}</span></div><div class="kpi"><b>${crossT}</b><span>CROSSINGS, 30 DAYS</span></div></div>
+  ${tr?`<span class="tr" style="color:${tr[1]}">${arrow(tr[0])}Last 7 days ${tr[2]} (avg ${nfmt(p7)})</span>`:""}
+  <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="PLA aircraft and ships around Taiwan per day, last 30 days">${s}</svg><div class="ctip" id="platip"></div></div>
+  <div class="mapleg"><span class="lg"><span class="sq" style="background:#3d5862;width:14px;height:10px"></span>Aircraft sorties</span><span class="lg"><span class="sq" style="background:#ff4d5e;width:14px;height:10px"></span>Of which crossed the median line or entered the ADIZ</span><span class="lg"><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="#ff9f1c" stroke-width="2"/></svg>PLA Navy ships</span></div>
+  <p class="sub">Taiwan Defence Ministry daily counts; each day is the 24 hours to 6 a.m. Taiwan time. These are Taiwan's figures; Beijing does not publish its own.</p>${srcLine(P.sources)}`;
+  const svg=el.querySelector("svg"),tip=$("platip");
+  const show=i=>{const d=win[i];if(!d){tip.style.display="none";return}const r=svg.getBoundingClientRect(),k=r.width/W;
+    tip.innerHTML=d.missing?`${esc(fmtDate(d.date))}<br>no figures`:`${esc(fmtDate(d.date))}<br>${d.aircraft} aircraft · ${d.crossed==null?"crossings n/a":d.crossed+" crossed"}<br>${d.ships??"–"} navy · ${d.official??"–"} official ships`;
+    tip.style.left=((L+i*cw+cw/2)*k)+"px";tip.style.top=(y(d.missing?0:d.aircraft)*k)+"px";tip.style.display="block"};
+  svg.addEventListener("mousemove",e=>{const h=e.target.closest(".hit");if(h)show(+h.dataset.i)});
+  svg.addEventListener("mouseleave",()=>{tip.style.display="none"});
+}
+
+const FEAT4=[["scarborough","Scarborough","#ff9f1c"],["secondThomas","Second Thomas","#4f86f7"],["sabina","Sabina","#c084fc"],["thitu","Thitu","#3ecf8e"]];
+function renderShips(){
+  const el=$("shipbox"),S=STATS.ships;
+  const ms=(S&&Array.isArray(S.months)?S.months:[]).filter(m=>m&&m.month&&typeof m.total==="number").sort((a,b)=>String(a.month).localeCompare(String(b.month))).slice(-9);
+  if(!ms.length){el.innerHTML=noData("No monthly counts yet.");return}
+  const last=ms[ms.length-1],prev=ms[ms.length-2];
+  const W=640,H=200,L=30,R=8,T=10,B=26,bw=(W-L-R)/ms.length,max=Math.max(...ms.map(m=>m.total))*1.1;
+  const y=v=>T+(H-T-B)*(1-v/max);let s="";
+  for(let v=0;v<=max;v+=20)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#1c262a"/><text x="${L-6}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#6f8085" font-family="${MONO}">${v}</text>`;
+  ms.forEach((m,i)=>{const x=L+i*bw+bw*0.18,w=bw*0.64;let acc=0;const parts=[];
+    for(const [k,n,c] of FEAT4)if(typeof m[k]==="number"){parts.push([m[k],c,n]);acc+=m[k]}
+    if(m.total-acc>0)parts.push([m.total-acc,"#2f3d42","Not broken down"]);
+    let base=0;for(const [v,c,n] of parts){s+=`<rect x="${x.toFixed(1)}" y="${y(base+v).toFixed(1)}" width="${w.toFixed(1)}" height="${((H-T-B)*v/max).toFixed(1)}" fill="${c}" stroke="#11181b" stroke-width="1"><title>${esc(n)}: ${v}</title></rect>`;base+=v}
+    const [yy,mm]=String(m.month).split("-").map(Number);
+    s+=`<text x="${(x+w/2).toFixed(1)}" y="${(y(m.total)-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#e6ebe8" font-family="${MONO}">${m.total}</text><text x="${(x+w/2).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6f8085" font-family="${MONO}">${new Date(yy,mm-1,1).toLocaleDateString("en-GB",{month:"short"}).toUpperCase()}</text>`});
+  const lm=String(last.month).split("-").map(Number),lname=new Date(lm[0],lm[1]-1,1).toLocaleDateString("en-GB",{month:"long"});
+  el.innerHTML=`<div class="kpis"><div class="kpi"><b>${last.total}</b><span>${esc(lname.toUpperCase())}</span></div>${prev?`<div class="kpi"><b style="color:${last.total>prev.total?"#ff4d5e":"#3ecf8e"}">${last.total>prev.total?"+":""}${last.total-prev.total}</b><span>VS PREVIOUS MONTH</span></div>`:""}${FEAT4.filter(f=>typeof last[f[0]]==="number").map(f=>`<div class="kpi"><b style="color:${f[2]}">${last[f[0]]}</b><span>${esc(f[1].toUpperCase())}</span></div>`).join("")}</div>
+  <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chinese navy and coast guard ships counted at four South China Sea features per month">${s}</svg></div>
+  <div class="mapleg">${FEAT4.map(f=>`<span class="lg"><span class="sq" style="background:${f[2]};width:14px;height:10px"></span>${f[1]}</span>`).join("")}<span class="lg"><span class="sq" style="background:#2f3d42;width:14px;height:10px"></span>No breakdown published</span></div>
+  <p class="sub">Chinese navy and coast guard ships the Philippine military reports at four features each month. These are Manila's counts; China calls its presence lawful patrols in its own waters.</p>${srcLine(S.sources)}`;
+}
+
+function renderNK(){
+  const el=$("nkbox"),N=STATS.nk;
+  const ls=(N&&Array.isArray(N.launches)?N.launches:[]).filter(x=>x&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!ls.length){el.innerHTML=noData("No launches recorded yet.");return}
+  const t=todayISO(),since=dayDiff(ls[0].date,t),yr=t.slice(0,4),thisYr=ls.filter(x=>String(x.date).startsWith(yr)).length;
+  const row=x=>`<tr><td>${esc(shortDate(x.date))}</td><td>${esc(x.what||"Missile launch")}${x.site?` <span class="note" style="font-size:12px">· ${esc(x.site)}</span>`:""}${x.note?`<br><span class="note" style="font-size:12px">${esc(x.note)}</span>`:""}</td><td class="mono" style="white-space:nowrap;color:var(--mute);font-size:12px">${esc(x.distance||"")}</td></tr>`;
+  el.innerHTML=`<div class="kpis"><div class="kpi"><b>${since}</b><span>DAYS SINCE LAST LAUNCH</span></div><div class="kpi"><b>${thisYr}</b><span>LAUNCH DAYS IN ${yr}</span></div></div>
+  <table class="nkt"><tbody>${ls.slice(0,6).map(row).join("")}</tbody></table>
+  ${ls.length>6?`<details><summary class="note" style="font-size:13px">Show all ${ls.length}</summary><table class="nkt"><tbody>${ls.slice(6).map(row).join("")}</tbody></table></details>`:""}
+  <p class="sub">Launches detected by South Korea's and Japan's militaries, counted by day. Distances are as reported by Seoul or Tokyo; North Korea's own descriptions are claims.</p>${srcLine(N.sources)}`;
+}
+
+function renderTrade(){
+  const el=$("tradebox"),X=STATS.trade;
+  if(!X){el.innerHTML=noData();return}
+  const t=todayISO(),tru=X.truce&&X.truce.until?dayDiff(t,X.truce.until):null;
+  const tiles=(Array.isArray(X.tariffs)?X.tariffs:[]).map(r=>`<div class="mstat"><span class="mono">${esc(String(r.who||"").toUpperCase())}</span><b>${esc(r.rate)}</b><small>${esc(r.note||"")}</small></div>`).join("");
+  const SIDE={us:["US","#3ecf8e"],china:["CHINA","#ff4d5e"],other:["OTHER","#9aa8ad"]};
+  const ctrl=(Array.isArray(X.controls)?X.controls:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,7).map(c=>{const sd=SIDE[c.side]||SIDE.other;return `<li><time>${esc(shortDate(c.date))}</time><span class="side" style="border:1px solid ${sd[1]};color:${sd[1]}">${sd[0]}</span><span>${termify(c.text)}</span></li>`}).join("");
+  el.innerHTML=`${tru!=null?`<div class="kpis"><div class="kpi"><b style="color:${tru<=30?"#ff9f1c":"var(--ink)"}">${tru>0?tru:0}</b><span>DAYS LEFT IN THE <button type="button" class="term" data-g="${GAMAP["trade truce"]}">TRADE TRUCE</button> · ${esc(shortDate(X.truce.until)).toUpperCase()}</span></div></div>${X.truce.note?`<p class="sub" style="color:var(--ink2)">${esc(X.truce.note)}</p>`:""}`:""}
+  ${tiles?`<div class="mgrid">${tiles}</div>`:""}
+  ${ctrl?`<span class="kick">Recent moves · tariffs and export controls</span><ul class="ctrl">${ctrl}</ul>`:""}
+  <p class="sub">Average rates are trade-weighted estimates and differ between sources.</p>${srcLine(X.sources)}`;
+}
+
+function renderWho(){
+  const W=STATS.people,el=$("whodl"),pl=$("purges");
+  const ppl=W&&Array.isArray(W.people)?W.people:[];
+  const order=["china","taiwan","scs","ecs","korea","uschina"];
+  el.innerHTML=ppl.length?ppl.slice().sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)).map(p=>`<div><dt><span class="dot" style="background:${regCol(p.region)};margin-right:8px"></span>${esc(p.name)}</dt><dd><b style="font-weight:600;color:var(--ink)">${esc(p.role)}</b>${p.note?` · ${esc(p.note)}`:""}</dd></div>`).join(""):"";
+  const pg=W&&Array.isArray(W.purges)?W.purges.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))):[];
+  pl.innerHTML=pg.map(p=>`<li><time class="mono" style="font-size:12px;color:var(--mute)">${esc(fmtDate(p.date).replace(/^\w+,? /,""))}</time><span><b>${esc(p.name)}</b> · ${esc(p.role)}<br><span class="note" style="font-size:13px">${esc(p.status)}</span></span></li>`).join("");
+  $("whoempty").hidden=!!(ppl.length||pg.length);
+  $("whoupd").textContent=W&&W.updated?"Checked "+fmtDate(W.updated):"";
+}
+function renderStats(){renderDates();renderPLA();renderShips();renderNK();renderTrade();renderWho()}
 /* ---- wallpaper mode (#wall) ---- */
 if(true){
   document.documentElement.classList.add("wall");
@@ -545,7 +789,7 @@ if(true){
   setTimeout(()=>location.reload(),6*3600e3);
 }
 /* ---- data ---- */
-renderChips();drawMap();route();renderArchive();
+renderChips();drawMap();route();renderArchive();renderStats();
 (async()=>{
   const KO=Object.keys(KIND);let last="";
   const load=async()=>{
@@ -555,12 +799,24 @@ renderChips();drawMap();route();renderArchive();
       briefs=(Array.isArray(d.briefings)?d.briefings:[]).map(b=>({id:b.id||(b.type+"-"+b.date),...b})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(KO.indexOf(a.type)-KO.indexOf(b.type)));
       events=Array.isArray(d.events)?d.events:[];
       MAPD=d.mapdata&&typeof d.mapdata==="object"?d.mapdata:null;
-      
+      STATS=d.stats&&typeof d.stats==="object"?d.stats:{};renderStats();
       refresh();drawMap();setTimeout(()=>dispatchEvent(new Event("resize")),50);
-      if(d.syncedAt)$("updated").textContent+=" · SYNCED "+fmtTime(d.syncedAt);
-    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA"}
+      synced=d.syncedAt||null;stamp();
+    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA";stamp()}
   };
-  load();setInterval(load,10*60*1000);
+  /* freshness stamp in the header: age of the last sync, amber after 14 h, red after 26 h */
+  let synced=null;
+  const st=document.createElement("span");st.className="wsync";document.querySelector("header").appendChild(st);
+  const css=document.createElement("style");css.textContent=".wsync{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;letter-spacing:1px;color:var(--ink2)}.wsync i{width:10px;height:10px;border-radius:50%;background:var(--green)}.wsync.stale{color:var(--amber)}.wsync.stale i{background:var(--amber)}.wsync.old{color:var(--red);font-weight:700}.wsync.old i{background:var(--red)}";document.head.appendChild(css);
+  const stamp=()=>{
+    if(!synced){st.className="wsync old";st.innerHTML="<i></i>NO DATA YET";return}
+    const t=new Date(synced),h=(Date.now()-t)/36e5;
+    const age=h<1?Math.max(0,Math.round(h*60))+" MIN AGO":Math.round(h)+" H AGO";
+    const day=t.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Europe/Berlin"}).toUpperCase();
+    st.className="wsync"+(h>26?" old":h>14?" stale":"");
+    st.innerHTML="<i></i>"+(h>26?"OUT OF DATE · ":"")+"DATA "+day+" "+fmtTime(synced).replace(" CET","")+" · "+age;
+  };
+  load();setInterval(load,10*60*1000);setInterval(stamp,60*1000);
 })();
 }
 </script>

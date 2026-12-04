@@ -176,6 +176,15 @@ html.wall .figwrap .fig{min-width:0;height:var(--mh,800px)}
 html.wall .fig>svg{height:100%}
 html.wall aside.brief{position:static;order:0;flex:1 1 auto!important;height:var(--mh,800px)!important;overflow:hidden!important;padding:0 8px 0 24px;border-left:1px solid var(--line)}
 html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);letter-spacing:1px}
+.dates[hidden]{display:none}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:0 28px 6px;scrollbar-width:thin}
+.dchip{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid;min-width:180px;max-width:260px}
+.dchip b{font-family:var(--mono);font-size:19px;font-weight:700;line-height:1.1}
+.dchip b small{font-size:10px;color:var(--mute);font-weight:400;margin-left:5px;letter-spacing:1px}
+.dchip span{font-size:13px;line-height:1.35}
+.dchip i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute)}
+@media(max-width:640px){.dates{padding:0 14px 6px}}
+html.wall .dates{display:none!important}
 </style></head>
 <body>
 <header>
@@ -185,6 +194,7 @@ html.wall .wclock{font-family:var(--mono);font-size:15px;color:var(--ink2);lette
 <div class="ticker" id="ticker" hidden><b>LATEST</b><div class="run"><span id="tickrun"></span></div></div>
 <section class="since" id="since" hidden aria-live="polite"></section>
 <section class="status" id="status" aria-label="Situation by region, compared with the previous briefing"></section>
+<section class="dates" id="dates" aria-label="Upcoming dates" hidden></section>
 
 <main>
   <section class="mapcol" aria-label="Incident map">
@@ -671,6 +681,19 @@ if(true){
   let hold=60;setInterval(()=>{const b=$("brief");if(hold>0){hold--;return}if(b.scrollTop+b.clientHeight>=b.scrollHeight-2){hold=200;setTimeout(()=>{b.scrollTop=0},5000)}else b.scrollTop+=1},50);
   setTimeout(()=>location.reload(),6*3600e3);
 }
+/* ---- upcoming dates (stats/dates) ---- */
+let DATES=null;
+const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const dayDiff=(a,b)=>{const p=s=>{const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+function renderDates(){
+  const el=$("dates"),t=todayISO();
+  const it=(DATES&&Array.isArray(DATES.items)?DATES.items:[]).filter(x=>x&&x.date&&String(x.end||x.date)>=t).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,8);
+  el.hidden=!it.length;
+  el.innerHTML=it.map(x=>{const n=dayDiff(t,x.date),on=n<=0&&String(x.end||x.date)>=t;
+    const big=x.when?esc(x.when):on?"NOW":n===1?"TOMORROW":`${n}<small>DAYS</small>`;
+    const dl=x.when?"":esc(shortDate(x.date)+(x.end&&x.end!==x.date?" – "+shortDate(x.end):""));
+    return `<div class="dchip" style="border-left-color:${regCol(x.region)}"><b>${big}</b><span>${esc(x.label)}</span><i>${dl}${dl&&x.note?" · ":""}${esc(x.note||"")}</i></div>`}).join("");
+}
 /* ---- data ---- */
 renderChips();drawMap();route();renderArchive();renderMarket();
 (async()=>{
@@ -682,12 +705,24 @@ renderChips();drawMap();route();renderArchive();renderMarket();
       briefs=(Array.isArray(d.briefings)?d.briefings:[]).map(b=>({id:b.id||(b.type+"-"+b.date),...b})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(KO.indexOf(a.type)-KO.indexOf(b.type)));
       events=Array.isArray(d.events)?d.events:[];
       MAPD=d.mapdata&&typeof d.mapdata==="object"?d.mapdata:null;
-      markets=Array.isArray(d.markets)?d.markets:[];renderMarket();
+      markets=Array.isArray(d.markets)?d.markets:[];renderMarket();DATES=d.dates||null;renderDates();
       refresh();drawMap();setTimeout(()=>dispatchEvent(new Event("resize")),50);
-      if(d.syncedAt)$("updated").textContent+=" · SYNCED "+fmtTime(d.syncedAt);
-    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA"}
+      synced=d.syncedAt||null;stamp();
+    }catch(e){if(!last)$("updated").textContent="WAITING FOR DATA";stamp()}
   };
-  load();setInterval(load,10*60*1000);
+  /* freshness stamp in the header: age of the last sync, amber after 14 h, red after 26 h */
+  let synced=null;
+  const st=document.createElement("span");st.className="wsync";document.querySelector("header").appendChild(st);
+  const css=document.createElement("style");css.textContent=".wsync{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:15px;letter-spacing:1px;color:var(--ink2)}.wsync i{width:10px;height:10px;border-radius:50%;background:var(--green)}.wsync.stale{color:var(--amber)}.wsync.stale i{background:var(--amber)}.wsync.old{color:var(--red);font-weight:700}.wsync.old i{background:var(--red)}";document.head.appendChild(css);
+  const stamp=()=>{
+    if(!synced){st.className="wsync old";st.innerHTML="<i></i>NO DATA YET";return}
+    const t=new Date(synced),h=(Date.now()-t)/36e5;
+    const age=h<1?Math.max(0,Math.round(h*60))+" MIN AGO":Math.round(h)+" H AGO";
+    const day=t.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Europe/Berlin"}).toUpperCase();
+    st.className="wsync"+(h>26?" old":h>14?" stale":"");
+    st.innerHTML="<i></i>"+(h>26?"OUT OF DATE · ":"")+"DATA "+day+" "+fmtTime(synced).replace(" CET","")+" · "+age;
+  };
+  load();setInterval(load,10*60*1000);setInterval(stamp,60*1000);
 })();
 }
 </script>
