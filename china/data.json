@@ -1,6 +1,194 @@
 {
- "syncedAt": "2026-12-04T19:09:17Z",
+ "syncedAt": "2026-12-05T06:09:00Z",
  "briefings": [
+  {
+   "date": "2026-12-05",
+   "generatedAt": "2026-12-05T06:50:45+01:00",
+   "lede": "Taiwan's Defence Ministry reported 23 PLA aircraft sorties around the island, 18 of them across the median line, the most since late November. Off Ilocos Norte, the Philippine Coast Guard said a Chinese fishery supply ship has joined the research vessel and coast guard escort it is challenging. Trump again said he will meet Kim Jong Un, a day after Kim returned from Beijing.",
+   "sections": [
+    {
+     "headline": "PLA sorties around Taiwan jump to 23",
+     "points": [
+      "Taiwan's Defence Ministry said it detected 23 PLA aircraft sorties, 9 navy ships and 1 official ship in the 24 hours to 6 a.m. on Dec 5.",
+      "It said 18 of the aircraft crossed the median line and entered the northern, central, southwestern and eastern parts of the ADIZ.",
+      "That is double the previous day's 11 sorties and the highest count since 33 on Nov 28.",
+      "Taipei prosecutors indicted a woman on Nov 27 for helping a Chinese chipmaker hire Taiwanese engineers without approval, part of a wider crackdown on hidden mainland links in the tech sector."
+     ],
+     "region": "taiwan",
+     "sources": [
+      {
+       "name": "Taiwan MND (via Defcon Level)",
+       "url": "https://www.defconlevel.com/alert/2026-12-05-23-sorties-of-pla-aircraft-9-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+      },
+      {
+       "name": "AEI China & Taiwan Update",
+       "url": "https://www.aei.org/commentary/china-taiwan-update-december-4-2026/"
+      }
+     ]
+    },
+    {
+     "headline": "Chinese supply ship joins survey vessel off Luzon",
+     "points": [
+      "The Philippine Coast Guard said on Dec 4 that a third Chinese vessel, the 40-metre Yue Zhan Yu Yun 28007, has joined the research ship Tan Suo Er Hao and China Coast Guard ship 4304 inside the Philippine EEZ.",
+      "The PCG said the new ship, listed as a fishing vessel, left Shanwei in Guangdong and sailed straight to the research ship; it was last seen about 115 nautical miles northwest of Burgos, Ilocos Norte.",
+      "Spokesperson Jay Tarriela said the ship is likely there to resupply the research vessel and shows China intends to prolong what Manila calls illegal marine research.",
+      "The PCG commandant ordered BRP Teresa Magbanua to challenge all three ships and disrupt the survey. Manila's foreign ministry says it received no research request.",
+      "Chinese state media said the vessel operates lawfully in waters under Chinese jurisdiction."
+     ],
+     "region": "scs",
+     "sources": [
+      {
+       "name": "Philippine News Agency",
+       "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
+      },
+      {
+       "name": "GMA News",
+       "url": "https://www.gmanetwork.com/news/topstories/nation/1011680/pcg-3rd-chinese-vessel-joins-research-ship-coast-guard-escort-off-ilocos-norte/story/"
+      },
+      {
+       "name": "Manila Bulletin",
+       "url": "https://mb.com.ph/2026/12/05/unauthorized-chinese-survey-continues-off-ilocos-norte-pbbms-home-province-as-third-vessel-arrives-to-resupply-research-ship-pcg-says"
+      }
+     ]
+    },
+    {
+     "headline": "Trump again says he will meet Kim Jong Un",
+     "points": [
+      "Asked by reporters on Dec 4, Trump said \"we'll be meeting\", a day after Kim returned from his state visit to China, Yonhap reported.",
+      "Secretary of State Marco Rubio said this week the president is not desperate for a meeting but open to one. North Korea has not responded.",
+      "Xi Jinping pledged firm support for Kim's leadership during the visit, according to China's foreign ministry; the readout did not mention denuclearization.",
+      "South Korea's nominee for Joint Chiefs of Staff chairman said on Dec 4 that combined drills with the US should change, citing closer cooperation between North Korea, China and Russia."
+     ],
+     "region": "korea",
+     "sources": [
+      {
+       "name": "Korea Herald / Yonhap",
+       "url": "https://www.koreaherald.com/article/10960051"
+      },
+      {
+       "name": "Korea Times / Yonhap",
+       "url": "https://www.koreatimes.co.kr/southkorea/defense/20261204/jcs-chief-nominee-calls-for-change-to-joint-drills-with-us-amid-n-korea-china-russia-cooperation"
+      },
+      {
+       "name": "AEI China & Taiwan Update",
+       "url": "https://www.aei.org/commentary/china-taiwan-update-december-4-2026/"
+      }
+     ]
+    },
+    {
+     "headline": "Killing at Tokyo station adds strain to Japan–China ties",
+     "points": [
+      "Tokyo police arrested a 20-year-old Chinese student on suspicion of pushing a Japanese university student in front of a train at a Tokyo station; she died, VOA reported.",
+      "On Dec 2 a local right-wing politician led protesters to the suspect's language school and the Chinese embassy, where they argued with embassy staff before police separated them.",
+      "China's state-run Global Times said certain forces in Japan were exploiting the case to stir up trouble.",
+      "The case follows Beijing's Dec 2 bomber patrols, which it said answered Japanese provocations, a claim Tokyo rejected. A Japanese government poll found 93% of respondents see relations with China as poor."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "VOA",
+       "url": "https://www.voanews.com/a/fatal-tokyo-platform-attack-further-strains-japan-china-relations-20261204/8231300.html"
+      },
+      {
+       "name": "Taipei Times / Reuters",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
+      }
+     ]
+    },
+    {
+     "headline": "Chip smuggling and business warnings frame the G20 run-up",
+     "points": [
+      "Nvidia chief Jensen Huang told the Senate Banking Committee on Dec 3 that some of the company's chips had been smuggled or diverted to China.",
+      "China's ambassador said Beijing will engage both US parties in Congress as new chip export controls loom, SCMP reported.",
+      "Beijing's commerce ministry continues to reject a Nov 30 US business advisory as groundless interference.",
+      "Trump and Xi are due to meet at the G20 in Miami on Dec 14–15; the trade truce lapses on Jan 10."
+     ],
+     "region": "uschina",
+     "sources": [
+      {
+       "name": "AEI China & Taiwan Update",
+       "url": "https://www.aei.org/commentary/china-taiwan-update-december-4-2026/"
+      },
+      {
+       "name": "SCMP",
+       "url": "https://www.scmp.com/news/china/diplomacy/article/3376787/china-vows-engage-both-us-parties-congress-chip-curbs-loom"
+      },
+      {
+       "name": "People's Daily",
+       "url": "http://en.people.cn/n3/2026/1202/c90000-20525054.html"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "23 sorties, 18 across median line",
+     "region": "taiwan"
+    },
+    {
+     "level": "tense",
+     "line": "Third Chinese ship joins survey off Ilocos Norte",
+     "region": "scs"
+    },
+    {
+     "level": "escalating",
+     "line": "Tokyo station killing adds to strained ties",
+     "region": "ecs"
+    },
+    {
+     "level": "tense",
+     "line": "Trump says he will meet Kim; no reply yet",
+     "region": "korea"
+    },
+    {
+     "level": "tense",
+     "line": "Chip curbs and business warnings before G20",
+     "region": "uschina"
+    },
+    {
+     "level": "tense",
+     "line": "Fallout of Shanghai party chief purge",
+     "region": "china"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-03",
+     "region": "uschina",
+     "text": "Nvidia's Huang tells Senate some chips were diverted to China"
+    },
+    {
+     "date": "2026-12-04",
+     "region": "scs",
+     "text": "PCG: third Chinese ship joins research vessel and CCG 4304 off Ilocos Norte"
+    },
+    {
+     "date": "2026-12-04",
+     "region": "korea",
+     "text": "Kim Jong Un returns from China; Trump says \"we'll be meeting\""
+    },
+    {
+     "date": "2026-12-04",
+     "region": "korea",
+     "text": "Seoul's JCS chief nominee calls for changes to drills with the US"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "taiwan",
+     "text": "Taiwan MND: 23 PLA sorties, 18 across median line, 9 navy ships"
+    }
+   ],
+   "title": "PLA flights near Taiwan double to 23; third Chinese ship joins survey off Luzon",
+   "type": "daily",
+   "watch": [
+    "Whether the PCG and the three Chinese ships off Ilocos Norte confront each other",
+    "Whether high PLA activity near Taiwan continues or marks a patrol",
+    "Any North Korean reply to Trump's talk of a meeting",
+    "Trade and chip moves before the Trump–Xi G20 meeting"
+   ],
+   "id": "daily-2026-12-05"
+  },
   {
    "date": "2026-12-04",
    "generatedAt": "2026-12-04T06:50:18+01:00",
@@ -441,6 +629,15 @@
  ],
  "events": [
   {
+   "date": "2026-12-05",
+   "lat": 24,
+   "lon": 119.8,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 23 PLA sorties, 18 across the median line; 9 navy ships and 1 official ship",
+   "url": "https://www.defconlevel.com/alert/2026-12-05-23-sorties-of-pla-aircraft-9-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+  },
+  {
    "date": "2026-12-04",
    "lat": 23.9,
    "lon": 119.6,
@@ -459,12 +656,22 @@
    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
   },
   {
-   "date": "2026-12-03",
-   "lat": 24.3,
-   "lon": 119.7,
-   "region": "taiwan",
-   "source": "Taiwan MND",
-   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
+   "date": "2026-12-04",
+   "lat": 19.6,
+   "lon": 119.5,
+   "region": "scs",
+   "source": "Philippine News Agency",
+   "title": "PCG: Chinese fishery supply ship Yue Zhan Yu Yun 28007 joins research vessel and CCG 4304 off Ilocos Norte",
+   "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 37.53,
+   "lon": 126.98,
+   "region": "korea",
+   "source": "Yonhap",
+   "title": "Seoul's JCS chairman nominee says combined drills with the US should change (Yonhap)",
+   "url": "https://www.koreatimes.co.kr/southkorea/defense/20261204/jcs-chief-nominee-calls-for-change-to-joint-drills-with-us-amid-n-korea-china-russia-cooperation"
   },
   {
    "date": "2026-12-03",
@@ -477,20 +684,20 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 37.53,
-   "lon": 126.92,
-   "region": "korea",
-   "source": "NK News",
-   "title": "Seoul passes record $55B defence budget"
-  },
-  {
-   "date": "2026-12-03",
    "lat": 35.68,
    "lon": 139.75,
    "region": "ecs",
    "source": "Reuters",
    "title": "Japan's Kihara rejects China's claim that Japanese provocations prompted bomber patrols",
    "url": "https://bworldonline.com/world/2026/12/03/798567/japan-says-it-will-stay-alert-after-china-cites-provocations-for-air-patrols/"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 24.3,
+   "lon": 119.7,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
   },
   {
    "date": "2026-12-03",
@@ -501,12 +708,21 @@
    "title": "Satellite imagery: new construction at Yongbyon nuclear complex (NK Pro)"
   },
   {
-   "date": "2026-12-02",
-   "lat": 39.92,
-   "lon": 116.38,
+   "date": "2026-12-03",
+   "lat": 37.53,
+   "lon": 126.92,
    "region": "korea",
-   "source": "SBS News",
-   "title": "Kim Jong Un meets Xi Jinping for a second day in Beijing"
+   "source": "NK News",
+   "title": "Seoul passes record $55B defence budget"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 35.66,
+   "lon": 139.73,
+   "region": "ecs",
+   "source": "VOA",
+   "title": "Protesters march on Chinese embassy in Tokyo after station killing; Global Times blames 'certain forces'",
+   "url": "https://www.voanews.com/a/fatal-tokyo-platform-attack-further-strains-japan-china-relations-20261204/8231300.html"
   },
   {
    "date": "2026-12-02",
@@ -515,6 +731,14 @@
    "region": "ecs",
    "source": "Reuters",
    "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 39.92,
+   "lon": 116.38,
+   "region": "korea",
+   "source": "SBS News",
+   "title": "Kim Jong Un meets Xi Jinping for a second day in Beijing"
   },
   {
    "date": "2026-12-01",
@@ -547,14 +771,6 @@
    "region": "scs",
    "source": "Asia Daily",
    "title": "PLA announces air and sea combat-readiness patrols at Scarborough Shoal"
-  },
-  {
-   "date": "2026-11-28",
-   "lat": 19.1,
-   "lon": 120.1,
-   "region": "scs",
-   "source": "Asia Daily",
-   "title": "Chinese research ship Tan Suo Er Hao found in Philippine EEZ off Ilocos Norte"
   }
  ],
  "mapdata": {
@@ -675,8 +891,8 @@
     "url": "https://amti.csis.org/"
    },
    {
-    "name": "GMA News (via KioskNews)",
-    "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+    "name": "Philippine News Agency",
+    "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
    },
    {
     "name": "Taipei Times / Reuters",
@@ -689,12 +905,12 @@
   ],
   "standoffs": [
    {
-    "date": "2026-12-03",
-    "label": "PCG cutter shadows CCG ship and survey vessel (PCG, 3 Dec)",
-    "lat": 19.7,
-    "lon": 119.4,
-    "source": "GMA News",
-    "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+    "date": "2026-12-04",
+    "label": "PCG cutter challenges 3 Chinese ships off Luzon (PCG, 4 Dec)",
+    "lat": 19.6,
+    "lon": 119.5,
+    "source": "Philippine News Agency",
+    "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
    },
    {
     "date": "2026-12-02",
@@ -713,7 +929,7 @@
     "url": "https://asiadaily.org/news/21702"
    }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-05"
  },
  "stats": {
   "dates": {
@@ -1240,6 +1456,13 @@
      "date": "2026-12-04",
      "official": 1,
      "ships": 7
+    },
+    {
+     "aircraft": 23,
+     "crossed": 18,
+     "date": "2026-12-05",
+     "official": 1,
+     "ships": 9
     }
    ],
    "note": "Bulletin date; each count covers the 24 hours to 6 a.m. (UTC+8). 'crossed' = sorties that crossed the median line or entered the ADIZ.",
@@ -1247,9 +1470,13 @@
     {
      "name": "Taiwan MND (Air Force Command)",
      "url": "https://air.mnd.gov.tw/EN/News/News_List.aspx?CID=214"
+    },
+    {
+     "name": "Taiwan MND daily post (via Defcon Level)",
+     "url": "https://www.defconlevel.com/alert/2026-12-05-23-sorties-of-pla-aircraft-9-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
     }
    ],
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
   },
   "ships": {
    "months": [
