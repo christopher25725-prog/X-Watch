@@ -1,6 +1,263 @@
 {
- "syncedAt": "2026-12-05T19:09:14Z",
+ "syncedAt": "2026-12-06T06:08:54Z",
  "briefings": [
+  {
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T06:46:42+01:00",
+   "lede": "Russia's overnight attack into Dec 5 used 25 cruise missiles, ballistic missiles including Zircons and 123 drones, Ukraine's Air Force said; Prime Minister Koretskyi called the Kaniv hydroelectric plant a main target. Ukrainian officials reported at least 12 people killed over the night and Saturday, Reuters said. Russia's Defence Ministry claimed 332 Ukrainian drones downed over nine regions including Moscow, and the IAEA brokered a local ceasefire to repair power lines to the Zaporizhzhia nuclear plant.",
+   "sections": [
+    {
+     "headline": "Ballistic missiles hit Kaniv hydroelectric plant and Kyiv",
+     "points": [
+      "Ukraine's Air Force said the attack from 18:30 on Dec 4 involved 25 Kh-101 cruise missiles, all downed, an unstated number of Iskander-M, S-400 and Zircon ballistic missiles, and 123 drones, of which 92 were downed; hits were recorded at 36 locations.",
+      "Prime Minister Koretskyi said the Kaniv hydroelectric plant in Cherkasy Oblast was one of the main targets; traffic across the dam was halted and no casualties were reported there.",
+      "Zelensky said four people were killed in Kyiv and Kaniv overnight and asked partners for more Patriot interceptors against ballistic missiles.",
+      "Reuters, citing Ukrainian officials, reported at least 12 killed overnight and on Saturday, including four in an afternoon strike on Zaporizhzhia and two from a glide bomb in nearby Balabyne.",
+      "Koretskyi said oil, gas and energy facilities were attacked in six oblasts; Ukrenergo introduced emergency cuts in Kharkiv Oblast on Dec 5."
+     ],
+     "region": "rear",
+     "sources": [
+      {
+       "name": "Reuters via GV Wire",
+       "url": "https://gvwire.com/2026/12/05/twelve-killed-by-russian-attacks-on-ukraine-key-dam-targeted/"
+      },
+      {
+       "name": "Interfax-Ukraine (Air Force)",
+       "url": "https://en.interfax.com.ua/news/general/1247594.html"
+      },
+      {
+       "name": "Ukrinform (Koretskyi)",
+       "url": "https://www.ukrinform.net/rubric-ato/4192040-russian-attacks-hit-13-regions-of-ukraine-overnight-pm-koretsky.html"
+      },
+      {
+       "name": "Ukrinform (Zelensky)",
+       "url": "https://www.ukrinform.net/rubric-ato/4191981-zelensky-four-killed-in-russian-attacks-on-kyiv-kaniv.html"
+      }
+     ]
+    },
+    {
+     "headline": "Russia reports drone waves on Moscow; Tver chemical plant reportedly hit",
+     "points": [
+      "Russia's Defence Ministry claimed it downed 332 Ukrainian drones between 08:00 and 20:00 Moscow time on Dec 5 over nine regions, including Moscow Oblast.",
+      "Moscow Mayor Sobyanin reported several waves of drones heading for the city; flights were restricted at Sheremetyevo, Vnukovo and Domodedovo.",
+      "Overnight into Dec 6, monitoring channels reported at least 10 explosions near the sanctioned Redkino experimental chemical plant in Tver Oblast, Kyiv Independent reported; no official confirmation yet.",
+      "Ukraine's General Staff confirmed its earlier strike on the Sverdlov explosives plant in Dzerzhinsk and an ammunition depot."
+     ],
+     "region": "russia",
+     "sources": [
+      {
+       "name": "UA.News",
+       "url": "https://ua.news/en/war-vs-rf/ukrayina-atakuvala-moskvu-ta-shche-deviat-regioniv-rosiyi-sotniami-droniv"
+      },
+      {
+       "name": "TASS (claim)",
+       "url": "https://tass.com/defense/2230183"
+      },
+      {
+       "name": "Kyiv Independent (Redkino)",
+       "url": "https://kyivindependent.com/ukrainian-missiles-drones-target-russian-chemical-plant-in-tver-oblast/"
+      },
+      {
+       "name": "Kyiv Independent (Sverdlov)",
+       "url": "https://kyivindependent.com/ukraine-strikes-key-russian-explosives-factory-ammunition-depot-general-staff-confirms-2/"
+      }
+     ]
+    },
+    {
+     "headline": "Still no date for talks; Lavrov to represent Russia at G20",
+     "points": [
+      "After the Dec 4 coordination meeting with US envoys Witkoff and Kushner, the EU, NATO and Ukraine called on Russia to agree a date for the next round without delay.",
+      "Kushner said the talks covered post-war security arrangements, security guarantees and an economic plan.",
+      "Trump said Putin will not attend the G20 summit in Miami on Dec 14–15; the Kremlin confirmed Foreign Minister Lavrov will go.",
+      "Ukraine's embassy in Washington said Kyiv had not received an invitation to the G20."
+     ],
+     "region": "talks",
+     "sources": [
+      {
+       "name": "Kyiv Independent (meeting)",
+       "url": "https://kyivindependent.com/officials-from-europe-ukraine-us-meet-to-align-positions-ahead-of-peace-talks-with-russia/"
+      },
+      {
+       "name": "Kyiv Independent (G20)",
+       "url": "https://kyivindependent.com/ukraine-yet-to-receive-g20-invitation-as-putin-opts-to-send-lavrov-to-miami/"
+      }
+     ]
+    },
+    {
+     "headline": "Kostiantynivka remains the most attacked sector",
+     "points": [
+      "Ukraine's General Staff reported 192 clashes on Dec 4, including 19 at Kostiantynivka, 11 near Pokrovsk, 8 toward Lyman and 6 toward Sloviansk, with 220 guided bombs dropped.",
+      "On Dec 5 it reported 109 clashes, again led by Kostiantynivka with 12 assaults, and 6 near Pokrovsk.",
+      "Officials reported one person killed and two injured in Sloviansk, and two women killed by a drone in Merefa, Kharkiv Oblast.",
+      "No new ISW assessment was available at publication; there was no confirmed change in front-line control."
+     ],
+     "region": "east",
+     "sources": [
+      {
+       "name": "LB.ua (General Staff, Dec 4)",
+       "url": "https://en.lb.ua/news/2026/12/05/52934_general_staff_192_clashes.html"
+      },
+      {
+       "name": "LB.ua (General Staff, Dec 5)",
+       "url": "https://en.lb.ua/news/2026/12/05/53062_frontline_sees_109_clashes.html"
+      },
+      {
+       "name": "Kyiv Independent (casualties)",
+       "url": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+      }
+     ]
+    },
+    {
+     "headline": "IAEA brokers local ceasefire at Zaporizhzhia nuclear plant",
+     "points": [
+      "The IAEA said a localized ceasefire took effect on Dec 5 to restore off-site power to the Zaporizhzhia plant, which has relied on diesel generators since Nov 25.",
+      "Regional governor Semikin said an afternoon strike on Zaporizhzhia killed four; a glide bomb killed two in nearby Balabyne, Reuters reported.",
+      "The General Staff reported 10 Russian attacks near Huliaipole on Dec 4 and 6 on Dec 5, with one at Orikhiv.",
+      "Pro-Ukrainian group Atesh claimed saboteurs cut power to a Russian coastal defence brigade base at Perevalne in Crimea; unverified."
+     ],
+     "region": "south",
+     "sources": [
+      {
+       "name": "Kyiv Independent (ZNPP)",
+       "url": "https://kyivindependent.com/localized-ceasefire-in-effect-for-crucial-zaporizhzhia-nuclear-power-plant-repairs/"
+      },
+      {
+       "name": "Reuters via GV Wire",
+       "url": "https://gvwire.com/2026/12/05/twelve-killed-by-russian-attacks-on-ukraine-key-dam-targeted/"
+      },
+      {
+       "name": "LB.ua (General Staff)",
+       "url": "https://en.lb.ua/news/2026/12/05/53062_frontline_sees_109_clashes.html"
+      },
+      {
+       "name": "PiQ (Atesh claim)",
+       "url": "https://piqmarkets.com/story/atesh-claims-partisans-cut-power-to-russian-base-in-crimea"
+      }
+     ]
+    },
+    {
+     "headline": "Russian drones stray into Moldova; UK backs NATO intercepts",
+     "points": [
+      "Moldova's Defence Ministry said seven drones entered its airspace during the Russian attack; five crashed in villages, with no casualties.",
+      "President Sandu condemned the incursion and said Moldova still lacks counter-drone capabilities.",
+      "UK Defence Secretary Wes Streeting backed letting NATO states shoot down Russian missiles over Ukraine that threaten their airspace, The i Paper reported.",
+      "France said it will halve tourist visas for Russians in 2027."
+     ],
+     "region": "nato",
+     "sources": [
+      {
+       "name": "Bytes Europe (Moldova)",
+       "url": "https://www.byteseu.com/2570740/"
+      },
+      {
+       "name": "Kyiv Independent (Streeting)",
+       "url": "https://kyivindependent.com/uk-defense-secretary-backs-nato-intercepting-russian-missiles-over-ukraine-media-reports/"
+      },
+      {
+       "name": "Kyiv Independent (France)",
+       "url": "https://kyivindependent.com/france-to-halve-number-of-tourist-visas-for-russians-in-2027-foreign-minister-says/"
+      }
+     ]
+    },
+    {
+     "headline": "Low-intensity fighting along the northern border",
+     "points": [
+      "The General Staff reported 5 Russian assaults in the northern Slobozhansky and Kursk areas on Dec 4 and 3 on Dec 5.",
+      "Russian shelling hit border settlements in Sumy Oblast and Lohy in Chernihiv Oblast.",
+      "Officials reported one killed and three injured in Sumy Oblast and one seriously injured in Chernihiv Oblast over the past day."
+     ],
+     "region": "north",
+     "sources": [
+      {
+       "name": "LB.ua (General Staff)",
+       "url": "https://en.lb.ua/news/2026/12/05/52934_general_staff_192_clashes.html"
+      },
+      {
+       "name": "Kyiv Independent (casualties)",
+       "url": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "192 then 109 clashes; Kostiantynivka busiest (General Staff)",
+     "region": "east"
+    },
+    {
+     "level": "tense",
+     "line": "4 killed in Zaporizhzhia; IAEA local ceasefire at ZNPP",
+     "region": "south"
+    },
+    {
+     "level": "tense",
+     "line": "Few assaults; shelling of Sumy and Chernihiv border areas",
+     "region": "north"
+    },
+    {
+     "level": "escalating",
+     "line": "Kaniv dam and Kyiv hit by ballistic missiles; 12 killed",
+     "region": "rear"
+    },
+    {
+     "level": "tense",
+     "line": "Drone waves on Moscow; Tver chemical plant reportedly hit",
+     "region": "russia"
+    },
+    {
+     "level": "tense",
+     "line": "No date for talks; Lavrov to attend G20 in Miami",
+     "region": "talks"
+    },
+    {
+     "level": "tense",
+     "line": "Seven Russian drones enter Moldova; Sandu condemns",
+     "region": "nato"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-04",
+     "region": "rear",
+     "text": "Strike on Kremenchuk kills 2, injures 16 including 4 children"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "rear",
+     "text": "Ballistic missiles hit Kaniv hydroelectric plant; dam traffic halted"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "south",
+     "text": "IAEA-brokered local ceasefire at Zaporizhzhia NPP for power repairs"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "russia",
+     "text": "Russia claims 332 Ukrainian drones downed; Moscow airports restricted"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "nato",
+     "text": "Seven Russian drones enter Moldovan airspace, Moldova's MoD says"
+    },
+    {
+     "date": "2026-12-06",
+     "region": "russia",
+     "text": "Explosions reported at Redkino chemical plant in Tver Oblast"
+    }
+   ],
+   "title": "Russian ballistic missiles hit Kaniv dam and Kyiv; at least 12 killed across Ukraine",
+   "type": "daily",
+   "watch": [
+    "Air Force totals for the night of Dec 5–6 and damage assessment at Kaniv",
+    "Whether off-site power is restored to the Zaporizhzhia plant during the ceasefire",
+    "Any Kremlin reply on a date for talks before the Dec 14–15 G20",
+    "ISW's next assessment on Kostiantynivka and Kupiansk"
+   ],
+   "id": "daily-2026-12-06"
+  },
   {
    "date": "2026-12-05",
    "generatedAt": "2026-12-05T06:55:00+01:00",
@@ -252,240 +509,6 @@
     "Further Ukrainian gains reported in the Oleksandrivka direction"
    ],
    "id": "daily-2026-12-05"
-  },
-  {
-   "date": "2026-12-04",
-   "generatedAt": "2026-12-04T06:43:31+01:00",
-   "lede": "Overnight into Dec 4, explosions were reported at an explosives plant and an arsenal in Nizhny Novgorod Oblast and at the Crimea supply port of Temryuk; Russia's Defence Ministry claimed it downed more than 900 Ukrainian drones. This follows three days of daytime Russian strikes on Kyiv that the UN called some of the most intense since 2022. On the ground, Ukraine's General Staff reported 110 clashes on Dec 3, with no settlements reported changing hands.",
-   "sections": [
-    {
-     "headline": "Overnight drone wave hits Nizhny Novgorod Oblast and Temryuk port",
-     "points": [
-      "Russian opposition outlet Astra reported explosions in Dzerzhinsk, Kstovo and Yuganets overnight into Dec 4, including near a Defence Ministry arsenal in Yuganets and at the state Sverdlov explosives plant in Dzerzhinsk.",
-      "Explosions were also reported at the port of Temryuk in Krasnodar Krai; Astra said a cargo ship there appeared damaged. The port has become more important for supplying Crimea since the Kerch bridge was damaged in November.",
-      "Russia's Defence Ministry claimed it shot down more than 900 Ukrainian drones overnight. Damage and casualties could not be independently verified.",
-      "On Dec 3, Ukraine's General Staff said it struck the Taneco refinery in Nizhnekamsk, Tatarstan."
-     ],
-     "region": "russia",
-     "sources": [
-      {
-       "name": "Kyiv Independent (Nizhny Novgorod)",
-       "url": "https://kyivindependent.com/fires-explosions-reported-in-russias-nizhny-novgorod-oblast-amid-drone-attack/"
-      },
-      {
-       "name": "Kyiv Independent (Temryuk)",
-       "url": "https://kyivindependent.com/explosions-reported-at-temryuk-port-amid-ukrainian-drone-attack/"
-      },
-      {
-       "name": "Arab News / AFP",
-       "url": "https://www.arabnews.com/world/russia-attacks-kyiv-as-diplomatic-hostilities-intensify-3015161"
-      },
-      {
-       "name": "Kyiv Independent (Tatarstan)",
-       "url": "https://kyivindependent.com/ukraine-strikes-major-russian-oil-refinery-in-tatarstan-general-staff-says/"
-      }
-     ]
-    },
-    {
-     "headline": "Third day of daytime strikes on Kyiv",
-     "points": [
-      "On Dec 3, drones struck a shopping centre in Kyiv's Obolon district; AFP reported at least eight killed across Ukraine that day, four of them at the mall, and Mayor Klitschko said at least 36 were wounded in the city.",
-      "Kyiv Independent counted at least six dead and more than 50 injured in Kyiv and the surrounding oblast.",
-      "A UN spokesperson called the raids some of the most intense on Kyiv since 2022. On Dec 2, local authorities reported 33 killed across Ukraine."
-     ],
-     "region": "rear",
-     "sources": [
-      {
-       "name": "Arab News / AFP",
-       "url": "https://www.arabnews.com/world/russia-attacks-kyiv-as-diplomatic-hostilities-intensify-3015161"
-      },
-      {
-       "name": "Kyiv Independent",
-       "url": "https://kyivindependent.com/ukraine-war-latest-russia-bombards-kyiv-oblast-with-drones-on-third-day-of-terror-kills-6-people-and-injures-over-50/"
-      },
-      {
-       "name": "Kyiv Independent",
-       "url": "https://kyivindependent.com/russian-attacks-kill-33-injure-124-across-ukraine-over-past-day-after-massive-daytime-attack-hits-kyiv/"
-      }
-     ]
-    },
-    {
-     "headline": "Kostiantynivka and Pokrovsk see most attacks, no confirmed change",
-     "points": [
-      "Ukraine's General Staff reported 110 clashes on Dec 3, along with 170 guided bombs and more than 5,000 kamikaze drones used by Russia.",
-      "The General Staff logged 13 clashes around Kostiantynivka, in the town and at Dovha Balka, and 10 attacks in the Pokrovsk direction near Bilytske and Novyi Donbas.",
-      "It reported 5 clashes toward Lyman, 3 near Yampil in the Sloviansk direction and one toward Kivsharivka near Kupiansk. No settlements were reported captured or retaken."
-     ],
-     "region": "east",
-     "sources": [
-      {
-       "name": "UA.News (General Staff)",
-       "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
-      },
-      {
-       "name": "LB.ua (General Staff)",
-       "url": "https://en.lb.ua/news/2026/12/03/52720_general_staff_110_clashes.html"
-      }
-     ]
-    },
-    {
-     "headline": "Ukraine claims progress in the Oleksandrivka direction",
-     "points": [
-      "In his Dec 3 evening address, Zelensky said Ukraine's Air Assault Forces had completed the second phase of an offensive in the Oleksandrivka sector. This is a Ukrainian claim.",
-      "The General Staff reported only two Russian attacks near Huliaipole, toward Rybne, and no offensive action at Orikhiv or on the Dnipro (Kherson) front.",
-      "On Dec 2, ISW reported geolocated Ukrainian gains west of Komyshuvakha."
-     ],
-     "region": "south",
-     "sources": [
-      {
-       "name": "UA.News",
-       "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
-      },
-      {
-       "name": "ISW, Dec 2",
-       "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-2-2026"
-      }
-     ]
-    },
-    {
-     "headline": "Rubio doubts Moscow's seriousness; fake-transcript row",
-     "points": [
-      "The Wall Street Journal reported that Secretary of State Marco Rubio questioned whether Russia is serious about peace talks.",
-      "Russia's Foreign Ministry summoned the British and French ambassadors over an alleged transcript of a Macron–Burnham conversation; London and Paris say it is forged. Lavrov said he believed it was authentic but offered no evidence.",
-      "Earlier this week, 38 US House members asked Trump to remove envoy Steve Witkoff from the talks. The Kremlin has not answered Kyiv's offer of a ceasefire along the current line."
-     ],
-     "region": "talks",
-     "sources": [
-      {
-       "name": "Kyiv Independent (Rubio)",
-       "url": "https://kyivindependent.com/marco-rubio-casts-doubt-on-russian-seriousness-in-peace-talks-wsj-reports/"
-      },
-      {
-       "name": "Arab News / AFP",
-       "url": "https://www.arabnews.com/world/russia-attacks-kyiv-as-diplomatic-hostilities-intensify-3015161"
-      },
-      {
-       "name": "Kyiv Independent (Witkoff)",
-       "url": "https://kyivindependent.com/38-us-lawmakers-tell-trump-to-remove-steve-witkoff-from-ukraine-peace-talks/"
-      }
-     ]
-    },
-    {
-     "headline": "Kremlin warns Poland; Berlin summons Russia's ambassador",
-     "points": [
-      "Kremlin spokesman Dmitry Peskov said Russia would take symmetrical actions if Poland shoots down Russian missiles over Ukraine; Rubio had said a targeted country has the right to do so.",
-      "A Nov 30 letter from Poland's chief of General Staff, reported by Reuters, called NATO's air defences inadequate.",
-      "Germany summoned Russia's ambassador over damage to its Kyiv embassy. Moldova said 16 countries backed its demand for Russian troops to leave Transnistria in a regional defence declaration."
-     ],
-     "region": "nato",
-     "sources": [
-      {
-       "name": "Kyiv Independent (Peskov)",
-       "url": "https://kyivindependent.com/kremlin-threatens-symmetrical-actions-if-poland-shoots-down-russian-missiles-over-ukraine/"
-      },
-      {
-       "name": "Kyiv Independent (Kukula)",
-       "url": "https://kyivindependent.com/polish-military-chief-urges-nato-allies-to-bolster-air-defenses-amid-russian-incursions/"
-      },
-      {
-       "name": "Kyiv Independent (Moldova)",
-       "url": "https://kyivindependent.com/moldovas-call-for-russian-troop-withdrawal-from-transnistria-included-in-regional-defense-declaration/"
-      }
-     ]
-    },
-    {
-     "headline": "Border sectors quiet",
-     "points": [
-      "Ukraine's General Staff reported one Russian attack in the northern Slobozhansky and Kursk border area, plus 86 shelling attacks.",
-      "Two attacks were logged in southern Slobozhansky, near Anyshchyne and toward Mala Vovcha; no change in positions was reported."
-     ],
-     "region": "north",
-     "sources": [
-      {
-       "name": "UA.News (General Staff)",
-       "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "tense",
-     "line": "110 clashes; Kostiantynivka and Pokrovsk busiest, no gains",
-     "region": "east"
-    },
-    {
-     "level": "tense",
-     "line": "Zelensky claims phase two of Oleksandrivka push is done",
-     "region": "south"
-    },
-    {
-     "level": "stable",
-     "line": "One attack in Kursk border area, heavy shelling",
-     "region": "north"
-    },
-    {
-     "level": "escalating",
-     "line": "Three days of daytime raids on Kyiv; UN alarmed",
-     "region": "rear"
-    },
-    {
-     "level": "escalating",
-     "line": "Explosives plant, arsenal and Temryuk port reportedly hit",
-     "region": "russia"
-    },
-    {
-     "level": "tense",
-     "line": "Rubio doubts Moscow is serious; fake-transcript row",
-     "region": "talks"
-    },
-    {
-     "level": "tense",
-     "line": "Kremlin warns Poland over shooting down missiles",
-     "region": "nato"
-    }
-   ],
-   "timeline": [
-    {
-     "date": "2026-12-02",
-     "region": "rear",
-     "text": "10 killed in Kyiv; German embassy damaged"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "rear",
-     "text": "Kyiv shopping centre hit; at least 4 killed there"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "russia",
-     "text": "General Staff says it hit Taneco refinery in Tatarstan"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "nato",
-     "text": "Peskov threatens symmetrical response if Poland downs missiles"
-    },
-    {
-     "date": "2026-12-04",
-     "region": "russia",
-     "text": "Explosions at Dzerzhinsk explosives plant and Yuganets arsenal"
-    },
-    {
-     "date": "2026-12-04",
-     "region": "russia",
-     "text": "Temryuk port hit; Russia claims 900+ drones downed"
-    }
-   ],
-   "title": "Ukrainian drones hit Nizhny Novgorod and Temryuk after three days of raids on Kyiv",
-   "type": "daily",
-   "watch": [
-    "Whether Russia retaliates for the overnight strikes with another raid on Kyiv",
-    "Confirmation of damage at Dzerzhinsk, Yuganets and Temryuk",
-    "Whether Poland or NATO change their stance on intercepting missiles over Ukraine",
-    "Any Kremlin reply to the ceasefire offer amid Rubio's doubts"
-   ],
-   "id": "daily-2026-12-04"
   },
   {
    "date": "2026-11-30",
@@ -751,6 +774,78 @@
  ],
  "events": [
   {
+   "date": "2026-12-06",
+   "lat": 56.65,
+   "lon": 36.3,
+   "region": "russia",
+   "source": "Kyiv Independent",
+   "title": "Explosions reported at Redkino chemical plant, Tver Oblast (monitoring channels)",
+   "url": "https://kyivindependent.com/ukrainian-missiles-drones-target-russian-chemical-plant-in-tver-oblast/"
+  },
+  {
+   "date": "2026-12-06",
+   "lat": 44.84,
+   "lon": 34.32,
+   "region": "south",
+   "source": "PiQ (Atesh claim)",
+   "title": "Atesh claims sabotage cut power to Russian brigade base at Perevalne, Crimea",
+   "url": "https://piqmarkets.com/story/atesh-claims-partisans-cut-power-to-russian-base-in-crimea"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 47.73,
+   "lon": 35.21,
+   "region": "south",
+   "source": "Reuters via GV Wire",
+   "title": "Glide bomb kills 2 in Balabyne near Zaporizhzhia, Ukrainian officials say",
+   "url": "https://gvwire.com/2026/12/05/twelve-killed-by-russian-attacks-on-ukraine-key-dam-targeted/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 48.53,
+   "lon": 37.71,
+   "region": "east",
+   "source": "LB.ua",
+   "title": "Kostiantynivka sector sees 12 Russian assaults, most on the front (General Staff)",
+   "url": "https://en.lb.ua/news/2026/12/05/53062_frontline_sees_109_clashes.html"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 55.75,
+   "lon": 37.62,
+   "region": "russia",
+   "source": "UA.News",
+   "title": "Drone waves toward Moscow, airports restricted; Russia claims 332 drones downed",
+   "url": "https://ua.news/en/war-vs-rf/ukrayina-atakuvala-moskvu-ta-shche-deviat-regioniv-rosiyi-sotniami-droniv"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 48.85,
+   "lon": 37.6,
+   "region": "east",
+   "source": "Kyiv Independent",
+   "title": "Sloviansk: 1 killed, 2 injured in Russian attack (Donetsk officials)",
+   "url": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 47.84,
+   "lon": 35.14,
+   "region": "rear",
+   "source": "Reuters via GV Wire",
+   "title": "Afternoon strike on Zaporizhzhia kills 4, governor Semikin says",
+   "url": "https://gvwire.com/2026/12/05/twelve-killed-by-russian-attacks-on-ukraine-key-dam-targeted/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 49.82,
+   "lon": 36.05,
+   "region": "east",
+   "source": "Kyiv Independent",
+   "title": "Drone kills two women in Merefa, Kharkiv Oblast (regional officials)",
+   "url": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+  },
+  {
    "date": "2026-12-05",
    "lat": 50.41,
    "lon": 30.66,
@@ -760,49 +855,31 @@
    "url": "https://www.ukrinform.net/rubric-ato/4191897-kyiv-attacked-with-missiles-five-injured.html"
   },
   {
-   "date": "2026-12-04",
-   "lat": 54.75,
-   "lon": 22.85,
+   "date": "2026-12-05",
+   "lat": 46.93,
+   "lon": 29.05,
    "region": "nato",
-   "source": "Kyiv Independent",
-   "title": "Lithuania suspends additional troop deployments along Kaliningrad border (Kyiv Independent)",
-   "url": "https://kyivindependent.com/lithuania-suspends-additional-troop-deployments-along-kaliningrad-border/"
+   "source": "Bytes Europe",
+   "title": "Seven drones enter Moldovan airspace, five crash; no casualties (Moldovan MoD)",
+   "url": "https://www.byteseu.com/2570740/"
   },
   {
-   "date": "2026-12-04",
-   "lat": 44.69,
-   "lon": 33.57,
-   "region": "south",
-   "source": "ISW",
-   "title": "Ukraine's Navy says it destroyed Tobol EW station in Crimea; blasts near Belbek and Kacha (ISW)",
-   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 47.96,
-   "lon": 36.3,
+   "date": "2026-12-05",
+   "lat": 47.51,
+   "lon": 34.59,
    "region": "south",
    "source": "Kyiv Independent",
-   "title": "Air Assault Forces say Operation Whale retook 37 settlements in Oleksandrivka direction (Ukrainian claim)",
-   "url": "https://kyivindependent.com/ukraines-air-assault-forces-commander-reveals-details-of-operation-whale-which-liberated-37-settlements/"
+   "title": "IAEA says local ceasefire in effect for power repairs at Zaporizhzhia NPP",
+   "url": "https://kyivindependent.com/localized-ceasefire-in-effect-for-crucial-zaporizhzhia-nuclear-power-plant-repairs/"
   },
   {
-   "date": "2026-12-04",
-   "lat": 51.8,
-   "lon": 33.95,
-   "region": "north",
-   "source": "ISW",
-   "title": "Russian advance NW of Sumy city, SW of Sopych, geolocated (ISW)",
-   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 48.53,
-   "lon": 37.71,
-   "region": "east",
-   "source": "UA.News",
-   "title": "19 Russian assaults near Kostiantynivka, most on the front (General Staff)",
-   "url": "https://ua.news/en/war-vs-rf/na-fronti-za-dobu-vidbulosia-178-boyiv-naigariachishe-bulo-na-kostiantinivskomu-napriamku-genshtab"
+   "date": "2026-12-05",
+   "lat": 49.75,
+   "lon": 31.47,
+   "region": "rear",
+   "source": "Ukrinform",
+   "title": "Ballistic missiles hit Kaniv hydroelectric plant; dam traffic halted (PM Koretskyi)",
+   "url": "https://www.ukrinform.net/rubric-ato/4192040-russian-attacks-hit-13-regions-of-ukraine-overnight-pm-koretsky.html"
   },
   {
    "date": "2026-12-04",
@@ -811,15 +888,6 @@
    "region": "east",
    "source": "ISW",
    "title": "Russia's MoD claims capture of Petrivske SW of Dobropillia; ISW sees no confirmed advance",
-   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 48.68,
-   "lon": 37.66,
-   "region": "east",
-   "source": "ISW",
-   "title": "Ukrainian advance SE of Kramatorsk near Fedorivka, geolocated (ISW)",
    "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
   },
   {
@@ -833,21 +901,84 @@
   },
   {
    "date": "2026-12-04",
+   "lat": 44.69,
+   "lon": 33.57,
+   "region": "south",
+   "source": "ISW",
+   "title": "Ukraine's Navy says it destroyed Tobol EW station in Crimea; blasts near Belbek and Kacha (ISW)",
+   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 48.53,
+   "lon": 37.71,
+   "region": "east",
+   "source": "UA.News",
+   "title": "19 Russian assaults near Kostiantynivka, most on the front (General Staff)",
+   "url": "https://ua.news/en/war-vs-rf/na-fronti-za-dobu-vidbulosia-178-boyiv-naigariachishe-bulo-na-kostiantinivskomu-napriamku-genshtab"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 56.24,
+   "lon": 43.46,
+   "region": "russia",
+   "source": "Kyiv Independent",
+   "title": "Explosions reported at Sverdlov explosives plant in Dzerzhinsk (Astra via Kyiv Independent)",
+   "url": "https://kyivindependent.com/fires-explosions-reported-in-russias-nizhny-novgorod-oblast-amid-drone-attack/"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 48.68,
+   "lon": 37.66,
+   "region": "east",
+   "source": "ISW",
+   "title": "Ukrainian advance SE of Kramatorsk near Fedorivka, geolocated (ISW)",
+   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 47.96,
+   "lon": 36.3,
+   "region": "south",
+   "source": "Kyiv Independent",
+   "title": "Air Assault Forces say Operation Whale retook 37 settlements in Oleksandrivka direction (Ukrainian claim)",
+   "url": "https://kyivindependent.com/ukraines-air-assault-forces-commander-reveals-details-of-operation-whale-which-liberated-37-settlements/"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 54.75,
+   "lon": 22.85,
+   "region": "nato",
+   "source": "Kyiv Independent",
+   "title": "Lithuania suspends additional troop deployments along Kaliningrad border (Kyiv Independent)",
+   "url": "https://kyivindependent.com/lithuania-suspends-additional-troop-deployments-along-kaliningrad-border/"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 51.8,
+   "lon": 33.95,
+   "region": "north",
+   "source": "ISW",
+   "title": "Russian advance NW of Sumy city, SW of Sopych, geolocated (ISW)",
+   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-4-2026"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 49.07,
+   "lon": 33.42,
+   "region": "rear",
+   "source": "Kyiv Independent",
+   "title": "Russian strike on Kremenchuk kills 2, injures 16 incl. 4 children (local officials)",
+   "url": "https://kyivindependent.com/russian-attacks-kill-8-injure-59-across-ukraine-over-the-past-day-as-ballistic-missiles-target-several-oblasts/"
+  },
+  {
+   "date": "2026-12-04",
    "lat": 50.455,
    "lon": 30.63,
    "region": "rear",
    "source": "Kyiv Post",
    "title": "Ballistic missiles hit homes in Kyiv's Dniprovskyi district; 2 killed, 12 injured (city authorities)",
    "url": "https://www.kyivpost.com/post/92114"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 45.28,
-   "lon": 37.38,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Explosions at Temryuk port; cargo ship appears damaged, Astra reports",
-   "url": "https://kyivindependent.com/explosions-reported-at-temryuk-port-amid-ukrainian-drone-attack/"
   },
   {
    "date": "2026-12-04",
@@ -860,44 +991,12 @@
   },
   {
    "date": "2026-12-04",
-   "lat": 56.24,
-   "lon": 43.46,
+   "lat": 45.28,
+   "lon": 37.38,
    "region": "russia",
    "source": "Kyiv Independent",
-   "title": "Explosions reported at Sverdlov explosives plant in Dzerzhinsk (Astra via Kyiv Independent)",
-   "url": "https://kyivindependent.com/fires-explosions-reported-in-russias-nizhny-novgorod-oblast-amid-drone-attack/"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 48.99,
-   "lon": 37.8,
-   "region": "east",
-   "source": "General Staff",
-   "title": "Russian attacks toward Lyman repelled"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 48.56,
-   "lon": 37.75,
-   "region": "east",
-   "source": "General Staff",
-   "title": "10 Russian attacks around Kostiantynivka in a day"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 55.64,
-   "lon": 51.82,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "General Staff says it hit the Taneco refinery, Nizhnekamsk"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 50.5,
-   "lon": 30.5,
-   "region": "rear",
-   "source": "Kyiv Independent",
-   "title": "Shopping centre hit in Kyiv's Obolon; at least 6 dead in Kyiv area"
+   "title": "Explosions at Temryuk port; cargo ship appears damaged, Astra reports",
+   "url": "https://kyivindependent.com/explosions-reported-at-temryuk-port-amid-ukrainian-drone-attack/"
   },
   {
    "date": "2026-12-03",
@@ -919,12 +1018,35 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 48.53,
-   "lon": 37.71,
+   "lat": 48.56,
+   "lon": 37.75,
    "region": "east",
-   "source": "Ukraine's General Staff via UA.News",
-   "title": "General Staff: 13 clashes in and around Kostiantynivka, incl. Dovha Balka",
-   "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
+   "source": "General Staff",
+   "title": "10 Russian attacks around Kostiantynivka in a day"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 48.99,
+   "lon": 37.8,
+   "region": "east",
+   "source": "General Staff",
+   "title": "Russian attacks toward Lyman repelled"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 50.5,
+   "lon": 30.5,
+   "region": "rear",
+   "source": "Kyiv Independent",
+   "title": "Shopping centre hit in Kyiv's Obolon; at least 6 dead in Kyiv area"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 55.64,
+   "lon": 51.82,
+   "region": "russia",
+   "source": "Kyiv Independent",
+   "title": "General Staff says it hit the Taneco refinery, Nizhnekamsk"
   },
   {
    "date": "2026-12-03",
@@ -933,6 +1055,15 @@
    "region": "east",
    "source": "Ukraine's General Staff via UA.News",
    "title": "General Staff: 10 Russian attacks in Pokrovsk direction near Bilytske and Novyi Donbas",
+   "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 48.53,
+   "lon": 37.71,
+   "region": "east",
+   "source": "Ukraine's General Staff via UA.News",
+   "title": "General Staff: 13 clashes in and around Kostiantynivka, incl. Dovha Balka",
    "url": "https://ua.news/en/war-vs-rf/genshtab-povidomiv-pro-110-boyiv-za-dobu-naigariachishe-bulo-na-pokrovskomu-napriamku"
   },
   {
@@ -945,19 +1076,11 @@
   },
   {
    "date": "2026-12-02",
-   "lat": 47.66,
-   "lon": 36.26,
-   "region": "south",
-   "source": "ISW",
-   "title": "Russian attacks repelled near Huliaipole; Ukrainian counterattacks"
-  },
-  {
-   "date": "2026-12-02",
-   "lat": 47.57,
-   "lon": 35.7,
-   "region": "south",
-   "source": "ISW",
-   "title": "Ukrainian counterattack west of Orikhiv"
+   "lat": 50.44,
+   "lon": 30.53,
+   "region": "rear",
+   "source": "Kyiv Independent",
+   "title": "10 killed in daytime drone raid; German embassy damaged"
   },
   {
    "date": "2026-12-02",
@@ -969,14 +1092,6 @@
   },
   {
    "date": "2026-12-02",
-   "lat": 47.11,
-   "lon": 39.42,
-   "region": "russia",
-   "source": "ISW",
-   "title": "Two cargo ships hit in the port of Azov"
-  },
-  {
-   "date": "2026-12-02",
    "lat": 52.59,
    "lon": 41.51,
    "region": "russia",
@@ -985,19 +1100,27 @@
   },
   {
    "date": "2026-12-02",
-   "lat": 50.44,
-   "lon": 30.53,
-   "region": "rear",
-   "source": "Kyiv Independent",
-   "title": "10 killed in daytime drone raid; German embassy damaged"
+   "lat": 47.57,
+   "lon": 35.7,
+   "region": "south",
+   "source": "ISW",
+   "title": "Ukrainian counterattack west of Orikhiv"
   },
   {
-   "date": "2026-12-01",
-   "lat": 59.98,
-   "lon": 31.03,
+   "date": "2026-12-02",
+   "lat": 47.11,
+   "lon": 39.42,
    "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Ukraine says it hit the Morozov missile-fuel plant, Leningrad Oblast"
+   "source": "ISW",
+   "title": "Two cargo ships hit in the port of Azov"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 47.66,
+   "lon": 36.26,
+   "region": "south",
+   "source": "ISW",
+   "title": "Russian attacks repelled near Huliaipole; Ukrainian counterattacks"
   },
   {
    "date": "2026-12-01",
@@ -1006,6 +1129,14 @@
    "region": "rear",
    "source": "ISW",
    "title": "Kh-101 cruise missile hits a Dnipro bridge in Cherkasy"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 59.98,
+   "lon": 31.03,
+   "region": "russia",
+   "source": "Kyiv Independent",
+   "title": "Ukraine says it hit the Morozov missile-fuel plant, Leningrad Oblast"
   },
   {
    "date": "2026-12-01",
@@ -1022,7 +1153,7 @@
     "lat": 48.53,
     "lon": 37.71,
     "name": "Kostiantynivka",
-    "note": "Contested; 19 assaults Dec 4 (General Staff)",
+    "note": "Contested; 12 assaults Dec 5 (General Staff)",
     "side": "contested"
    },
    {
@@ -1036,7 +1167,7 @@
     "lat": 48.85,
     "lon": 37.6,
     "name": "Sloviansk",
-    "note": "Ukrainian-held; glide-bomb strikes rising",
+    "note": "Ukrainian-held; 1 killed in strike Dec 5",
     "side": "ukraine"
    },
    {
@@ -1057,7 +1188,7 @@
     "lat": 47.57,
     "lon": 35.78,
     "name": "Orikhiv",
-    "note": "Ukrainian-held; no assaults Dec 4 (GS)",
+    "note": "Ukrainian-held; 1 assault Dec 5 (GS)",
     "side": "ukraine"
    }
   ],
@@ -1108,11 +1239,11 @@
     "url": "https://deepstatemap.live/en"
    },
    {
-    "name": "Ukraine's General Staff via UA.News, Dec 4",
-    "url": "https://ua.news/en/war-vs-rf/na-fronti-za-dobu-vidbulosia-178-boyiv-naigariachishe-bulo-na-kostiantinivskomu-napriamku-genshtab"
+    "name": "Ukraine's General Staff via LB.ua, Dec 5",
+    "url": "https://en.lb.ua/news/2026/12/05/53062_frontline_sees_109_clashes.html"
    }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "trackers": {
   "dates": {
@@ -1132,10 +1263,12 @@
      "url": "https://www.consilium.europa.eu/en/meetings/calendar/"
     },
     {
-     "date": "2026-12-15",
-     "label": "G20 summit in Florida",
-     "note": "Speculation over whether Putin attends",
-     "region": "talks"
+     "date": "2026-12-14",
+     "end": "2026-12-15",
+     "label": "G20 summit in Miami",
+     "note": "Lavrov to attend; Putin will not",
+     "region": "talks",
+     "url": "https://kyivindependent.com/ukraine-yet-to-receive-g20-invitation-as-putin-opts-to-send-lavrov-to-miami/"
     },
     {
      "date": "2026-12-17",
@@ -1156,47 +1289,51 @@
    ]
   },
   "grid": {
-   "date": "2026-12-05",
-   "headline": "Ukrenergo: round-the-clock hourly outages of 0.5–3 groups in most regions on 5 Dec, plus limits for industry. Shelling cut power in Dnipropetrovsk, Zaporizhzhia, Sumy and Kharkiv oblasts on 4 Dec.",
+   "date": "2026-12-06",
+   "headline": "Ukrenergo: round-the-clock hourly outages of 1–3 groups in most regions on 6 Dec, plus limits for industry. Emergency cuts were imposed in Kharkiv Oblast on 5 Dec after a strike.",
    "lastStrike": {
-    "date": "2026-12-04",
-    "source": "Kyiv Independent",
-    "text": "Overnight drone strike on energy sites in Kharkiv, Kyiv and Dnipropetrovsk oblasts. Energy Minister Shmyhal counted 40+ strikes on the energy sector in the first three days of winter.",
-    "url": "https://kyivindependent.com/at-least-11-killed-77-injured-in-russian-attacks-across-ukraine-over-past-day-as-moscow-ramps-up-strikes-on-ukrainian-energy-infrastructure/"
+    "date": "2026-12-05",
+    "source": "Ukrinform",
+    "text": "Overnight missile and drone attack hit the Kaniv hydroelectric plant and oil, gas and energy sites in six oblasts, PM Koretskyi said; outages followed in several regions.",
+    "url": "https://www.ukrinform.net/rubric-ato/4192040-russian-attacks-hit-13-regions-of-ukraine-overnight-pm-koretsky.html"
    },
    "regions": [
     {
-     "name": "Most oblasts",
+     "name": "Kharkiv Oblast",
+     "state": "emergency"
+    },
+    {
+     "name": "Most other oblasts",
      "state": "scheduled"
     }
    ],
    "sources": [
     {
      "name": "LB.ua",
-     "url": "https://en.lb.ua/news/2026/12/04/52890_planned_power_cuts_run_around.html"
+     "url": "https://en.lb.ua/news/2026/12/05/53048_planned_power_cuts_run_around.html"
     },
     {
      "name": "UNN",
-     "url": "https://unn.ua/en/news/up-to-3-groups-how-electricity-will-be-cut-off-on-saturday"
+     "url": "https://unn.ua/en/news/emergency-power-outages-were-introduced-in-one-of-the-regions-ukrenergo"
     },
     {
-     "name": "Kyiv Independent",
-     "url": "https://kyivindependent.com/at-least-11-killed-77-injured-in-russian-attacks-across-ukraine-over-past-day-as-moscow-ramps-up-strikes-on-ukrainian-energy-infrastructure/"
+     "name": "Ukrinform",
+     "url": "https://www.ukrinform.net/rubric-ato/4192040-russian-attacks-hit-13-regions-of-ukraine-overnight-pm-koretsky.html"
     }
    ],
-   "status": "scheduled"
+   "status": "emergency"
   },
   "ground": {
    "directions": [
     {
      "name": "Kostiantynivka",
-     "note": "Most assaults on the front (19 on Dec 4); ISW sees no new advance",
+     "note": "Most assaults on the front (19 on Dec 4, 12 on Dec 5); no confirmed change",
      "pace": "slow",
      "side": "russia"
     },
     {
      "name": "Pokrovsk / Dobropillia",
-     "note": "Russia claims Petrivske; ISW sees no confirmed change",
+     "note": "11 then 6 assaults (GS); Russian claim to Petrivske unconfirmed",
      "pace": "slow",
      "side": "none"
     },
@@ -1220,7 +1357,7 @@
     },
     {
      "name": "Oleksandrivka / Huliaipole",
-     "note": "Ukraine says Operation Whale retook 37 settlements in 2026",
+     "note": "10 then 6 Russian attacks near Huliaipole (GS); Ukraine reports gains in 2026",
      "pace": "slow",
      "side": "ukraine"
     },
@@ -1374,22 +1511,30 @@
      "date": "2026-12-04",
      "drones": 71,
      "dronesDown": 44,
-     "missiles": null,
-     "note": "71 drones overnight (44 downed), incl. 51 jet-powered; evening ballistic strike on Kyiv killed 2, missile count not reported.",
+     "missiles": 0,
+     "note": "71 drones overnight (44 downed), incl. 51 jet-powered. The evening ballistic attack on Kyiv is counted under 5 Dec."
+    },
+    {
+     "date": "2026-12-05",
+     "drones": 123,
+     "dronesDown": 92,
+     "missiles": 25,
+     "missilesDown": 25,
+     "note": "From 18:30 on 4 Dec: 25 Kh-101 (all downed) plus Iskander-M, S-400 and Zircon ballistic missiles, number not given; hits at 36 locations incl. Kaniv HPP.",
      "partial": true
     }
    ],
    "sources": [
     {
+     "name": "Interfax-Ukraine (Air Force, 5 Dec)",
+     "url": "https://en.interfax.com.ua/news/general/1247594.html"
+    },
+    {
      "name": "Ukrinform (Kyiv, 5 Dec)",
      "url": "https://www.ukrinform.net/rubric-ato/4191897-kyiv-attacked-with-missiles-five-injured.html"
     },
     {
-     "name": "Kyiv Independent (Air Force, 4 Dec)",
-     "url": "https://kyivindependent.com/at-least-11-killed-77-injured-in-russian-attacks-across-ukraine-over-past-day-as-moscow-ramps-up-strikes-on-ukrainian-energy-infrastructure/"
-    },
-    {
-     "name": "Ukrinform (Air Force)",
+     "name": "Ukrinform (Air Force, 4 Dec)",
      "url": "https://www.ukrinform.net/rubric-ato/4191581-air-defenses-intercept-44-of-71-russian-drones-launched-against-ukraine-overnight.html"
     }
    ]
@@ -1397,14 +1542,14 @@
   "talks": {
    "items": [
     {
-     "date": "2026-12-04",
-     "headline": "Allies 'fully aligned'; Russia urged to set a date.",
+     "date": "2026-12-05",
+     "headline": "No date yet; Lavrov, not Putin, to attend G20.",
      "key": "talks",
      "label": "Peace talks",
      "source": "Kyiv Independent",
      "status": "Stalled",
-     "text": "On 4 Dec the EU, NATO, E5 advisers, Ukraine and US envoys Witkoff and Kushner met virtually and said they were ready for talks, calling on Moscow to agree a date. No round since Abu Dhabi (10–11 Nov); UK and France accuse Russia of stalling.",
-     "url": "https://kyivindependent.com/officials-from-europe-ukraine-us-meet-to-align-positions-ahead-of-peace-talks-with-russia/"
+     "text": "After the 4 Dec meeting with US envoys, the EU, NATO and Ukraine urged Russia to agree a date for talks without delay. No round since Abu Dhabi (10–11 Nov). The Kremlin says Lavrov will attend the G20 in Miami on 14–15 Dec; Kyiv says it has no invitation.",
+     "url": "https://kyivindependent.com/ukraine-yet-to-receive-g20-invitation-as-putin-opts-to-send-lavrov-to-miami/"
     },
     {
      "date": "2026-11-23",
@@ -1428,6 +1573,6 @@
     }
    ]
   },
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  }
 }

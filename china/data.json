@@ -1,6 +1,193 @@
 {
- "syncedAt": "2026-12-05T19:09:14Z",
+ "syncedAt": "2026-12-06T06:08:54Z",
  "briefings": [
+  {
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T06:58:00+01:00",
+   "lede": "The Philippine Coast Guard said a China Coast Guard ship twice fired water cannon at BRP Teresa Magbanua on Dec 5 as it tried to approach a Chinese research vessel about 100 nautical miles off Ilocos Norte; China's coast guard said it took lawful measures against a ship that deliberately approached its survey. The US ambassador in Manila condemned the action on Dec 6. Taiwan's president said raising defence spending is a duty, not a provocation, after legislators froze part of the defence budget.",
+   "sections": [
+    {
+     "headline": "Water cannon used against Philippine cutter off Ilocos Norte",
+     "points": [
+      "The Philippine Coast Guard said China Coast Guard ship 4304 crossed the bow of BRP Teresa Magbanua as close as about 73 metres at roughly 17 knots on Dec 5, then fired its water cannon to keep it away from the research ship Tan Suo Er Hao.",
+      "According to the PCG, a second water cannon blast followed in the afternoon from about 30 metres, after at least 11 bow crossings; no crew were hurt, and the cutter stayed on station.",
+      "PCG spokesperson Jay Tarriela said the incident took place more than 100 nautical miles northwest of Ilocos Norte inside the Philippine EEZ, where the research ship has operated without permission since Nov 26; Manila's foreign ministry says it received no research request.",
+      "China's coast guard said the Philippine vessel deliberately approached a Chinese survey east of the Pratas Islands, and called its warnings, route control and water cannon necessary and lawful.",
+      "The US ambassador to the Philippines said on Dec 6 that Washington strongly condemns China's dangerous actions and urged an end to the unauthorized research."
+     ],
+     "region": "scs",
+     "sources": [
+      {
+       "name": "Philippine News Agency",
+       "url": "https://www.pna.gov.ph/article/us-condemns-chinas-water-cannon-attack-on-pcg-vessel-off-ilocos-norte"
+      },
+      {
+       "name": "Philstar",
+       "url": "https://www.philstar.com/headlines/2026/12/06/2574947/china-blasts-water-cannon-pcg-vessel-ilocos-norte"
+      },
+      {
+       "name": "Reuters (via SRN News)",
+       "url": "https://srnnews.com/china-says-it-used-water-cannon-against-philippine-vessel-in-south-china-sea/"
+      },
+      {
+       "name": "GMA News",
+       "url": "https://www.gmanetwork.com/news/topstories/nation/1011763/china-blasts-water-cannon-at-brp-teresa-magbanua-off-ilocos-norte/story/"
+      }
+     ]
+    },
+    {
+     "headline": "Lai says bigger defence budget is not provoking China",
+     "points": [
+      "President Lai Ching-te said on Dec 5 at a Human Rights Day ceremony in New Taipei that raising defence spending is a duty of all Taiwanese and not a provocation against Beijing, the Taipei Times reported.",
+      "His remarks came after the opposition-controlled legislature's defence committee froze NT$21.5 billion (about US$652 million) of the defence ministry's proposed budget and cut NT$76 million on Dec 3.",
+      "Taiwan's Defence Ministry had not published its Dec 6 bulletin on PLA activity at the time of writing; the last count, on Dec 5, was 23 sorties, 18 across the median line, and 9 navy ships."
+     ],
+     "region": "taiwan",
+     "sources": [
+      {
+       "name": "Taipei Times",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/06/2003868957"
+      },
+      {
+       "name": "Taiwan MND (Air Force Command)",
+       "url": "https://air.mnd.gov.tw/EN/News/News_List.aspx?CID=214"
+      }
+     ]
+    },
+    {
+     "headline": "Trump repeats he will meet Kim; Seoul sees North's nuclear sub near completion",
+     "points": [
+      "In a Fox News interview on Dec 4, Trump said he and Kim Jong Un will meet pretty soon and that he talks with Xi Jinping about North Korea, Yonhap reported; Pyongyang has not responded.",
+      "South Korea's Defense Intelligence Agency told a lawmaker on Dec 4 that the exterior of North Korea's 8,700-ton nuclear-powered submarine suggests it is in the final stages of construction.",
+      "The agency said North Korea's hypersonic glide vehicles are still in development and its two new destroyers remain in weapons testing and crew training.",
+      "It estimated North Korea has sent more than 16,000 troops to Russia since October 2024 and suffered over 6,100 casualties."
+     ],
+     "region": "korea",
+     "sources": [
+      {
+       "name": "Korea Times / Yonhap",
+       "url": "https://www.koreatimes.co.kr/world/20261205/trump-again-hints-at-possibility-of-meeting-n-korean-leader"
+      },
+      {
+       "name": "Korea Times / Yonhap",
+       "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korea-appears-to-be-nearing-exterior-completion-of-nuclear-powered-sub-lawmaker"
+      }
+     ]
+    },
+    {
+     "headline": "Nvidia delays filing over review of chip shipments in Taiwan",
+     "points": [
+      "Nvidia said late on Dec 4 it could not file a required securities report on time, citing a review of shipments of controlled products in Taiwan, the Washington Post reported.",
+      "A transcript of Jensen Huang's 11-hour closed-door interview with two House committees shows he said he did not recall or did not know more than 250 times, according to the committees' leaders.",
+      "Huang told lawmakers Nvidia has complied with export controls; China has repeatedly called US chip export controls an abuse aimed at blocking its technology.",
+      "Trump and Xi are due to meet at the G20 in Miami on Dec 14–15; the trade truce lapses on Jan 10."
+     ],
+     "region": "uschina",
+     "sources": [
+      {
+       "name": "Spokesman-Review / Washington Post",
+       "url": "https://www.spokesman.com/stories/2026/dec/05/what-the-nvidia-ceo-told-lawmakers-in-a-private-in/"
+      },
+      {
+       "name": "CBS News",
+       "url": "https://www.cbsnews.com/news/china-us-export-controls-chips-nvidia-huang-scandal/"
+      }
+     ]
+    },
+    {
+     "headline": "Former Japanese foreign minister urges Tokyo to reach out to Beijing",
+     "points": [
+      "Former Foreign Minister Takeshi Iwaya said on Dec 4 at a Kyodo News event that Japan bears responsibility for the slump in ties and must actively approach Beijing rather than merely keep the door open.",
+      "Relations have been frozen since Prime Minister Sanae Takaichi said in November 2025 that a Taiwan crisis could threaten Japan's survival; she has not withdrawn the remark.",
+      "No new Chinese military or coast guard incident near Japan was reported in the past day, after the PLA's Dec 2 bomber patrols that Beijing said answered Japanese provocations."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "Wisevoter (Kyodo event report)",
+       "url": "https://wisevoter.com/world/2026/12/05/iwaya-japan-caused-china-ties-strain"
+      },
+      {
+       "name": "Global Times",
+       "url": "https://www.globaltimes.cn/page/202612/1375492.shtml"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "No new MND count; Lai defends defence budget",
+     "region": "taiwan"
+    },
+    {
+     "level": "escalating",
+     "line": "CCG water cannon on PCG cutter off Ilocos Norte",
+     "region": "scs"
+    },
+    {
+     "level": "escalating",
+     "line": "No new incident; ties remain badly strained",
+     "region": "ecs"
+    },
+    {
+     "level": "tense",
+     "line": "Trump says Kim meeting 'pretty soon'; no reply",
+     "region": "korea"
+    },
+    {
+     "level": "tense",
+     "line": "Nvidia shipment review feeds chip-curb push",
+     "region": "uschina"
+    },
+    {
+     "level": "tense",
+     "line": "No new purge announced since Chen Jining",
+     "region": "china"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-03",
+     "region": "taiwan",
+     "text": "Legislative committee freezes NT$21.5bn of Taiwan's defence budget"
+    },
+    {
+     "date": "2026-12-04",
+     "region": "uschina",
+     "text": "Nvidia delays securities filing, citing review of controlled shipments in Taiwan"
+    },
+    {
+     "date": "2026-12-04",
+     "region": "korea",
+     "text": "Seoul's DIA: North Korean nuclear sub appears in final construction stage"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "scs",
+     "text": "PCG: CCG 4304 fires water cannon twice at BRP Teresa Magbanua off Ilocos Norte"
+    },
+    {
+     "date": "2026-12-05",
+     "region": "taiwan",
+     "text": "Lai: raising defence spending is a duty, not a provocation"
+    },
+    {
+     "date": "2026-12-06",
+     "region": "scs",
+     "text": "US ambassador in Manila condemns China's water cannon use"
+    }
+   ],
+   "title": "China Coast Guard fires water cannon at Philippine cutter shadowing survey ship off Luzon",
+   "type": "daily",
+   "watch": [
+    "Whether the PCG keeps shadowing the Chinese survey ship and the CCG uses force again",
+    "A formal Philippine diplomatic protest and Beijing's foreign ministry response",
+    "Taiwan MND's next PLA activity counts after the Dec 5 spike",
+    "Chip-control moves in Washington before the Trump–Xi G20 meeting"
+   ],
+   "id": "daily-2026-12-06"
+  },
   {
    "date": "2026-12-05",
    "generatedAt": "2026-12-05T06:50:45+01:00",
@@ -188,202 +375,6 @@
     "Trade and chip moves before the Trump–Xi G20 meeting"
    ],
    "id": "daily-2026-12-05"
-  },
-  {
-   "date": "2026-12-04",
-   "generatedAt": "2026-12-04T06:50:18+01:00",
-   "lede": "The Philippine Coast Guard said a China Coast Guard ship has joined a Chinese research vessel working without permission inside the Philippine EEZ off Ilocos Norte, and Manila sent its largest cutter to challenge them. Tokyo rejected Beijing's claim that Japanese provocations prompted this week's Chinese bomber patrols, and Taiwan reported 10 PLA aircraft crossing the median line. Kim Jong Un returned home from China as Washington and Beijing traded new economic measures.",
-   "sections": [
-    {
-     "headline": "Chinese coast guard ship joins survey vessel off Luzon; Manila sends a cutter",
-     "points": [
-      "The Philippine Coast Guard said on Dec 3 that China Coast Guard ship 4304 had joined the research vessel Tan Suo Er Hao about 105 nautical miles northwest of Burgos, Ilocos Norte, inside the Philippine EEZ.",
-      "The PCG said it sent its largest cutter, BRP Teresa Magbanua, to challenge both ships; spokesperson Jay Tarriela said the coast-guard escort shows the survey is state-backed.",
-      "Manila says the research ship has operated there without permission since Nov 26 and that the foreign ministry received no request for marine research. China has not publicly responded.",
-      "The Philippine military said it tracked about 66 Chinese navy and coast guard ships at four key features in November, down from 80 in October, with the most (22) at Scarborough Shoal.",
-      "The PLA Southern Theater Command announced combat-readiness patrols around Scarborough Shoal on Nov 29."
-     ],
-     "region": "scs",
-     "sources": [
-      {
-       "name": "GMA News (via KioskNews)",
-       "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
-      },
-      {
-       "name": "SunStar / PNA",
-       "url": "https://www.sunstar.com.ph/manila/66-ships-detected-in-4-key-wps-features-in-november-afp"
-      },
-      {
-       "name": "Asia Daily",
-       "url": "https://asiadaily.org/news/21702"
-      }
-     ]
-    },
-    {
-     "headline": "Tokyo rejects Beijing's reason for bomber patrols near Japan",
-     "points": [
-      "China's Eastern Theater Command said on Dec 2 it had flown combat-readiness air patrols over the East China Sea in response to unspecified Japanese provocations, and that its forces remain on high alert.",
-      "Japan's Defence Ministry scrambled fighters after an H-6 bomber and two Y-9 intelligence aircraft flew over the sea; it said the bomber came within about 150 km of Japanese territory.",
-      "On Dec 3 Chief Cabinet Secretary Minoru Kihara rejected China's claim, saying the Self-Defense Forces act lawfully and professionally. Beijing's foreign ministry told Japan to stop provocative actions.",
-      "Relations have soured since Prime Minister Sanae Takaichi said last year that an attack on Taiwan could prompt a Japanese military response."
-     ],
-     "region": "ecs",
-     "sources": [
-      {
-       "name": "Taipei Times / Reuters",
-       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/04/2003868852"
-      },
-      {
-       "name": "BusinessWorld / Reuters",
-       "url": "https://bworldonline.com/world/2026/12/03/798567/japan-says-it-will-stay-alert-after-china-cites-provocations-for-air-patrols/"
-      }
-     ]
-    },
-    {
-     "headline": "Most PLA aircraft cross the median line in latest count",
-     "points": [
-      "Taiwan's Defence Ministry reported 11 PLA aircraft sorties, 7 navy ships and 1 'official' ship in the 24 hours to 6 a.m. on Dec 4; it said 10 of the aircraft crossed the median line.",
-      "That follows 7 sorties, 6 of them across the median line, with 8 ships reported on Dec 3.",
-      "PLA Tracker counts 2,575 sorties so far in 2026, about half the number at this point in 2025, while coast-guard and naval activity has held steady."
-     ],
-     "region": "taiwan",
-     "sources": [
-      {
-       "name": "Taiwan MND (via Defcon Level)",
-       "url": "https://www.defconlevel.com/alert/2026-12-04-11-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
-      },
-      {
-       "name": "PLA Tracker",
-       "url": "https://pla-tracker.skyfaring.net/en/"
-      }
-     ]
-    },
-    {
-     "headline": "Kim Jong Un returns home from his first state visit to China",
-     "points": [
-      "KCNA said Kim returned to North Korea early on Dec 4 by private train after touring Tianjin; Politburo Standing Committee member Wang Huning saw him off.",
-      "KCNA called the visit, which included talks with Xi Jinping in Beijing, a historic event that lifts ties to a higher stage. It was the first state visit by a North Korean leader since 1982.",
-      "NK Pro satellite imagery shows fast construction at a new facility beside the main reactor at the Yongbyon nuclear complex.",
-      "South Korea passed a record $55 billion defence budget."
-     ],
-     "region": "korea",
-     "sources": [
-      {
-       "name": "Korea Times / Yonhap",
-       "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
-      },
-      {
-       "name": "NK News",
-       "url": "https://www.nknews.org/"
-      }
-     ]
-    },
-    {
-     "headline": "Trade measures pile up ahead of the Trump–Xi G20 meeting",
-     "points": [
-      "A joint Nov 30 advisory from the US State Department, DHS and USTR warned that Chinese decrees let Beijing penalise firms for complying with US sanctions and export controls.",
-      "China's commerce ministry called the advisory malicious interference and said its rules are defensive; Beijing also put new global export controls on advanced robots.",
-      "The current trade truce lapses on Jan 10, and Trump is due to host Xi at the G20 in Miami in mid-December."
-     ],
-     "region": "uschina",
-     "sources": [
-      {
-       "name": "IntelliNews (via Yahoo Finance)",
-       "url": "https://finance.yahoo.com/economy/policy/articles/beijing-threatens-punish-firms-playing-073626596.html"
-      },
-      {
-       "name": "Japan Times / Bloomberg",
-       "url": "https://www.japantimes.co.jp/business/2026/12/02/tech/xi-robot-curbs-trump-china/"
-      }
-     ]
-    },
-    {
-     "headline": "Purge of Shanghai party chief rattles officials",
-     "points": [
-      "Shanghai party secretary Chen Jining, once seen as a contender for the top leadership, is under investigation. He is the fourth member of the current Politburo to fall.",
-      "The Wall Street Journal, cited by Seoul Economic Daily, reports that the purges are making officials hide bad news and avoid decisions."
-     ],
-     "region": "china",
-     "sources": [
-      {
-       "name": "Foreign Policy",
-       "url": "https://foreignpolicy.com/2026/12/03/xi-chen-jining-shanghai-purge/"
-      },
-      {
-       "name": "Seoul Economic Daily",
-       "url": "https://en.sedaily.com/world/2026/12/01/xis-purges-chill-chinas-bureaucracy-weakening-governance"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "tense",
-     "line": "11 sorties, 10 across median line",
-     "region": "taiwan"
-    },
-    {
-     "level": "tense",
-     "line": "CCG escorts survey ship off Luzon; PCG responds",
-     "region": "scs"
-    },
-    {
-     "level": "escalating",
-     "line": "Tokyo rejects China's reason for bomber patrols",
-     "region": "ecs"
-    },
-    {
-     "level": "tense",
-     "line": "Kim home from China; building at Yongbyon",
-     "region": "korea"
-    },
-    {
-     "level": "tense",
-     "line": "Business warnings and robot curbs before G20",
-     "region": "uschina"
-    },
-    {
-     "level": "tense",
-     "line": "Shanghai party chief purge chills officials",
-     "region": "china"
-    }
-   ],
-   "timeline": [
-    {
-     "date": "2026-12-02",
-     "region": "ecs",
-     "text": "China announces East China Sea air patrols; Japan scrambles jets"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "ecs",
-     "text": "Japan's Kihara rejects China's claim of Japanese provocations"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "scs",
-     "text": "PCG: CCG 4304 joins research ship off Ilocos Norte; BRP Teresa Magbanua sent"
-    },
-    {
-     "date": "2026-12-03",
-     "region": "korea",
-     "text": "Kim Jong Un leaves Tianjin after state visit to China"
-    },
-    {
-     "date": "2026-12-04",
-     "region": "taiwan",
-     "text": "Taiwan MND: 11 PLA sorties, 10 across median line, 7 navy ships"
-    }
-   ],
-   "title": "Chinese coast guard ship joins survey vessel off Luzon as Manila sends a cutter",
-   "type": "daily",
-   "watch": [
-    "Whether the Philippine and Chinese coast guard ships off Ilocos Norte confront each other",
-    "Whether China keeps up bomber patrols near Japan",
-    "Trade moves before Trump and Xi meet at the G20 in Miami",
-    "What the new construction at Yongbyon turns out to be"
-   ],
-   "id": "daily-2026-12-04"
   },
   {
    "date": "2026-11-30",
@@ -629,6 +620,24 @@
  ],
  "events": [
   {
+   "date": "2026-12-06",
+   "lat": 14.58,
+   "lon": 120.98,
+   "region": "scs",
+   "source": "Philippine News Agency",
+   "title": "US ambassador in Manila condemns China Coast Guard's water cannon use and calls for end to survey",
+   "url": "https://www.pna.gov.ph/article/us-condemns-chinas-water-cannon-attack-on-pcg-vessel-off-ilocos-norte"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 24.99,
+   "lon": 121.54,
+   "region": "taiwan",
+   "source": "Taipei Times",
+   "title": "Lai says raising Taiwan's defence budget is a duty, not a provocation against China (Taipei Times)",
+   "url": "https://www.taipeitimes.com/News/front/archives/2026/12/06/2003868957"
+  },
+  {
    "date": "2026-12-05",
    "lat": 24,
    "lon": 119.8,
@@ -638,13 +647,13 @@
    "url": "https://www.defconlevel.com/alert/2026-12-05-23-sorties-of-pla-aircraft-9-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
   },
   {
-   "date": "2026-12-04",
-   "lat": 37.53,
-   "lon": 126.98,
-   "region": "korea",
-   "source": "Yonhap",
-   "title": "Seoul's JCS chairman nominee says combined drills with the US should change (Yonhap)",
-   "url": "https://www.koreatimes.co.kr/southkorea/defense/20261204/jcs-chief-nominee-calls-for-change-to-joint-drills-with-us-amid-n-korea-china-russia-cooperation"
+   "date": "2026-12-05",
+   "lat": 19.65,
+   "lon": 119.35,
+   "region": "scs",
+   "source": "Philippine News Agency",
+   "title": "PCG: CCG 4304 fires water cannon twice at BRP Teresa Magbanua off Ilocos Norte; China calls it lawful",
+   "url": "https://www.pna.gov.ph/article/us-condemns-chinas-water-cannon-attack-on-pcg-vessel-off-ilocos-norte"
   },
   {
    "date": "2026-12-04",
@@ -657,6 +666,33 @@
   },
   {
    "date": "2026-12-04",
+   "lat": 23.9,
+   "lon": 119.6,
+   "region": "taiwan",
+   "source": "Taiwan MND",
+   "title": "Taiwan MND: 11 PLA sorties, 10 across the median line; 7 navy ships and 1 official ship",
+   "url": "https://www.defconlevel.com/alert/2026-12-04-11-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 37.53,
+   "lon": 126.98,
+   "region": "korea",
+   "source": "Yonhap",
+   "title": "Seoul's Defense Intelligence Agency: North Korean nuclear sub appears in final construction stage",
+   "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korea-appears-to-be-nearing-exterior-completion-of-nuclear-powered-sub-lawmaker"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 37.53,
+   "lon": 126.98,
+   "region": "korea",
+   "source": "Yonhap",
+   "title": "Seoul's JCS chairman nominee says combined drills with the US should change (Yonhap)",
+   "url": "https://www.koreatimes.co.kr/southkorea/defense/20261204/jcs-chief-nominee-calls-for-change-to-joint-drills-with-us-amid-n-korea-china-russia-cooperation"
+  },
+  {
+   "date": "2026-12-04",
    "lat": 40.1,
    "lon": 124.4,
    "region": "korea",
@@ -665,13 +701,21 @@
    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261204/n-korean-leader-returns-home-after-state-visit-to-china-kcna"
   },
   {
-   "date": "2026-12-04",
-   "lat": 23.9,
-   "lon": 119.6,
+   "date": "2026-12-03",
+   "lat": 24.3,
+   "lon": 119.7,
    "region": "taiwan",
    "source": "Taiwan MND",
-   "title": "Taiwan MND: 11 PLA sorties, 10 across the median line; 7 navy ships and 1 official ship",
-   "url": "https://www.defconlevel.com/alert/2026-12-04-11-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 19.7,
+   "lon": 119.4,
+   "region": "scs",
+   "source": "GMA News",
+   "title": "PCG: China Coast Guard ship 4304 joins research vessel off Ilocos Norte; PCG sends BRP Teresa Magbanua",
+   "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
   },
   {
    "date": "2026-12-03",
@@ -683,19 +727,12 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 39.8,
-   "lon": 125.75,
-   "region": "korea",
-   "source": "NK News",
-   "title": "Satellite imagery: new construction at Yongbyon nuclear complex (NK Pro)"
-  },
-  {
-   "date": "2026-12-03",
-   "lat": 24.3,
-   "lon": 119.7,
+   "lat": 25.04,
+   "lon": 121.52,
    "region": "taiwan",
-   "source": "Taiwan MND",
-   "title": "Taiwan MND: 7 PLA sorties, 6 across median line; 8 ships"
+   "source": "Taipei Times",
+   "title": "Taiwan legislative committee freezes NT$21.5bn of the defence ministry's proposed budget",
+   "url": "https://www.taipeitimes.com/News/front/archives/2026/12/06/2003868957"
   },
   {
    "date": "2026-12-03",
@@ -708,12 +745,11 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 19.7,
-   "lon": 119.4,
-   "region": "scs",
-   "source": "GMA News",
-   "title": "PCG: China Coast Guard ship 4304 joins research vessel off Ilocos Norte; PCG sends BRP Teresa Magbanua",
-   "url": "https://kiosknews.app/article/0c5841d68bdf4b10"
+   "lat": 39.8,
+   "lon": 125.75,
+   "region": "korea",
+   "source": "NK News",
+   "title": "Satellite imagery: new construction at Yongbyon nuclear complex (NK Pro)"
   },
   {
    "date": "2026-12-02",
@@ -725,14 +761,6 @@
   },
   {
    "date": "2026-12-02",
-   "lat": 28.6,
-   "lon": 126.2,
-   "region": "ecs",
-   "source": "Reuters",
-   "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
-  },
-  {
-   "date": "2026-12-02",
    "lat": 35.66,
    "lon": 139.73,
    "region": "ecs",
@@ -741,12 +769,20 @@
    "url": "https://www.voanews.com/a/fatal-tokyo-platform-attack-further-strains-japan-china-relations-20261204/8231300.html"
   },
   {
+   "date": "2026-12-02",
+   "lat": 28.6,
+   "lon": 126.2,
+   "region": "ecs",
+   "source": "Reuters",
+   "title": "Japan scrambles jets after Chinese H-6 bomber and two Y-9s fly over East China Sea"
+  },
+  {
    "date": "2026-12-01",
-   "lat": 39.9,
-   "lon": 116.42,
-   "region": "uschina",
-   "source": "Bloomberg",
-   "title": "Beijing imposes global export controls on advanced robots"
+   "lat": 34.3,
+   "lon": 129.6,
+   "region": "ecs",
+   "source": "PLA Tracker",
+   "title": "PLA Navy ships transit the Tsushima Strait (Japan Joint Staff)"
   },
   {
    "date": "2026-12-01",
@@ -758,19 +794,11 @@
   },
   {
    "date": "2026-12-01",
-   "lat": 34.3,
-   "lon": 129.6,
-   "region": "ecs",
-   "source": "PLA Tracker",
-   "title": "PLA Navy ships transit the Tsushima Strait (Japan Joint Staff)"
-  },
-  {
-   "date": "2026-11-29",
-   "lat": 15.35,
-   "lon": 117.55,
-   "region": "scs",
-   "source": "Asia Daily",
-   "title": "PLA announces air and sea combat-readiness patrols at Scarborough Shoal"
+   "lat": 39.9,
+   "lon": 116.42,
+   "region": "uschina",
+   "source": "Bloomberg",
+   "title": "Beijing imposes global export controls on advanced robots"
   }
  ],
  "mapdata": {
@@ -892,7 +920,11 @@
    },
    {
     "name": "Philippine News Agency",
-    "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
+    "url": "https://www.pna.gov.ph/article/us-condemns-chinas-water-cannon-attack-on-pcg-vessel-off-ilocos-norte"
+   },
+   {
+    "name": "Reuters (via SRN News)",
+    "url": "https://srnnews.com/china-says-it-used-water-cannon-against-philippine-vessel-in-south-china-sea/"
    },
    {
     "name": "Taipei Times / Reuters",
@@ -905,12 +937,12 @@
   ],
   "standoffs": [
    {
-    "date": "2026-12-04",
-    "label": "PCG cutter challenges 3 Chinese ships off Luzon (PCG, 4 Dec)",
-    "lat": 19.6,
-    "lon": 119.5,
+    "date": "2026-12-05",
+    "label": "CCG water cannon on BRP Teresa Magbanua (PCG, 5 Dec)",
+    "lat": 19.65,
+    "lon": 119.35,
     "source": "Philippine News Agency",
-    "url": "https://www.pna.gov.ph/article/another-vessel-joins-research-ship-ccg-off-ilocos-norte-pcg"
+    "url": "https://www.pna.gov.ph/article/us-condemns-chinas-water-cannon-attack-on-pcg-vessel-off-ilocos-norte"
    },
    {
     "date": "2026-12-02",
@@ -929,7 +961,7 @@
     "url": "https://asiadaily.org/news/21702"
    }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "stats": {
   "dates": {

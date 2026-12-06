@@ -1,6 +1,184 @@
 {
- "syncedAt": "2026-12-05T19:09:14Z",
+ "syncedAt": "2026-12-06T06:08:54Z",
  "briefings": [
+  {
+   "date": "2026-12-06",
+   "generatedAt": "2026-12-06T05:40:00Z",
+   "lede": "The Saudi-led coalition announced a military response across Yemen after it said a Houthi ballistic missile hit a floating pier in Saudi Arabia's Farasan Islands; Houthi-run media reported strikes on a Sanaa fuel depot and an Ibb gas facility and said Saudi raids killed eight people in Saada and Hodeidah. The Houthis threatened Riyadh's Al Faisaliah Tower and an Aramco site. In the Strait of Hormuz, the IRGC claimed five more tankers caught fire after explosions, while Iran's military command said the US F-16 lost on Friday was downed by friendly fire.",
+   "sections": [
+    {
+     "headline": "Coalition opens 'decisive' operation; Houthis report deadly Saudi raids",
+     "points": [
+      "The Saudi-led coalition said it had launched a decisive military response to Houthi attacks, after telling civilians to evacuate the Yemen Petroleum Company's al-Sabaha fuel depot outside Sanaa, which was then struck, Houthi-affiliated media said.",
+      "The Houthi-run al-Masirah channel said Saudi airstrikes killed eight people, including five children, and wounded ten in Saada and Hodeidah, and that five strikes hit a cooking-gas facility in Ibb; the coalition did not comment on specific casualties.",
+      "Houthi-affiliated media also reported 12 people injured in raids on al-Buhouth in Sanaa's Azal district and a strike on a soap factory in Bani al-Harith that killed one.",
+      "Yemeni government forces said they carried out 16 air raids on Houthi positions on the Sabr, al-Ruba'i and Sami fronts and around Taiz city; Al Jazeera reported recent Houthi territorial gains in Taiz and Lahij but gave no locations.",
+      "No change in control of Aden, Taiz city, Marib city or the Bab al-Mandab coast was reported."
+     ],
+     "region": "yemen",
+     "sources": [
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"
+      },
+      {
+       "name": "Telangana Today (Xinhua)",
+       "url": "https://telanganatoday.com/houthis-report-eight-killed-in-saudi-airstrikes"
+      },
+      {
+       "name": "The Business Standard (AFP)",
+       "url": "https://www.tbsnews.net/worldbiz/middle-east/saudi-coalition-launches-operation-against-houthis-1624351"
+      },
+      {
+       "name": "Hawar News",
+       "url": "https://hawarnews.com/en/coalition-launches-airstrikes-on-al-sabaha-facility-in-sanaa"
+      }
+     ]
+    },
+    {
+     "headline": "Houthi missile hits Farasan pier; Riyadh landmarks threatened",
+     "points": [
+      "Coalition spokesman Turki al-Maliki said a Houthi ballistic missile hit a floating pier at a Red Sea port in the Farasan Islands off Jizan, causing limited damage and no casualties.",
+      "Al-Maliki said air defences destroyed two drones heading for Riyadh overnight and another aimed at the southern region.",
+      "The Houthis threatened to strike Al Faisaliah Tower and a Saudi Aramco facility in Riyadh and warned airlines against using Saudi airspace; AFP cited a diplomat saying tower staff were told to work from home for a week.",
+      "The Houthis also claimed an attack on a financial centre in Riyadh; Saudi authorities did not confirm any hit."
+     ],
+     "region": "saudi",
+     "sources": [
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"
+      },
+      {
+       "name": "The National",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/05/saudi-led-coalition-launches-response-as-houthis-threaten-strikes-targeting-riyadh/"
+      },
+      {
+       "name": "Social News XYZ (IANS)",
+       "url": "https://www.socialnews.xyz/2026/12/05/yemens-houthis-report-eight-killed-in-fresh-saudi-airstrikes/"
+      }
+     ]
+    },
+    {
+     "headline": "IRGC claims five more tankers hit; Tehran calls F-16 loss friendly fire",
+     "points": [
+      "The IRGC said five tankers were hit by explosions and caught fire on Saturday while trying to carry crude through a route Tehran considers off-limits; the claims have not been independently confirmed.",
+      "Iran's joint military command said its air-defence data showed the US F-16 that crashed on Friday was shot down by another US F-16, after Mehr news agency retracted an earlier report crediting Iranian air defences; CENTCOM did not immediately comment.",
+      "The IRGC Navy said it seized an unmanned US vessel in the strait on Saturday morning.",
+      "Iran's top security official said Tehran's seven conditions for reopening the strait are non-negotiable, and MI6 chief Blaise Metreweli told the Doha Forum a diplomatic settlement is the only way out.",
+      "CBS News reported US Vice President JD Vance met Emirati and Qatari officials to coordinate channels to Iran."
+     ],
+     "region": "iran",
+     "sources": [
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how"
+      },
+      {
+       "name": "CBS News live",
+       "url": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
+      },
+      {
+       "name": "ABC News (Australia)",
+       "url": "https://www.abc.net.au/news/2026-12-06/iran-says-friendly-fire-responsible-for-us-jet-downed/107466188"
+      },
+      {
+       "name": "Iran International",
+       "url": "https://www.iranintl.com/en"
+      }
+     ]
+    },
+    {
+     "headline": "Qassem vows open-ended protests as unrest spreads to the Bekaa",
+     "points": [
+      "Hezbollah Secretary-General Naim Qassem said protests against the cabinet's referral of the Dahr al-Baidar explosives case to the Judicial Council will continue indefinitely, while saying Hezbollah wants neither strife nor war.",
+      "Prime Minister Nawaf Salam and the justice minister signed the referral decree; Naharnet reported riot police wounded by a stun grenade and gunfire near the Beirut airport road.",
+      "Army commander Rodolphe Haykal met Hezbollah MP Hassan Fadlallah as protesters blocked roads in the Bekaa, The National reported.",
+      "Lebanon's National News Agency reported Israeli strikes around Baraachit in the south.",
+      "In southern Syria, the IDF said it struck six armed suspects nearing its security zone on Friday; Channel 12 reported six killed and Syria's SANA described an infiltration attempt."
+     ],
+     "region": "levant",
+     "sources": [
+      {
+       "name": "Naharnet",
+       "url": "https://www.naharnet.com/"
+      },
+      {
+       "name": "The National",
+       "url": "https://www.thenationalnews.com/news/mena/2026/12/05/lebanese-army-and-hezbollah-hold-talks-as-groups-unrest-spreads-east/"
+      },
+      {
+       "name": "Times of Israel liveblog (5 Dec)",
+       "url": "https://www.timesofisrael.com/liveblog-december-05-2026/"
+      },
+      {
+       "name": "LBCI (AFP)",
+       "url": "https://www.lbcgroup.tv/news/middleeastnews/971070/israel-says-strikes-infiltrators-in-syria-zone-deaths-reported/en"
+      }
+     ]
+    },
+    {
+     "headline": "Eisenkot faces deadline tonight: a government or an extension",
+     "points": [
+      "Gadi Eisenkot must announce a government or ask President Isaac Herzog for a 14-day extension by Sunday night, Arab News reported.",
+      "His Yashar party and the Change Bloc hold 47 seats; he is still negotiating with United Torah Judaism (UTJ) over conscription and has said he will swear in an emergency minority government if broader talks fail.",
+      "Eisenkot's party reiterated that Benjamin Netanyahu must be replaced after the caretaker prime minister offered fresh concessions for a unity government.",
+      "UN Secretary-General Antonio Guterres told the Doha Forum that Israel's buffer zones in Syria and Lebanon destabilise the region; Israel says they prevent hostile forces massing at its borders."
+     ],
+     "region": "israel",
+     "sources": [
+      {
+       "name": "Arab News",
+       "url": "https://www.arabnews.com/middle-east/israels-eisenkot-faces-deadline-in-bid-to-end-netanyahu-era-3015407"
+      },
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news/2026/12/4/eisenkots-party-insists-netanyahu-must-go-as-israeli-pm-offers-concessions"
+      },
+      {
+       "name": "Times of Israel liveblog (5 Dec)",
+       "url": "https://www.timesofisrael.com/liveblog-december-05-2026/"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "escalating",
+     "line": "Coalition strikes Sanaa, Ibb; Houthis report 8 killed",
+     "region": "yemen"
+    },
+    {
+     "level": "escalating",
+     "line": "Houthi missile hits Farasan pier; Riyadh towers threatened",
+     "region": "saudi"
+    },
+    {
+     "level": "escalating",
+     "line": "IRGC claims 5 tankers hit; says it seized US drone boat",
+     "region": "iran"
+    },
+    {
+     "level": "escalating",
+     "line": "Qassem vows open-ended protests; clashes in Beirut",
+     "region": "levant"
+    },
+    {
+     "level": "tense",
+     "line": "Eisenkot's mandate deadline expires tonight",
+     "region": "israel"
+    }
+   ],
+   "title": "Saudi-led coalition launches 'decisive' response after Houthi missile hits Farasan port",
+   "type": "daily",
+   "watch": [
+    "Scale and targets of the coalition's new operation, and whether Houthis strike Riyadh landmarks.",
+    "Tonight: Eisenkot announces a government or seeks an extension to 20 December.",
+    "Whether Washington confirms the cause of the F-16 loss and the IRGC's tanker claims.",
+    "Hezbollah's street campaign and any clashes with the Lebanese army."
+   ],
+   "id": "daily-2026-12-06"
+  },
   {
    "date": "2026-12-05",
    "generatedAt": "2026-12-05T05:36:00Z",
@@ -168,184 +346,6 @@
     "Further Houthi missile fire on Riyadh and Saudi strikes around Taiz."
    ],
    "id": "daily-2026-12-05"
-  },
-  {
-   "date": "2026-12-04",
-   "generatedAt": "2026-12-04T05:36:00Z",
-   "lede": "Debris from an intercepted Houthi cruise missile struck an office tower in Riyadh's Olaya district, wounding four people in what Al Jazeera and Al-Monitor describe as the first hit on the Saudi capital's centre in this war. Four Syrian officers, including the navy commander, died at a camp in southern Saudi Arabia: Damascus and Riyadh cited an exercise accident, while a Houthi adviser said the group attacked it. In Israel, Bennett's six faction partners broke with him to keep Gadi Eisenkot's coalition bid alive ahead of Sunday's deadline, while the IRGC claimed another tanker hit a mine in Hormuz.",
-   "sections": [
-    {
-     "headline": "Houthi missile debris wounds four in central Riyadh; Syrian officers killed at southern camp",
-     "points": [
-      "Saudi Civil Defence said debris from an intercepted Houthi cruise missile hit an office tower in Riyadh's Olaya area, wounding two Saudis and two Egyptians; the Houthis did not immediately comment.",
-      "Coalition spokesman Turki al-Maliki said Saudi forces also downed a cruise missile aimed at the western region, a ballistic missile aimed at Jazan and three drones, and destroyed a launch platform in Hajjah.",
-      "Syria's and Saudi Arabia's defence ministries said several Syrian officers, including the Syrian navy commander, died in a 'lethal error' during a joint exercise; AP reported at least four killed.",
-      "Houthi adviser Abed al-Thawr told AFP the group had targeted a Saudi camp hosting Syrian troops near the Yemeni border, in Asir and Jazan; it is the first official confirmation of Syrian troops in Saudi Arabia.",
-      "The coalition said it intercepted another Houthi cruise missile aimed at the Riyadh region overnight into 4 December, the second night in a row."
-     ],
-     "region": "saudi",
-     "sources": [
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
-      },
-      {
-       "name": "Al-Monitor",
-       "url": "https://www.al-monitor.com/originals/2026/12/attack-hits-centre-saudi-capital-first-time-houthi-war"
-      },
-      {
-       "name": "Drop Site News",
-       "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-      },
-      {
-       "name": "Gulf News live",
-       "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
-      }
-     ]
-    },
-    {
-     "headline": "Government claims over 1,000 strikes on eight fronts; Houthi drone kills children in Lahij",
-     "points": [
-      "Yemen's armed forces said they carried out 1,021 strikes on Houthi positions on 3 December under the 'Dawn of Yemen' campaign, across Marib, Al-Jawf, Taiz, Lahij, Al-Dhale, Shabwa, Yafa and Midi; the figures are not independently verified.",
-      "The Yemeni government said a Houthi drone hit a displaced family's tent in Tur al-Bahah district, Lahij, killing four children and wounding six; the Houthis did not comment.",
-      "Houthi military spokesman Yahya Saree said Saudi warplanes carried out 124 strikes on 2 December, hitting Sanaa and eight other governorates; the coalition did not comment.",
-      "Forty-two countries issued a joint statement on the Houthi encirclement of Taiz city. No change in territorial control was reported."
-     ],
-     "region": "yemen",
-     "sources": [
-      {
-       "name": "Arab News",
-       "url": "https://www.arabnews.com/middle-east/yemeni-forces-report-1021-strikes-on-houthi-targets-across-eight-fronts-3015097"
-      },
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
-      },
-      {
-       "name": "Asharq Al-Awsat",
-       "url": "https://english.aawsat.com/arab-world/5334405-yemeni-govt-forces-press-advance-houthis-near-bab-al-mandeb-taiz"
-      }
-     ]
-    },
-    {
-     "headline": "IRGC claims another Hormuz mine strike as US says blockade has turned back 163 ships",
-     "points": [
-      "The IRGC Navy said a tanker exploded and caught fire after hitting a mine while leaving the Strait of Hormuz on a route Tehran had not authorised; the ship was not named and the claim is unverified.",
-      "US Central Command said it had turned back 163 commercial vessels under its blockade of Iranian ports as of 3 December; Trump called it the best blockade in naval history.",
-      "Armed forces chief of staff Ali Abdollahi warned Iran would strike regional energy facilities if its own infrastructure is attacked.",
-      "The rial hit a record low near 3 million to the dollar, and US Treasury Secretary Scott Bessent pledged to keep up economic pressure.",
-      "The IMO register lists 151 vessel incidents and 26 seafarer deaths in the region since 28 February."
-     ],
-     "region": "iran",
-     "sources": [
-      {
-       "name": "The Nation (Reuters)",
-       "url": "https://www.nationthailand.com/news/world/40074244"
-      },
-      {
-       "name": "Gulf News live",
-       "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
-      },
-      {
-       "name": "Drop Site News",
-       "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-      },
-      {
-       "name": "House of Saud (IMO/Anadolu data)",
-       "url": "https://houseofsaud.com/hormuz-150-ships-26-killed-dec3/"
-      }
-     ]
-    },
-    {
-     "headline": "Bennett's partners rescue Eisenkot bid; Gaza oxygen plant stops for lack of fuel",
-     "points": [
-      "Naftali Bennett ruled out a minority government relying on the Joint List; Joint List leader Yousef Jabareen accused him of serving Netanyahu.",
-      "On 3 December all six of Bennett's faction partners broke with him and said they would negotiate directly with Gadi Eisenkot, Reuters reported; Israel's stock index rose more than 3%.",
-      "Eisenkot's mandate expires Sunday 6 December, with a possible 14-day extension; United Torah Judaism ties its support to a seminary-student draft exemption.",
-      "Gaza's Health Ministry said the central ambulance station's generator stopped for lack of fuel, shutting the central oxygen plant; a five-year-old drowned in floodwater near a camp in Al-Qarara.",
-      "International Stabilization Force commander Maj. Gen. Jasper Jeffers said about 500 troops could deploy to Gaza within 60 days, starting in an Israeli-controlled part of Rafah."
-     ],
-     "region": "israel",
-     "sources": [
-      {
-       "name": "Al Jazeera",
-       "url": "https://www.aljazeera.com/news/2026/12/3/israels-bennett-rejects-an-eisenkot-government-backed-by-arab-led-parties"
-      },
-      {
-       "name": "TBS News (Reuters)",
-       "url": "https://www.tbsnews.net/worldbiz/middle-east/israels-eisenkot-back-track-bid-oust-netanyahu-after-brief-coalition-snag"
-      },
-      {
-       "name": "Drop Site News",
-       "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-      },
-      {
-       "name": "Times of Israel liveblog",
-       "url": "https://www.timesofisrael.com/liveblog-december-03-2026/"
-      }
-     ]
-    },
-    {
-     "headline": "Hezbollah street protests continue; Israel–Lebanon military talks set for next week",
-     "points": [
-      "Hezbollah supporters protested for a second day in Beirut, its southern suburbs and Tyre against the cabinet's referral of the Dahr al-Baidar explosives case to the Judicial Council.",
-      "President Joseph Aoun criticised the protests and Prime Minister Nawaf Salam condemned roadblocks; the army said it arrested seven people over attacks on troops, and Hezbollah called more protests after Friday prayers.",
-      "A source said Israeli and Lebanese military representatives will hold a new round of talks next week after months of deadlock.",
-      "Trump deemed Syria eligible for US military aid on 2 December; Iraqi PM Ali al-Zaidi spoke with Iranian President Masoud Pezeshkian ahead of the ECO summit in Tehran."
-     ],
-     "region": "levant",
-     "sources": [
-      {
-       "name": "Gulf News live",
-       "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
-      },
-      {
-       "name": "Times of Israel",
-       "url": "https://www.timesofisrael.com/hezbollah-supporters-rally-in-beirut-over-detained-members-in-seized-explosives-case/"
-      },
-      {
-       "name": "Drop Site News",
-       "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "escalating",
-     "line": "Missile debris hits Riyadh tower; Syrian officers killed",
-     "region": "saudi"
-    },
-    {
-     "level": "escalating",
-     "line": "Army claims 1,021 strikes; drone kills 4 children in Lahij",
-     "region": "yemen"
-    },
-    {
-     "level": "escalating",
-     "line": "IRGC claims new mine strike; CENTCOM: 163 ships turned back",
-     "region": "iran"
-    },
-    {
-     "level": "tense",
-     "line": "Bennett MKs back Eisenkot; Gaza oxygen plant halted",
-     "region": "israel"
-    },
-    {
-     "level": "tense",
-     "line": "Hezbollah protests continue; Aoun criticises roadblocks",
-     "region": "levant"
-    }
-   ],
-   "title": "Houthi missile debris hits central Riyadh as Syrian officers die at Saudi border camp",
-   "type": "daily",
-   "watch": [
-    "Saudi response to the first hit on central Riyadh and to the Syrian officers' deaths: wider strikes, or movement on the Houthi ceasefire offer via Oman?",
-    "6 Dec: Eisenkot's deadline — a deal with Bennett's ex-partners, UTJ or Ra'am, or a request for an extension.",
-    "Hezbollah protests after Friday prayers and whether clashes with the army grow.",
-    "Hormuz: further IRGC mine claims and Iran-linked ships testing the US blockade."
-   ],
-   "id": "daily-2026-12-04"
   },
   {
    "date": "2026-12-02",
@@ -713,6 +713,141 @@
  ],
  "events": [
   {
+   "date": "2026-12-05",
+   "lat": 15.3,
+   "lon": 44.12,
+   "region": "yemen",
+   "source": "Hawar News",
+   "title": "Coalition strikes al-Sabaha fuel depot outside Sanaa after evacuation warning, Houthi-affiliated media say",
+   "url": "https://hawarnews.com/en/coalition-launches-airstrikes-on-al-sabaha-facility-in-sanaa"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 26.35,
+   "lon": 56.55,
+   "region": "iran",
+   "source": "CBS News",
+   "title": "IRGC claims five tankers hit by explosions (claimed mine strikes) and caught fire in Hormuz",
+   "url": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 33.85,
+   "lon": 35.5,
+   "region": "levant",
+   "source": "Naharnet",
+   "title": "Riot police wounded by stun grenade, gunfire heard as Hezbollah supporters protest in Beirut (Naharnet)",
+   "url": "https://www.naharnet.com/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 13.5,
+   "lon": 44.05,
+   "region": "yemen",
+   "source": "Al Jazeera",
+   "title": "Government forces say 16 air raids hit Houthi positions on Sabr and other Taiz fronts",
+   "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 24.69,
+   "lon": 46.69,
+   "region": "saudi",
+   "source": "The National",
+   "title": "Coalition says two drones aimed at Riyadh intercepted overnight; Houthis threaten Al Faisaliah Tower",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/05/saudi-led-coalition-launches-response-as-houthis-threaten-strikes-targeting-riyadh/"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 13.97,
+   "lon": 44.18,
+   "region": "yemen",
+   "source": "Telangana Today (Xinhua)",
+   "title": "Five strikes hit cooking-gas facility in Ibb, al-Masirah says",
+   "url": "https://telanganatoday.com/houthis-report-eight-killed-in-saudi-airstrikes"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 26.55,
+   "lon": 56.25,
+   "region": "iran",
+   "source": "Al Jazeera",
+   "title": "IRGC Navy says it seized an unmanned US vessel in the Strait of Hormuz",
+   "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 16.94,
+   "lon": 43.76,
+   "region": "yemen",
+   "source": "Telangana Today (Xinhua)",
+   "title": "Saudi strikes kill eight incl. five children in Saada and Hodeidah, Houthi-run al-Masirah says",
+   "url": "https://telanganatoday.com/houthis-report-eight-killed-in-saudi-airstrikes"
+  },
+  {
+   "date": "2026-12-05",
+   "lat": 16.7,
+   "lon": 41.98,
+   "region": "saudi",
+   "source": "Al Jazeera",
+   "title": "Houthi ballistic missile hits floating pier at Farasan Islands port, coalition says; no casualties",
+   "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 16.2,
+   "lon": 43.05,
+   "region": "yemen",
+   "source": "The New Arab (Saba)",
+   "title": "Strikes on Mustaba district, Hajjah, wound one, Saba says",
+   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 13.62,
+   "lon": 44.13,
+   "region": "yemen",
+   "source": "The New Arab (Saba)",
+   "title": "Strikes on Al-Hawban, Taiz, kill a child and wound five, Houthi-run Saba says",
+   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 33.84,
+   "lon": 35.5,
+   "region": "levant",
+   "source": "Al Jazeera",
+   "title": "Grenade and gun attack wounds three Lebanese soldiers near Hezbollah protest on airport road (army)",
+   "url": "https://www.aljazeera.com/news/2026/12/4/grenade-attack-injures-lebanese-soldiers-amid-hezbollah-protests"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 32.98,
+   "lon": 35.88,
+   "region": "levant",
+   "source": "LBCI (AFP)",
+   "title": "IDF says it struck six armed suspects near its zone in southern Syria; Channel 12 reports six killed",
+   "url": "https://www.lbcgroup.tv/news/middleeastnews/971070/israel-says-strikes-infiltrators-in-syria-zone-deaths-reported/en"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 26.5,
+   "lon": 56.4,
+   "region": "iran",
+   "source": "CBS News",
+   "title": "US F-16 goes down near Hormuz; US officials believe an Iranian missile hit it, pilot rescued",
+   "url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/"
+  },
+  {
+   "date": "2026-12-04",
+   "lat": 13.5,
+   "lon": 44.05,
+   "region": "yemen",
+   "source": "The New Arab (Saba)",
+   "title": "Strike on house in Sabr al-Mawadim, Taiz, kills and wounds several, Saba says",
+   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
+  },
+  {
    "date": "2026-12-04",
    "lat": 33.31,
    "lon": 44.37,
@@ -732,57 +867,12 @@
   },
   {
    "date": "2026-12-04",
-   "lat": 33.84,
-   "lon": 35.5,
-   "region": "levant",
-   "source": "Al Jazeera",
-   "title": "Grenade and gun attack wounds three Lebanese soldiers near Hezbollah protest on airport road (army)",
-   "url": "https://www.aljazeera.com/news/2026/12/4/grenade-attack-injures-lebanese-soldiers-amid-hezbollah-protests"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 16.2,
-   "lon": 43.05,
-   "region": "yemen",
-   "source": "The New Arab (Saba)",
-   "title": "Strikes on Mustaba district, Hajjah, wound one, Saba says",
-   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 13.5,
-   "lon": 44.05,
-   "region": "yemen",
-   "source": "The New Arab (Saba)",
-   "title": "Strike on house in Sabr al-Mawadim, Taiz, kills and wounds several, Saba says",
-   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 13.62,
-   "lon": 44.13,
-   "region": "yemen",
-   "source": "The New Arab (Saba)",
-   "title": "Strikes on Al-Hawban, Taiz, kill a child and wound five, Houthi-run Saba says",
-   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
-  },
-  {
-   "date": "2026-12-04",
    "lat": 24.71,
    "lon": 46.68,
    "region": "saudi",
    "source": "Times of Israel",
    "title": "Coalition says it intercepted Houthi missiles aimed at Riyadh",
    "url": "https://www.timesofisrael.com/liveblog-december-05-2026/"
-  },
-  {
-   "date": "2026-12-04",
-   "lat": 26.05,
-   "lon": 56.55,
-   "region": "iran",
-   "source": "The New Arab",
-   "title": "IRGC claims tanker hit a mine off Musandam",
-   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
   },
   {
    "date": "2026-12-04",
@@ -795,12 +885,12 @@
   },
   {
    "date": "2026-12-04",
-   "lat": 26.5,
-   "lon": 56.4,
+   "lat": 26.05,
+   "lon": 56.55,
    "region": "iran",
-   "source": "CBS News",
-   "title": "US F-16 goes down near Hormuz; US officials believe an Iranian missile hit it, pilot rescued",
-   "url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/"
+   "source": "The New Arab",
+   "title": "IRGC claims tanker hit a mine off Musandam",
+   "url": "https://www.newarab.com/news/interception-over-riyadh-strikes-taiz-hit-yemen-war-rages"
   },
   {
    "date": "2026-12-03",
@@ -813,20 +903,20 @@
   },
   {
    "date": "2026-12-03",
-   "lat": 32.32,
-   "lon": 35.22,
-   "region": "israel",
-   "source": "Drop Site News",
-   "title": "Israeli forces demolish 12 Palestinian structures in Jaba near Jenin, Palestinian sources say",
-   "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
-  },
-  {
-   "date": "2026-12-03",
    "lat": 31.51,
    "lon": 34.46,
    "region": "israel",
    "source": "Drop Site News",
    "title": "Gaza Health Ministry: fuel shortage halts ambulance generator and central oxygen plant",
+   "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
+  },
+  {
+   "date": "2026-12-03",
+   "lat": 32.32,
+   "lon": 35.22,
+   "region": "israel",
+   "source": "Drop Site News",
+   "title": "Israeli forces demolish 12 Palestinian structures in Jaba near Jenin, Palestinian sources say",
    "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
   },
   {
@@ -840,6 +930,15 @@
   },
   {
    "date": "2026-12-03",
+   "lat": 24.69,
+   "lon": 46.685,
+   "region": "saudi",
+   "source": "Al Jazeera",
+   "title": "Debris from intercepted Houthi cruise missile hits Riyadh office tower, four hurt, Saudi Civil Defence says",
+   "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
+  },
+  {
+   "date": "2026-12-03",
    "lat": 17.2,
    "lon": 42.9,
    "region": "saudi",
@@ -848,12 +947,21 @@
    "url": "https://www.dropsitenews.com/p/congress-epstein-fuel-shortage-gaza-ansarallah-syria-saudi-arabia"
   },
   {
-   "date": "2026-12-03",
-   "lat": 24.69,
-   "lon": 46.685,
+   "date": "2026-12-02",
+   "lat": 24.71,
+   "lon": 46.68,
    "region": "saudi",
    "source": "Al Jazeera",
-   "title": "Debris from intercepted Houthi cruise missile hits Riyadh office tower, four hurt, Saudi Civil Defence says",
+   "title": "Saudi Arabia and Qatar sign defence cooperation agreement in Riyadh",
+   "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement"
+  },
+  {
+   "date": "2026-12-02",
+   "lat": 13,
+   "lon": 44.3,
+   "region": "yemen",
+   "source": "Al Jazeera",
+   "title": "Houthi drone kills four children in displaced family's tent in Tur al-Bahah, Lahij, government says",
    "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
   },
   {
@@ -867,12 +975,12 @@
   },
   {
    "date": "2026-12-02",
-   "lat": 13,
-   "lon": 44.3,
-   "region": "yemen",
-   "source": "Al Jazeera",
-   "title": "Houthi drone kills four children in displaced family's tent in Tur al-Bahah, Lahij, government says",
-   "url": "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower"
+   "lat": 26.05,
+   "lon": 56.6,
+   "region": "iran",
+   "source": "Unbiased Headlines",
+   "title": "Iran's navy says a tanker burned after hitting a mine in eastern Hormuz (unconfirmed)",
+   "url": "https://unbiasedheadlines.com/article/hormuz-attack-reports-hit-wartime-high-as-irgc-details-overnight-mine-strikes"
   },
   {
    "date": "2026-12-02",
@@ -882,24 +990,6 @@
    "source": "Times of Israel",
    "title": "IDF says Border Police acted against six illegal outposts near Shiloh; 13 arrested, group says",
    "url": "https://www.timesofisrael.com/liveblog-december-02-2026/"
-  },
-  {
-   "date": "2026-12-02",
-   "lat": 24.71,
-   "lon": 46.68,
-   "region": "saudi",
-   "source": "Al Jazeera",
-   "title": "Saudi Arabia and Qatar sign defence cooperation agreement in Riyadh",
-   "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement"
-  },
-  {
-   "date": "2026-12-02",
-   "lat": 26.05,
-   "lon": 56.6,
-   "region": "iran",
-   "source": "Unbiased Headlines",
-   "title": "Iran's navy says a tanker burned after hitting a mine in eastern Hormuz (unconfirmed)",
-   "url": "https://unbiasedheadlines.com/article/hormuz-attack-reports-hit-wartime-high-as-irgc-details-overnight-mine-strikes"
   },
   {
    "date": "2026-12-01",
@@ -912,57 +1002,12 @@
   },
   {
    "date": "2026-12-01",
-   "lat": 35.7,
-   "lon": 51.42,
-   "region": "iran",
-   "source": "Al Jazeera",
-   "title": "Ghalibaf: if Iran can't export oil, no one in the region will; Trump says US needs no deal",
-   "url": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 12.66,
-   "lon": 43.42,
-   "region": "yemen",
-   "source": "TWZ",
-   "title": "Satellite images show hangars destroyed on Houthi-held Perim Island; attacker unknown",
-   "url": "https://twz.com/news-features/hangars-on-key-bab-al-mandeb-strait-island-airfield-obliterated"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 13.58,
-   "lon": 44.02,
-   "region": "yemen",
-   "source": "Al Jazeera",
-   "title": "Coalition jets strike Houthi positions near Taiz; government says it repelled Houthi offensives",
-   "url": "https://www.aljazeera.com/news/2026/12/1/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 31.95,
-   "lon": 35.3,
-   "region": "israel",
-   "source": "ABC News (Australia)",
-   "title": "Church officials blame settlers for arson at Taybeh church; Aboud and Faran also targeted",
-   "url": "https://abc.net.au/news/2026-12-02/israeli-settlers-attack-catholic-churches-in-west-bank/107449848"
-  },
-  {
-   "date": "2026-12-01",
    "lat": 26.25,
    "lon": 56.3,
    "region": "iran",
    "source": "Unbiased Headlines",
    "title": "IRGC claims tankers hit mines near Khasab and eastern Hormuz, five in a day (unconfirmed)",
    "url": "https://unbiasedheadlines.com/article/hormuz-attack-reports-hit-wartime-high-as-irgc-details-overnight-mine-strikes"
-  },
-  {
-   "date": "2026-12-01",
-   "lat": 18.3,
-   "lon": 42.73,
-   "region": "saudi",
-   "source": "Al Jazeera",
-   "title": "Houthis claim drone strike on Khamis Mushait gas station; coalition says fire limited, no casualties",
-   "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000"
   },
   {
    "date": "2026-12-01",
@@ -975,6 +1020,51 @@
   },
   {
    "date": "2026-12-01",
+   "lat": 35.7,
+   "lon": 51.42,
+   "region": "iran",
+   "source": "Al Jazeera",
+   "title": "Ghalibaf: if Iran can't export oil, no one in the region will; Trump says US needs no deal",
+   "url": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 13.58,
+   "lon": 44.02,
+   "region": "yemen",
+   "source": "Al Jazeera",
+   "title": "Coalition jets strike Houthi positions near Taiz; government says it repelled Houthi offensives",
+   "url": "https://www.aljazeera.com/news/2026/12/1/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 18.3,
+   "lon": 42.73,
+   "region": "saudi",
+   "source": "Al Jazeera",
+   "title": "Houthis claim drone strike on Khamis Mushait gas station; coalition says fire limited, no casualties",
+   "url": "https://www.aljazeera.com/news/2026/12/1/houthis-attack-saudi-gas-station-as-fighting-in-yemen-displaces-370000"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 12.66,
+   "lon": 43.42,
+   "region": "yemen",
+   "source": "TWZ",
+   "title": "Satellite images show hangars destroyed on Houthi-held Perim Island; attacker unknown",
+   "url": "https://twz.com/news-features/hangars-on-key-bab-al-mandeb-strait-island-airfield-obliterated"
+  },
+  {
+   "date": "2026-12-01",
+   "lat": 31.95,
+   "lon": 35.3,
+   "region": "israel",
+   "source": "ABC News (Australia)",
+   "title": "Church officials blame settlers for arson at Taybeh church; Aboud and Faran also targeted",
+   "url": "https://abc.net.au/news/2026-12-02/israeli-settlers-attack-catholic-churches-in-west-bank/107449848"
+  },
+  {
+   "date": "2026-12-01",
    "lat": 31.35,
    "lon": 34.3,
    "region": "israel",
@@ -984,12 +1074,12 @@
   },
   {
    "date": "2026-11-30",
-   "lat": 13.4,
-   "lon": 44.9,
-   "region": "yemen",
-   "source": "Al Jazeera",
-   "title": "Houthi front line about 60 km north of Aden; Taiz under siege",
-   "url": "https://www.aljazeera.com/news/2026/11/29/as-houthis-advance-on-aden-another-aid-lifeline-for-yemen-is-at-risk"
+   "lat": 26.6,
+   "lon": 56.45,
+   "region": "iran",
+   "source": "CNBC",
+   "title": "IRGC claims a third tanker hit a mine near Ghanam Island (unconfirmed)",
+   "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"
   },
   {
    "date": "2026-11-30",
@@ -1002,36 +1092,18 @@
   },
   {
    "date": "2026-11-30",
-   "lat": 26.6,
-   "lon": 56.45,
-   "region": "iran",
-   "source": "CNBC",
-   "title": "IRGC claims a third tanker hit a mine near Ghanam Island (unconfirmed)",
-   "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html"
-  },
-  {
-   "date": "2026-11-29",
-   "lat": 24.7,
-   "lon": 46.7,
-   "region": "saudi",
-   "source": "House of Saud",
-   "title": "Coalition spokesman: Aden is a red line for Saudi Arabia",
-   "url": "https://houseofsaud.com/coalition-aden-red-line/"
-  },
-  {
-   "date": "2026-11-29",
-   "lat": 26.45,
-   "lon": 56.15,
-   "region": "iran",
-   "source": "Jerusalem Post",
-   "title": "CENTCOM destroys Iranian sea drone laying mines in Hormuz",
-   "url": "https://www.jpost.com/middle-east/iran-news/article-916548"
+   "lat": 13.4,
+   "lon": 44.9,
+   "region": "yemen",
+   "source": "Al Jazeera",
+   "title": "Houthi front line about 60 km north of Aden; Taiz under siege",
+   "url": "https://www.aljazeera.com/news/2026/11/29/as-houthis-advance-on-aden-another-aid-lifeline-for-yemen-is-at-risk"
   }
  ],
  "mapdata": {
   "chokepoints": {
    "bab": "Houthis hold the Yemeni shore (reported)",
-   "hormuz": "Shut by Iran · US blockade · F-16 lost nearby 4 Dec",
+   "hormuz": "Shut by Iran · US blockade · IRGC claims 5 tankers hit 5 Dec",
    "suez": "Northern exit of the Red Sea route"
   },
   "cityNotes": [
@@ -1107,13 +1179,40 @@
     "url": "https://www.france24.com/en/middle-east/20261124-yemen-army-houthi-attack-aden"
    },
    {
-    "name": "CBS News (F-16, 4 Dec)",
-    "url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/"
+    "name": "Al Jazeera (5 Dec)",
+    "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition"
+   },
+   {
+    "name": "CBS News (Hormuz, 5 Dec)",
+    "url": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
    }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  },
  "markets": [
+  {
+   "brent": 90.86,
+   "brentNote": "ICE Feb futures, last trade Fri 4 Dec close",
+   "date": "2026-12-06",
+   "hormuz": {
+    "note": "No recent daily count found; Lloyd's List: 113 non-Iran-linked transits in week 16–22 Nov",
+    "transits": null
+   },
+   "redSea": {
+    "note": "No recent daily Bab al-Mandab count found in today's reporting",
+    "transits": null
+   },
+   "sources": [
+    {
+     "name": "ICE Brent futures",
+     "url": "https://www.ice.com/products/219/brent-crude-futures/data"
+    },
+    {
+     "name": "Lloyd's List Intelligence",
+     "url": "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+    }
+   ]
+  },
   {
    "brent": 91.63,
    "brentNote": "Settlement 4 Dec (EnergyNow)",
@@ -1163,47 +1262,14 @@
      "url": "https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828"
     }
    ]
-  },
-  {
-   "brent": 91.2,
-   "brentNote": "Front-month ICE Brent at 09:00 GMT",
-   "date": "2026-12-01",
-   "hormuz": {
-    "note": "Iran says the strait stays shut; tanker attacks have cut Hormuz oil traffic by about 40% (Al Jazeera, 24 Nov)",
-    "transits": null
-   },
-   "redSea": {
-    "note": "Houthis hold Yemen's Red Sea coast and Bab al-Mandab shore after mid-November advances",
-    "transits": null
-   },
-   "sources": [
-    {
-     "name": "Engine",
-     "url": "https://engine.online/news/brent-slumps-following-some-signs-of-improved-supply-84d3"
-    },
-    {
-     "name": "Al Jazeera",
-     "url": "https://aljazeera.com/news/2026/11/24/hormuz-oil-traffic-is-down-40-percent-are-irans-tanker-attacks-working"
-    },
-    {
-     "name": "Nation Thailand (Reuters)",
-     "url": "https://www.nationthailand.com/news/world/40074120"
-    }
-   ]
   }
  ],
  "dates": {
   "items": [
    {
-    "date": "2026-12-05",
-    "label": "Televised speech by Hezbollah chief Naim Qassem",
-    "note": "amid protests over explosives case",
-    "region": "levant"
-   },
-   {
     "date": "2026-12-06",
     "label": "Eisenkot's deadline to form an Israeli government",
-    "note": "can be extended to 20 Dec",
+    "note": "or request 14-day extension to 20 Dec",
     "region": "israel"
    },
    {
@@ -1212,6 +1278,12 @@
     "note": "date not yet announced",
     "region": "saudi",
     "when": "DECEMBER"
+   },
+   {
+    "date": "2026-12-31",
+    "label": "UNIFIL mandate in southern Lebanon expires",
+    "note": "withdrawal expected in 2027",
+    "region": "levant"
    },
    {
     "date": "2027-01-01",
@@ -1229,12 +1301,8 @@
   ],
   "sources": [
    {
-    "name": "Jewish News",
-    "url": "https://www.jewishnews.co.uk/eisenkot-pushes-to-meet-6-december-deadline-to-form-government-as-netanyahu-unity-talks-falter/"
-   },
-   {
     "name": "Arab News",
-    "url": "https://arabnews.com/node/2624997/middle-east"
+    "url": "https://www.arabnews.com/middle-east/israels-eisenkot-faces-deadline-in-bid-to-end-netanyahu-era-3015407"
    },
    {
     "name": "Times of Israel",
@@ -1245,10 +1313,14 @@
     "url": "https://www.proactiveinvestors.com/companies/news/1102648/opec-keeps-oil-targets-steady-with-2027-quotas-unresolved-1102648.html"
    },
    {
-    "name": "Al-Monitor",
-    "url": "https://www.al-monitor.com/originals/2026/12/lebanon-hezbollah-protests-spread-pm-cancels-qatar-visit-berri-keeps-distance"
+    "name": "Wikipedia: 2026 Lebanon war",
+    "url": "https://en.wikipedia.org/wiki/2026_Lebanon_war"
+   },
+   {
+    "name": "Jewish News",
+    "url": "https://www.jewishnews.co.uk/eisenkot-pushes-to-meet-6-december-deadline-to-form-government-as-netanyahu-unity-talks-falter/"
    }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06"
  }
 }
