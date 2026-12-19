@@ -1,6 +1,252 @@
 {
- "syncedAt": "2026-12-18T19:11:09Z",
+ "syncedAt": "2026-12-19T05:11:06Z",
  "briefings": [
+  {
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T05:53:00+01:00",
+   "lede": "At Mar-a-Lago on Friday, Trump said a meeting with Kim Jong Un will probably be scheduled next year, while again warning Seoul that US troops could leave if it does not pay more; Lee Jae Myung pressed for faster talks on nuclear-powered submarines and nuclear fuel. North Korea's state media said Kim opened the party's year-end plenum on Dec 18, where officials have said new nuclear measures are on the agenda. Japan said it rebutted China's protest over its new security documents.",
+   "sections": [
+    {
+     "headline": "Trump expects to meet Kim next year; Pyongyang opens nuclear-focused plenum",
+     "points": [
+      "Sitting beside Lee Jae Myung at Mar-a-Lago on Dec 18, Trump said a meeting with Kim Jong Un will probably be scheduled sometime next year, venue unknown, and that he hoped the two Koreas would talk; Lee said he had never spoken with Kim, Yonhap and SBS reported.",
+      "Trump again said South Korea should pay for its own defence and that otherwise US troops may have to leave; he cited a $90 billion trade deficit and overstated troop numbers as 45,000 (about 28,500 per the Congressional Research Service), AFP reported.",
+      "National security adviser Wi Sung-lac said Lee asked for US help to speed talks on nuclear-powered submarines and on the right to enrich and reprocess nuclear fuel; no agreement or joint statement was reported.",
+      "KCNA said the Third Enlarged Plenary Meeting of the party's Ninth Central Committee convened in Pyongyang on Dec 18 with Kim presiding; a party official said earlier that decisive measures to expand the nuclear posture would be proposed there.",
+      "South Korea's JCS and Japan's defence ministry have reported no launch since the Dec 16 close-range ballistic missiles toward the Yellow Sea."
+     ],
+     "region": "korea",
+     "sources": [
+      {
+       "name": "K-Vibe / Yonhap",
+       "url": "https://korean-vibe.com/article/179553746471530"
+      },
+      {
+       "name": "Yahoo / AFP",
+       "url": "https://www.yahoo.com/news/politics/articles/trump-says-meet-n-koreas-223305588.html"
+      },
+      {
+       "name": "SBS",
+       "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008900506"
+      },
+      {
+       "name": "Korea Times",
+       "url": "https://www.koreatimes.co.kr/southkorea/politics/20261219/trump-says-he-may-meet-kim-jong-un-next-year"
+      },
+      {
+       "name": "US News / Reuters (plenum)",
+       "url": "https://www.usnews.com/news/world/articles/2026-12-18/north-korea-says-it-convened-key-party-plenary-meeting"
+      },
+      {
+       "name": "The Defense Post (nuclear measures)",
+       "url": "https://thedefensepost.com/2026/12/15/north-korea-nuclear-weapons-base/"
+      }
+     ]
+    },
+    {
+     "headline": "Beijing lodges 'serious protests' over Japan's security documents; Tokyo rebuts",
+     "points": [
+      "China's foreign ministry said it strongly deplores and firmly opposes Japan's revised security documents, approved by the cabinet on Dec 18, and has lodged serious protests, calling them a flagrant breach of Japan's defence-only policy and a serious threat to regional peace, Kyodo reported.",
+      "Tokyo said it responded by countering Beijing's arguments and asked China for a correct understanding of the strategy, Kyodo reported via Nikkei Asia.",
+      "The documents keep China as Japan's greatest strategic challenge, set about ¥66.3 trillion in defence spending for fiscal 2027–31 and push drones, long-range missiles and arms exports, Al Jazeera reported.",
+      "China's defence ministry and coast guard had not responded publicly by early Dec 19; no Chinese coast guard entry into Senkaku territorial waters has been reported since Dec 8."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "Nikkei Asia / Kyodo",
+       "url": "https://asia.nikkei.com/politics/international-relations/china-slams-japan-s-new-security-policy-as-threat-to-regional-peace"
+      },
+      {
+       "name": "Al Jazeera",
+       "url": "https://www.aljazeera.com/news-analysis/2026/12/18/drones-arms-exports-whats-in-japans-new-national-security-strategy"
+      },
+      {
+       "name": "China MFA statement (embassy copy)",
+       "url": "https://pg.china-embassy.gov.cn/eng/fyrth/"
+      },
+      {
+       "name": "Global Times",
+       "url": "https://www.globaltimes.cn/page/202612/1376525.shtml"
+      }
+     ]
+    },
+    {
+     "headline": "Trump says Bessent and Lutnick settled their chip export feud",
+     "points": [
+      "Trump told reporters at Mar-a-Lago on Dec 18 that Treasury Secretary Scott Bessent and Commerce Secretary Howard Lutnick had met, with chief of staff Stephen Miller, and straightened out their differences over Nvidia chip exports to China, Reuters reported.",
+      "At a Senate Banking hearing on Dec 17, Lutnick said Bessent and USTR Jamieson Greer ran China trade policy and were responsible for delaying export-control crackdowns; Senator Tim Scott said he would invite both to testify, NPR reported.",
+      "China's Commerce Ministry said on Dec 17 the two sides will work to extend the trade truce expiring on Jan 10; no new end date or terms have been published."
+     ],
+     "region": "uschina",
+     "sources": [
+      {
+       "name": "US News / Reuters",
+       "url": "https://www.usnews.com/news/us/articles/2026-12-18/trump-says-bessent-lutnick-straightened-out-china-chip-export-dispute"
+      },
+      {
+       "name": "NPR",
+       "url": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia"
+      },
+      {
+       "name": "The Hill",
+       "url": "https://thehill.com/homenews/administration/6290147-lutnick-blames-besent-greer-nvidia/"
+      },
+      {
+       "name": "Seattle Times / AP (MOFCOM)",
+       "url": "https://www.seattletimes.com/business/beijing-says-its-working-on-extending-trade-truce-with-the-us/"
+      }
+     ]
+    },
+    {
+     "headline": "Trump plays down Taiwan talk with Xi; PLA activity stays low",
+     "points": [
+      "Trump told Reuters that Taiwan was very little discussed at his Dec 15 dinner with Xi, after a State Department official called the line Beijing attributed to him on Taiwan's leader an inaccurate quote, Focus Taiwan reported.",
+      "The official said US policy is unchanged and guided by the Taiwan Relations Act, the three communiqués and the Six Assurances; Taiwanese officials suggested Beijing sought gains before the new US Congress sits in January, ANI reported.",
+      "Taiwan's defence ministry detected 2 PLA aircraft sorties, 1 of them in the southwestern ADIZ, plus 5 PLA navy ships and 1 official ship in the 24 hours to 6 a.m. on Dec 19.",
+      "The PORCUPINE Act to speed arms sales to Taiwan awaits Trump's signature; a US$14 billion arms package remains on hold."
+     ],
+     "region": "taiwan",
+     "sources": [
+      {
+       "name": "Focus Taiwan",
+       "url": "https://focustaiwan.tw/politics/202612180003"
+      },
+      {
+       "name": "ANI",
+       "url": "https://www.aninews.in/news/world/us/didnt-really-talk-about-taiwan-trump-downplays-beijings-readout-of-xi-dinner20261219090357/"
+      },
+      {
+       "name": "Defcon Level (Taiwan MND, 19 Dec)",
+       "url": "https://www.defconlevel.com/alert/2026-12-19-2-sorties-of-pla-aircraft-5-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+      },
+      {
+       "name": "Taipei Times (PORCUPINE Act)",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/18/2003869668"
+      }
+     ]
+    },
+    {
+     "headline": "Liaoning's record deployment continues beyond the first island chain",
+     "points": [
+      "The carrier Liaoning has been at sea for at least 60 days, its longest deployment since commissioning, and likely remains at sea, the American Enterprise Institute's China & Taiwan Update said on Dec 18.",
+      "It sailed with two Type 055 destroyers and a Type 052D destroyer and passed the Miyako, Luzon and Basilan straits, AEI said; Global Times said it relied on supply ships rather than shore bases.",
+      "Wang Yi chairs the seventh China–Central Asia foreign ministers' meeting in Quanzhou, Fujian, on Dec 20–21, China's foreign ministry said."
+     ],
+     "region": "china",
+     "sources": [
+      {
+       "name": "AEI China & Taiwan Update, 18 Dec",
+       "url": "https://www.aei.org/commentary/china-taiwan-update-december-18-2026/"
+      },
+      {
+       "name": "The Defense Post (Liaoning)",
+       "url": "https://thedefensepost.com/2026/12/18/china-liaoning-carrier-run/"
+      },
+      {
+       "name": "China MFA briefing, 17 Dec (consulate copy)",
+       "url": "https://losangeles.china-consulate.gov.cn/eng/confenrence/202612/t20261217_12081821.htm"
+      }
+     ]
+    },
+    {
+     "headline": "No new clash; Manila's military still flags wider Chinese reach",
+     "points": [
+      "No new confrontation between Chinese and Philippine vessels has been reported since the Dec 5 water cannon incident off Ilocos Norte, which China says was lawful.",
+      "The Armed Forces of the Philippines said Chinese military, coast guard, militia and research ships expanded operations in 2026 to the Philippine Rise and the Northern Islands, and counted 26 Chinese navy and coast guard ships at four features from Dec 8 to 14.",
+      "Defence Secretary Gilberto Teodoro has forecast more aggressive Chinese actions in the West Philippine Sea in 2027, the Philippine News Agency reported."
+     ],
+     "region": "scs",
+     "sources": [
+      {
+       "name": "The Defense Post",
+       "url": "https://thedefensepost.com/2026/12/17/chinese-forces-philippines-pacific-side/"
+      },
+      {
+       "name": "GMA News (AFP count)",
+       "url": "https://www.gmanetwork.com/news/topstories/nation/1012782/afp-monitors-26-chinese-vessels-in-wps-over-past-week/story/"
+      },
+      {
+       "name": "PNA",
+       "url": "https://www.pna.gov.ph/article/teodoro-forecasts-more-aggressive-chinese-actions-in-wps-in-2027"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "Trump says Taiwan was little discussed with Xi; quiet skies",
+     "region": "taiwan"
+    },
+    {
+     "level": "tense",
+     "line": "No new clash reported since Dec 5",
+     "region": "scs"
+    },
+    {
+     "level": "tense",
+     "line": "Beijing protests Japan's documents; Tokyo pushes back",
+     "region": "ecs"
+    },
+    {
+     "level": "escalating",
+     "line": "Plenum opens on nuclear buildup; Trump eyes Kim talks in 2027",
+     "region": "korea"
+    },
+    {
+     "level": "tense",
+     "line": "Trump says chip feud settled; no truce terms yet",
+     "region": "uschina"
+    },
+    {
+     "level": "tense",
+     "line": "Liaoning still at sea past 60 days",
+     "region": "china"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-17",
+     "region": "taiwan",
+     "text": "US State Dept official calls China's quote of Trump on Taiwan inaccurate"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "ecs",
+     "text": "Japan's cabinet approves security documents; China lodges serious protests"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "korea",
+     "text": "KCNA: Kim opens party's year-end plenum, with nuclear measures expected"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "korea",
+     "text": "Lee–Trump summit at Mar-a-Lago; Trump expects Kim meeting next year"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "uschina",
+     "text": "Trump says Bessent and Lutnick 'straightened out' Nvidia chip dispute"
+    },
+    {
+     "date": "2026-12-19",
+     "region": "taiwan",
+     "text": "Taiwan MND: 2 PLA sorties, 5 navy ships, 1 official ship"
+    }
+   ],
+   "title": "Trump eyes Kim meeting in 2027 as Pyongyang opens its year-end plenum",
+   "type": "daily",
+   "watch": [
+    "Decisions on the nuclear posture when North Korea's plenum ends",
+    "Any follow-up on submarines, fuel and troop costs after the Lee–Trump summit",
+    "Whether China's defence ministry or coast guard act on Japan's documents",
+    "Terms and new end date of a truce extension before Jan 10"
+   ],
+   "id": "daily-2026-12-19"
+  },
   {
    "date": "2026-12-18",
    "generatedAt": "2026-12-18T19:58:00+01:00",
@@ -259,240 +505,6 @@
     "Terms and new end date of a truce extension before Jan 10"
    ],
    "id": "daily-2026-12-18"
-  },
-  {
-   "date": "2026-12-17",
-   "generatedAt": "2026-12-17T20:08:00+01:00",
-   "lede": "At a combative Senate Banking hearing on Thursday, Commerce Secretary Howard Lutnick said the decision to keep Singapore's Megaspeed off the Entity List was not his, pointing to the trade team led by Treasury Secretary Bessent and USTR Greer, and said he expects indictments in the chip smuggling probe very soon. Earlier, China's foreign ministry lodged solemn representations with Japan over the economic pact Tokyo and Taipei signed on Wednesday, as Japan's ruling bloc cleared revised security documents for cabinet approval on Friday. President Lee Jae Myung meets Trump at Mar-a-Lago on Friday, US time.",
-   "sections": [
-    {
-     "headline": "Lutnick deflects blame for Nvidia chips reaching China",
-     "points": [
-      "Commerce Secretary Howard Lutnick testified for more than three hours before the Senate Banking Committee on Dec 17 over how advanced Nvidia AI chips reached China, CBS News and Yahoo Finance reported.",
-      "He said the decision not to put Singapore-based Megaspeed, suspected of diverting chips to China, on the Entity List was not his, and that the trade team running China ties, Treasury Secretary Scott Bessent and USTR Jamieson Greer, was responsible for such listings; he called himself the implementer of their policy.",
-      "Lutnick said he expects businesswoman Alice Huang and an associate, Kang Wei, to be indicted very soon after work by Commerce and the Justice Department, AP reported; he conceded that smuggling happens but said his department had tightened enforcement.",
-      "Ranking member Elizabeth Warren said Commerce went all in to boost Nvidia; Lutnick agreed to share his communications with Nvidia CEO Jensen Huang with the committee.",
-      "A US official has said there is no change to chip export policy after the Doral dinner, and no extension of the trade truce past Jan 10 has been announced."
-     ],
-     "region": "uschina",
-     "sources": [
-      {
-       "name": "CBS News",
-       "url": "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/"
-      },
-      {
-       "name": "PBS / AP",
-       "url": "https://www.pbs.org/newshour/politics/watch-live-lutnick-faces-senate-questioning-on-oversight-of-nvidia-chip-exports-to-china"
-      },
-      {
-       "name": "Yahoo Finance",
-       "url": "https://finance.yahoo.com/technology/live/lutnick-hearing-live-updates-commerce-secretary-to-face-senate-grilling-over-nvidia-chip-scandal-140053493.html"
-      },
-      {
-       "name": "Yahoo News (live)",
-       "url": "https://www.yahoo.com/news/politics/live/commerce-secretary-howard-lutnick-testifies-before-congress-about-nvidia-today--follow-live-updates-120000675.html"
-      },
-      {
-       "name": "CNBC",
-       "url": "https://www.cnbc.com/2026/12/16/us-export-more-chips-china.html"
-      }
-     ]
-    },
-    {
-     "headline": "China lodges protest with Japan over Taiwan economic pact",
-     "points": [
-      "China's foreign ministry said on Dec 17 it had made solemn representations to Japan over the Taiwan–Japan Economic Framework Agreement, urging Tokyo to uphold the one-China principle, halt provocations and stop crossing the line on Taiwan.",
-      "Spokesperson Guo Jiakun said China firmly opposes official or sovereignty-implying agreements between its diplomatic partners and Taiwan, and that the DPP's bid to seek independence through foreign support under the guise of trade would fail, CNA reported.",
-      "The pact, signed in Tokyo on Dec 16 by the quasi-official Taiwan–Japan Relations Association and Japan–Taiwan Exchange Association, covers economic resilience, easier trade, chips, AI, digital trade and disaster risk reduction.",
-      "A US official told CNBC and ABC News there is no change to US Taiwan policy after the Doral dinner; Taiwan's foreign ministry has accused Beijing of distorting the facts in Xinhua's account that Trump does not support Taiwan's leader.",
-      "Taiwan's defence ministry detected 2 PLA aircraft sorties, both in the southwestern ADIZ, plus 7 PLA navy ships and 1 official ship in the 24 hours to 6 a.m. on Dec 16; the Dec 17 bulletin could not be retrieved."
-     ],
-     "region": "taiwan",
-     "sources": [
-      {
-       "name": "CNA via Kiosk News",
-       "url": "https://kiosknews.app/article/89cf6fcba5ac984f"
-      },
-      {
-       "name": "MakaluKhabar (MFA remarks)",
-       "url": "https://english.makalukhabar.com/china-lodges-protest-with-japan-over-taiwan-related-agreement/"
-      },
-      {
-       "name": "The News",
-       "url": "https://www.thenews.com.pk/latest/1427989-japans-new-taiwan-deal-draws-strong-response-from-china"
-      },
-      {
-       "name": "ABC News",
-       "url": "https://abcnews.com/Politics/trump-tells-xi-us-export-chips-china-chinese/story?id=138974735"
-      },
-      {
-       "name": "Korea Times",
-       "url": "https://www.koreatimes.co.kr/world/20261216/taiwan-japan-sign-economic-pact-covering-semiconductors-ai"
-      },
-      {
-       "name": "Defcon Level (Taiwan MND figures)",
-       "url": "https://www.defconlevel.com/alert/2026-12-16-2-sorties-of-pla-aircraft-7-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
-      }
-     ]
-    },
-    {
-     "headline": "Kim orders more missile output as Lee heads to Mar-a-Lago",
-     "points": [
-      "KCNA said Kim Jong Un visited a factory making small guided missiles on Dec 16 and ordered it to steadily expand production capacity in 2027; NK News said the plant is likely near the Chinese border.",
-      "The visit came the same day South Korea's Joint Chiefs of Staff reported several close-range ballistic missiles fired from the Jongju area toward the Yellow Sea, the third launch day in a week.",
-      "President Lee Jae Myung meets Trump at Mar-a-Lago on Dec 18, US time, seeking progress on nuclear-powered submarines and wartime operational control; US experts told the Korea Times an early resumption of talks with Pyongyang remains uncertain.",
-      "The UN General Assembly adopted its resolution on North Korean human rights without US support for the first time, with Washington abstaining over ICC references, NK News reported. No new launch was reported on Dec 17."
-     ],
-     "region": "korea",
-     "sources": [
-      {
-       "name": "NK News (factory)",
-       "url": "https://www.nknews.org/2026/12/at-guided-missile-factory-kim-jong-un-orders-increased-production-in-2027/"
-      },
-      {
-       "name": "NK News (UN resolution)",
-       "url": "https://www.nknews.org/2026/12/un-adopts-resolution-on-north-korea-human-rights-without-us-support-a-first/"
-      },
-      {
-       "name": "Korea Times",
-       "url": "https://www.koreatimes.co.kr/foreignaffairs/others/20261217/lee-to-seek-progress-on-nuclear-submarines-opcon-as-trump-eyes-investment-pledges-us-experts"
-      },
-      {
-       "name": "Korea JoongAng Daily",
-       "url": "https://www.koreajoongangdaily.com/korea/north-korea-fires-ballistic-missiles-after-trump-xi-discuss-korean-peninsula/13027100"
-      }
-     ]
-    },
-    {
-     "headline": "Japan's ruling bloc approves revised security documents",
-     "points": [
-      "Japan's ruling coalition approved changes to the three key security documents on Dec 17, paving the way for cabinet approval on Dec 18, the Japan Times reported.",
-      "The Japan Innovation Party dropped its demand for an exception allowing nuclear weapons into Japan in emergencies; the texts say Japan will uphold the three non-nuclear principles while making US extended deterrence more effective, Jiji Press reported.",
-      "The overhaul, a year ahead of schedule, centres on deterrence by denial, with more drones, long-range standoff missiles and AI-assisted command, and sets about ¥66.3 trillion in defence spending for 2027–31.",
-      "Kyodo has reported that the drafts keep China as Japan's greatest strategic challenge; China's defence and foreign ministries have criticised Japan's planned long-range strike capabilities. No new entry by Chinese coast guard ships into Senkaku territorial waters has been reported since Dec 8."
-     ],
-     "region": "ecs",
-     "sources": [
-      {
-       "name": "Japan Times",
-       "url": "https://www.japantimes.co.jp/news/2026/12/17/japan/politics/security-documents-preview/"
-      },
-      {
-       "name": "Nippon.com / Jiji Press",
-       "url": "https://nippon.com/en/articles/-/59062"
-      },
-      {
-       "name": "Herald Corp / Kyodo",
-       "url": "https://biz.heraldcorp.com/article/10968962"
-      },
-      {
-       "name": "China Daily HK",
-       "url": "https://www.chinadailyhk.com/article/644302"
-      }
-     ]
-    },
-    {
-     "headline": "Manila says Chinese forces now reach its Pacific side",
-     "points": [
-      "China's military, coast guard, maritime militia and research ships have expanded operations to the Philippine Rise east of Luzon and the Northern Islands, AFP spokesperson Rear Adm. Roy Vincent Trinidad said, as reported by GMA News and The Defense Post; he said China shifted from presence by numbers to presence by capability in 2026.",
-      "Defence Secretary Gilberto Teodoro forecast more aggressive Chinese actions in the West Philippine Sea in 2027, the Philippine News Agency reported.",
-      "The AFP counted 26 Chinese navy and coast guard ships at four key features from Dec 8 to 14: 10 at Scarborough Shoal, 7 at Second Thomas Shoal, 4 at Sabina Shoal and 3 near Thitu.",
-      "No new confrontation has been reported since the Dec 5 water cannon incident off Luzon, which China says was lawful."
-     ],
-     "region": "scs",
-     "sources": [
-      {
-       "name": "The Defense Post",
-       "url": "https://thedefensepost.com/2026/12/17/chinese-forces-philippines-pacific-side/"
-      },
-      {
-       "name": "GMA News (Dec 16)",
-       "url": "https://www.gmanetwork.com/news/topstories/nation/1012809/china-expands-military-ops-to-ph-rise-northern-islands-afp/story/"
-      },
-      {
-       "name": "PNA",
-       "url": "https://www.pna.gov.ph/article/teodoro-forecasts-more-aggressive-chinese-actions-in-wps-in-2027"
-      },
-      {
-       "name": "PhilNews",
-       "url": "https://philnews.ph/2026/12/16/teodoro-abukuma-class-destroyer-escorts-2027"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "tense",
-     "line": "Beijing protests Taiwan–Japan pact; US says policy unchanged",
-     "region": "taiwan"
-    },
-    {
-     "level": "tense",
-     "line": "No new incident; Teodoro expects more pressure in 2027",
-     "region": "scs"
-    },
-    {
-     "level": "tense",
-     "line": "Ruling bloc approves security documents; cabinet on Friday",
-     "region": "ecs"
-    },
-    {
-     "level": "escalating",
-     "line": "Kim orders more missile output; Lee meets Trump Friday",
-     "region": "korea"
-    },
-    {
-     "level": "tense",
-     "line": "Lutnick grilled over Nvidia chips; no truce extension",
-     "region": "uschina"
-    },
-    {
-     "level": "tense",
-     "line": "Beijing's Doral readout contested; PLA loyalty drive",
-     "region": "china"
-    }
-   ],
-   "timeline": [
-    {
-     "date": "2026-12-16",
-     "region": "taiwan",
-     "text": "Taiwan and Japan sign Economic Framework Agreement in Tokyo"
-    },
-    {
-     "date": "2026-12-16",
-     "region": "korea",
-     "text": "JCS: North Korea fires close-range ballistic missiles toward Yellow Sea"
-    },
-    {
-     "date": "2026-12-16",
-     "region": "korea",
-     "text": "KCNA: Kim orders guided-missile factory to expand production in 2027"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "ecs",
-     "text": "Japan's LDP and Ishin approve revised security documents, keep non-nuclear principles"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "taiwan",
-     "text": "China lodges solemn representations with Japan over Taiwan–Japan pact"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "uschina",
-     "text": "Lutnick tells Senate the Megaspeed listing call was the trade team's, not his"
-    }
-   ],
-   "title": "Lutnick blames trade team for Nvidia chip leak as Beijing protests Taiwan–Japan pact",
-   "type": "daily",
-   "watch": [
-    "Japan's cabinet approval of its security documents on Dec 18 and Beijing's reaction",
-    "Lee–Trump summit at Mar-a-Lago on Dec 18 and any further North Korean launches before the plenum",
-    "Indictments in the chip smuggling probe and any move on Nvidia's China licences",
-    "Any truce extension before Jan 10"
-   ],
-   "id": "daily-2026-12-17"
   },
   {
    "date": "2026-12-13",
@@ -779,6 +791,15 @@
  ],
  "events": [
   {
+   "date": "2026-12-19",
+   "lat": 23.6,
+   "lon": 119.9,
+   "region": "taiwan",
+   "source": "Defcon Level (Taiwan MND)",
+   "title": "Taiwan MND: 2 PLA sorties (1 in southwestern ADIZ), 5 PLA navy ships and 1 official ship",
+   "url": "https://www.defconlevel.com/alert/2026-12-19-2-sorties-of-pla-aircraft-5-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+  },
+  {
    "date": "2026-12-18",
    "lat": 23.8,
    "lon": 119.9,
@@ -840,6 +861,24 @@
    "source": "Taipei Times",
    "title": "Taiwan's MAC (Shen Yu-chung): Beijing has tried to speak for Washington with distorted remarks; US calls quote inaccurate",
    "url": "https://www.taipeitimes.com/News/front/archives/2026/12/19/2003869728"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 39.02,
+   "lon": 125.75,
+   "region": "korea",
+   "source": "US News / Reuters",
+   "title": "KCNA: Kim Jong Un opens the party's year-end plenum in Pyongyang; nuclear buildup measures expected",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-18/north-korea-says-it-convened-key-party-plenary-meeting"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 35.672,
+   "lon": 139.742,
+   "region": "ecs",
+   "source": "Nikkei Asia / Kyodo",
+   "title": "Tokyo says it rebutted China's 'serious protests' over its revised security documents (Kyodo)",
+   "url": "https://asia.nikkei.com/politics/international-relations/china-slams-japan-s-new-security-policy-as-threat-to-regional-peace"
   },
   {
    "date": "2026-12-17",
@@ -1209,42 +1248,6 @@
    "source": "Korea Herald / Yonhap",
    "title": "KCNA: Kim Jong Un inspects new grain factory in Hwangju County, calls for national grain storage system",
    "url": "https://www.koreaherald.com/article/10968471"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 25.04,
-   "lon": 121.52,
-   "region": "taiwan",
-   "source": "Taipei Times",
-   "title": "DPP legislator Wang Ting-yu: six new F-16Vs for Taiwan seen in Texas readied for ferry flight (Taipei Times)",
-   "url": "https://www.taipeitimes.com/News/front/archives/2026/12/13/2003869366"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 39.02,
-   "lon": 125.75,
-   "region": "korea",
-   "source": "US News / Reuters",
-   "title": "North Korea's Kim Jong Sik (KCNA): sites of Japan's long-range strike weapons to be 'major targets'",
-   "url": "https://www.usnews.com/news/world/articles/2026-12-12/north-korea-warns-japans-missile-deployments-will-become-targets-for-its-strategic-weapons"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 23.7,
-   "lon": 119.9,
-   "region": "taiwan",
-   "source": "Taiwan MND",
-   "title": "Taiwan MND: no PLA aircraft detected; 7 navy ships and 2 official ships around Taiwan",
-   "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59458"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 14.55,
-   "lon": 121,
-   "region": "scs",
-   "source": "Manila Times",
-   "title": "Philippine Foreign Secretary Lazaro says her department keeps up dialogue with China amid sea tensions",
-   "url": "https://www.manilatimes.net/2026/12/12/news/dfa-maintains-dialogue-with-china-amid-maritime-tensions/2488742"
   }
  ],
  "mapdata": {
@@ -1373,32 +1376,26 @@
     "url": "https://www.gmanetwork.com/news/topstories/nation/1012782/afp-monitors-26-chinese-vessels-in-wps-over-past-week/story/"
    },
    {
-    "name": "Taiwan MND figures, 18 Dec (Defcon Level)",
-    "url": "https://www.defconlevel.com/alert/2026-12-18-3-sorties-of-pla-aircraft-6-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+    "name": "Taiwan MND figures, 19 Dec (Defcon Level)",
+    "url": "https://www.defconlevel.com/alert/2026-12-19-2-sorties-of-pla-aircraft-5-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
    },
    {
-    "name": "The Defense Post (Liaoning, 18 Dec)",
-    "url": "https://thedefensepost.com/2026/12/18/china-liaoning-carrier-run/"
+    "name": "AEI China & Taiwan Update (Liaoning, 18 Dec)",
+    "url": "https://www.aei.org/commentary/china-taiwan-update-december-18-2026/"
    }
   ],
   "standoffs": [],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  },
  "stats": {
   "dates": {
    "items": [
     {
-     "date": "2026-12-18",
-     "label": "Lee Jae Myung and Trump summit at Mar-a-Lago",
-     "note": "4 p.m. Florida time; nuclear subs, OPCON on agenda",
-     "region": "korea"
-    },
-    {
-     "date": "2026-12-25",
-     "label": "North Korea's year-end party plenum to adopt nuclear buildup measures",
-     "note": "KCNA; date not yet announced",
+     "date": "2026-12-19",
+     "label": "North Korea's year-end party plenum on nuclear buildup measures",
+     "note": "KCNA: opened Dec 18; end date not announced",
      "region": "korea",
-     "when": "LATE DEC"
+     "when": "UNDER WAY"
     },
     {
      "date": "2026-12-28",
@@ -1427,6 +1424,13 @@
      "when": "EARLY MARCH"
     },
     {
+     "date": "2027-06-30",
+     "label": "Possible Trump–Kim Jong Un meeting",
+     "note": "Trump: likely scheduled next year; venue unknown",
+     "region": "korea",
+     "when": "2027"
+    },
+    {
      "date": "2027-08-01",
      "label": "PLA's 100th anniversary",
      "note": "the year US officials say Xi wants the PLA able to take Taiwan",
@@ -1440,7 +1444,7 @@
      "when": "H2 2027"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "nk": {
    "launches": [
@@ -1723,13 +1727,6 @@
   },
   "pla": {
    "days": [
-    {
-     "aircraft": 22,
-     "crossed": 14,
-     "date": "2026-11-04",
-     "official": 5,
-     "ships": 7
-    },
     {
      "aircraft": 21,
      "crossed": 19,
@@ -2037,6 +2034,13 @@
      "date": "2026-12-18",
      "official": 1,
      "ships": 6
+    },
+    {
+     "aircraft": 2,
+     "crossed": 1,
+     "date": "2026-12-19",
+     "official": 1,
+     "ships": 5
     }
    ],
    "note": "Bulletin date; each count covers the 24 hours to 6 a.m. (UTC+8). 'crossed' = sorties that crossed the median line or entered the ADIZ.",
@@ -2046,15 +2050,15 @@
      "url": "https://air.mnd.gov.tw/EN/News/News_List.aspx?CID=214"
     },
     {
-     "name": "Taiwan MND figures, 18 Dec (Defcon Level)",
-     "url": "https://www.defconlevel.com/alert/2026-12-18-3-sorties-of-pla-aircraft-6-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
+     "name": "Taiwan MND figures, 19 Dec (Defcon Level)",
+     "url": "https://www.defconlevel.com/alert/2026-12-19-2-sorties-of-pla-aircraft-5-plan-vessels-and-1-official-ship-operating-around-taiwan-detected-up-until-6-a-m-utc-8-today"
     },
     {
      "name": "Taiwan MND, 17 Dec",
      "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59471"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "ships": {
    "months": [

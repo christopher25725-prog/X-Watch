@@ -1,6 +1,183 @@
 {
- "syncedAt": "2026-12-18T19:11:09Z",
+ "syncedAt": "2026-12-19T05:11:06Z",
  "briefings": [
+  {
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T04:45:00Z",
+   "lede": "The Houthis said they hit a Riyadh refinery and power station and energy sites in Jazan and the Eastern Province; Saudi authorities confirmed only a projectile strike on a power substation in Jazan. Brent settled at $90.01 on Friday, up about 6% on the week after a wave of tanker attacks, as Iran's army said two more 'violating' tankers hit mines east of Hormuz and the US announced new sanctions on Iran's petroleum trade. The UN Security Council backed a phased UNIFIL withdrawal from Lebanon, and Benjamin Netanyahu is due to address a rally against Gadi Eisenkot's government in Tel Aviv on Saturday.",
+   "sections": [
+    {
+     "headline": "Houthis claim strikes on Saudi energy sites; Jazan substation hit",
+     "points": [
+      "Houthi military spokesman Yahya Saree said on Friday the group carried out five operations, naming the Riyadh refinery and its distillation towers, a Riyadh power station, a refinery and power station in Jazan, and the Hawiyah gas facility in the Eastern Province; there was no independent confirmation.",
+      "Coalition spokesman Turki Al-Malki said a Houthi projectile hit a power distribution station in Al-Madaya, Jazan; an Energy Ministry source said it caused a transformer fire and a brief, limited outage with no injuries.",
+      "Saudi Civil Defence lifted an emergency alert in Jazan about an hour after issuing it, Gulf News reported.",
+      "Saudi Arabia joined Germany, France, Britain, Italy, Egypt, Pakistan and Turkey at a foreign ministers' meeting in Berlin that called for unimpeded navigation through Hormuz and Bab al-Mandab; the group plans to meet next in Egypt in early 2027."
+     ],
+     "region": "saudi",
+     "sources": [
+      {
+       "name": "Geo TV (AFP, 19 Dec)",
+       "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast"
+      },
+      {
+       "name": "Gulf News (live, 19 Dec)",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+      },
+      {
+       "name": "US News (Reuters, 18 Dec)",
+       "url": "https://www.usnews.com/news/world/articles/2026-12-18/yemens-houthis-say-they-targeted-energy-facilities-across-saudi-arabia"
+      }
+     ]
+    },
+    {
+     "headline": "Iran says two more tankers hit mines; Brent settles above $90",
+     "points": [
+      "Iran's army navy said two tankers caught fire and stopped after hitting mines in a 'forbidden' zone east of the Strait of Hormuz, claiming they had switched off tracking systems and ignored warnings; the vessels were not named.",
+      "Iran's Persian Gulf Strait Authority said ships that crossed without coordination in the past five months may get 'special consideration' if they take remedial steps by 31 December, and warned of fines, detention or seizure otherwise.",
+      "The US announced new sanctions targeting Iran's petroleum and petrochemical trade, the State Department said; an AFP tally counted at least 200 confirmed attacks on merchant ships in and around Hormuz since the war began.",
+      "UKMTO said Hormuz traffic over the past week was about 80% below pre-war levels, confirming 174 crossings against 209 reported by the US.",
+      "Brent settled at $90.01 on Friday, up 6.2% on the week, as tanker attacks and a fall in US crude stocks lifted prices; Iranian state media said a gunman killed two worshippers after Friday prayers in Zirkuh, South Khorasan, with no sign of terrorism."
+     ],
+     "region": "iran",
+     "sources": [
+      {
+       "name": "Telangana Today (IANS, 19 Dec)",
+       "url": "https://telanganatoday.com/iran-says-tankers-hit-naval-mines-2"
+      },
+      {
+       "name": "The New Arab (live, 18 Dec)",
+       "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+      },
+      {
+       "name": "Gulf News (live, 19 Dec)",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+      },
+      {
+       "name": "EnergyNow (Brent close)",
+       "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+      },
+      {
+       "name": "KSAT (AP, 18 Dec)",
+       "url": "https://www.ksat.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
+      }
+     ]
+    },
+    {
+     "headline": "Fighting continues south-east of Taiz as UN warns of worsening conditions",
+     "points": [
+      "Major fighting between government forces and the Houthis continued south-east of Taiz on Friday, The New Arab reported; the government has not confirmed the Houthi claim to the al-Shaqab and Kahlan fronts.",
+      "A spokesman for the Houthi-run health ministry said an air strike in Taiz province killed two children and wounded a child and a woman, blaming Saudi Arabia; Riyadh did not comment.",
+      "The Houthis said they also attacked Saudi troop concentrations in Taiz and al-Jawf provinces.",
+      "The UN said conditions in besieged Taiz are deteriorating fast and a 300-tonne food convoy that left Aden on 4 December still awaits clearances; the WHO counts more than 2,780 killed since fighting resumed in August.",
+      "Taiz city, Aden and Marib city remain government-held."
+     ],
+     "region": "yemen",
+     "sources": [
+      {
+       "name": "KSAT (AP, 18 Dec)",
+       "url": "https://www.ksat.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
+      },
+      {
+       "name": "The New Arab (live, 18 Dec)",
+       "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+      },
+      {
+       "name": "Geo TV (AFP, 19 Dec)",
+       "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast"
+      }
+     ]
+    },
+    {
+     "headline": "UN backs phased UNIFIL withdrawal; Kataib Hezbollah disputes seizures",
+     "points": [
+      "The UN Security Council adopted a French-drafted resolution letting UNIFIL continue some tasks during a phased withdrawal ending in late 2027, with its mandate ending on 31 December and a 31 March deadline to decide on later support for Lebanon.",
+      "Prime Minister Nawaf Salam said the decision helps avoid a security vacuum; Hezbollah said it ignores Israel's occupation of parts of south Lebanon.",
+      "The Council also extended the UN observer mission in the Golan Heights by six months.",
+      "In Iraq, Kataib Hezbollah said the seizure of its weapons breached an arms-control deal, while Prime Minister Ali al-Zaidi said all armed groups must come under state control; dozens of the group's fighters headed to new bases for reassignment."
+     ],
+     "region": "levant",
+     "sources": [
+      {
+       "name": "The New Arab (live, 18 Dec)",
+       "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+      },
+      {
+       "name": "Gulf News (live, 19 Dec)",
+       "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+      },
+      {
+       "name": "Asharq Al-Awsat (Kataib Hezbollah)",
+       "url": "https://english.aawsat.com/arab-world/5353898-dozens-iraqi-kataib-hezbollah-fighters-head-bases-reassignment"
+      },
+      {
+       "name": "Naharnet (Hezbollah on UN vote)",
+       "url": "https://www.byteseu.com/2598056/"
+      }
+     ]
+    },
+    {
+     "headline": "Netanyahu to address Tel Aviv rally; Eisenkot says troops stay in Gaza",
+     "points": [
+      "Benjamin Netanyahu called a mass rally in Tel Aviv for Saturday against Gadi Eisenkot's government and said he would be the main speaker, urging supporters not to use violence.",
+      "Police arrested 11 people after a Jerusalem protest on Thursday turned violent; Kan said two of its journalists were assaulted and Public Security Minister Yair Golan blamed Netanyahu for inciting the violence.",
+      "Eisenkot condemned the violence as racist; his government won a Knesset confidence vote on 10 December with outside support from the United Arab List (Ra'am).",
+      "Eisenkot said Israel will not leave Gaza for the foreseeable future, AFP reported."
+     ],
+     "region": "israel",
+     "sources": [
+      {
+       "name": "Al Jazeera (protests, 18 Dec)",
+       "url": "https://www.aljazeera.com/news/2026/12/18/israel-arrests-11-as-right-wing-protests-turn-violent"
+      },
+      {
+       "name": "Haaretz (Netanyahu rally)",
+       "url": "https://www.haaretz.com/israel-news/israel-politics/2026-12-18/ty-article/.premium/golan-blames-netanyahu-for-protest-violence-after-attacks-on-journalists/000001a2-87ee-d92c-a9e3-dfef3d250000"
+      },
+      {
+       "name": "Al-Monitor (AFP, Eisenkot on Gaza)",
+       "url": "https://www.al-monitor.com/originals/2026/12/eisenkot-says-israel-wont-leave-gaza-foreseeable-future"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "escalating",
+     "line": "Houthis claim Riyadh refinery; Jazan substation hit",
+     "region": "saudi"
+    },
+    {
+     "level": "escalating",
+     "line": "Army says 2 tankers hit mines; new US sanctions",
+     "region": "iran"
+    },
+    {
+     "level": "escalating",
+     "line": "Taiz fighting goes on; 2 children killed, Houthis say",
+     "region": "yemen"
+    },
+    {
+     "level": "tense",
+     "line": "UNSC backs phased UNIFIL exit; KH disputes seizures",
+     "region": "levant"
+    },
+    {
+     "level": "tense",
+     "line": "Netanyahu to address anti-government rally",
+     "region": "israel"
+    }
+   ],
+   "title": "Houthis claim Riyadh refinery strike as Brent ends week above $90",
+   "type": "daily",
+   "watch": [
+    "Saturday's Netanyahu-led rally in Tel Aviv and whether it stays peaceful.",
+    "Whether Saudi Arabia confirms damage at the Riyadh refinery or Hawiyah gas plant the Houthis claimed.",
+    "More tanker strikes around Hormuz ahead of Iran's 31 December deadline for uncoordinated ships.",
+    "Government confirmation or denial of Houthi gains south-east of Taiz."
+   ],
+   "id": "daily-2026-12-19"
+  },
   {
    "date": "2026-12-18",
    "generatedAt": "2026-12-18T18:58:00Z",
@@ -238,236 +415,6 @@
     "Saturday's pro-Netanyahu rally in Tel Aviv after a week of road-blocking protests."
    ],
    "id": "daily-2026-12-18"
-  },
-  {
-   "date": "2026-12-17",
-   "generatedAt": "2026-12-17T18:43:33Z",
-   "lede": "At least eight oil tankers were hit across the Middle East in 24 hours, the most in a single day since the war began, Reuters reported, from Hormuz and Fujairah to Basra and off Djibouti, where up to seven sailors from the sunk Lilac are missing. Iraqi counterterrorism forces entered Jurf al-Sakhr as Kataib Hezbollah fighters left, while Yemen's army claimed gains around besieged Taiz and Saudi Arabia reported more Houthi missiles and drones downed.",
-   "sections": [
-    {
-     "headline": "Eight tankers hit in a day as the IRGC enforces a new phase of Hormuz control",
-     "points": [
-      "Reuters, citing maritime security sources, counted at least eight oil tankers hit across the region in the 24 hours to Thursday, the most in one day since the war began in February; six were carrying crude.",
-      "UKMTO said a tanker was struck near the Strait of Hormuz early Thursday and the crew was safe; Iran's army, via IRIB, said it hit a mine after entering a prohibited zone with its tracking systems off.",
-      "The IRGC Navy said four tankers caught fire on Wednesday and announced a new phase of control in which owners and captains face prosecution; the claims could not be verified.",
-      "Mohsen Rezaei of the Supreme National Security Council said forces had orders to break the US blockade, and the head of the army's strategic studies centre said Iran might strike US blockade ships pre-emptively; Tehran says Hormuz could reopen within two days if Washington honours the Islamabad memorandum.",
-      "Brent traded above $88 on Thursday, up about 5% over two days, Quartz reported, also citing an unexpected fall in US crude stocks."
-     ],
-     "region": "iran",
-     "sources": [
-      {
-       "name": "Business Recorder (Reuters, 8 tankers)",
-       "url": "https://www.brecorder.com/news/40454104/iran-hits-at-least-eight-oil-tankers-in-a-day-sources-say"
-      },
-      {
-       "name": "Anadolu/A News (Iranian army claim)",
-       "url": "https://www.anews.com.tr/middle-east/2026/12/17/tanker-catches-fire-after-striking-naval-mine-in-strait-of-hormuz-iranian-army-says"
-      },
-      {
-       "name": "Korea Times (Reuters, IRGC claim)",
-       "url": "https://www.koreatimes.co.kr/world/20261217/iran-says-oil-tankers-on-fire-in-hormuz-announces-new-phase-of-management"
-      },
-      {
-       "name": "Asharq Al-Awsat (Rezaei, Araghchi)",
-       "url": "https://english.aawsat.com/world/5353212-iran-taking-concrete-steps-break-us-blockade-still-open-talks"
-      },
-      {
-       "name": "Quartz (oil, 17 Dec)",
-       "url": "https://qz.com/oil-prices-tanker-attacks-middle-east-supply-121726"
-      }
-     ]
-    },
-    {
-     "headline": "Lilac crew still missing; Yemen army claims gains around besieged Taiz",
-     "points": [
-      "The Saudi-linked tanker Lilac sank after a projectile strike about 33 nautical miles northeast of Djibouti on Wednesday; Djibouti said 19 of 26 aboard were rescued and seven are missing. No group has claimed it; maritime sources said the Houthis may be responsible.",
-      "Army spokesman Majed al-Nuzaili said government forces seized positions southwest of Jabal Sabr in Taiz, repelled attacks on the northeastern and western fronts and downed two Houthi drones; the claims could not be verified.",
-      "Residents, medical workers and women protested in Taiz for a third day demanding an end to the siege; UN rights chief Volker Türk warned of a humanitarian catastrophe unfolding, and OCHA says commercial supplies to the city have fallen about 80%.",
-      "Defence Minister Taher al-Aqili called lifting the Taiz siege an urgent priority at a meeting in Aden; the government links recent drone strikes on Aden's coastguard headquarters to its interception of Iranian arms shipments.",
-      "Houthi-side officials reported air strikes on Sanaa's Bani al-Harith district. No change in control of Taiz city, Aden or Marib city was reported."
-     ],
-     "region": "yemen",
-     "sources": [
-      {
-       "name": "Maritime Executive (tanker sinks)",
-       "url": "https://maritime-executive.com/article/tanker-sinks-after-attack-in-the-red-sea"
-      },
-      {
-       "name": "Arab News (Taiz, 17 Dec)",
-       "url": "https://www.arabnews.com/middle-east/yemeni-military-seizes-key-positions-in-taiz-repels-houthi-attacks-3016860"
-      },
-      {
-       "name": "The National (Taiz protests)",
-       "url": "https://www.thenationalnews.com/news/mena/2026/12/17/protests-in-yemens-taiz-as-un-warns-of-humanitarian-catastrophe/"
-      },
-      {
-       "name": "Al Jazeera (coastguard)",
-       "url": "https://aljazeera.com/news/2026/12/17/why-are-the-houthis-targeting-yemens-coastguard"
-      },
-      {
-       "name": "Al Jazeera (Taiz, 17 Dec)",
-       "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia"
-      }
-     ]
-    },
-    {
-     "headline": "Iraqi forces enter Jurf al-Sakhr as Kataib Hezbollah fighters leave; UN peacekeepers killed in Syria",
-     "points": [
-      "Iraq's Counter Terrorism Service entered Jurf al-Sakhr in Babil as Kataib Hezbollah fighters left, and security forces moved to close the group's offices in Baghdad and other provinces, Shafaq News reported.",
-      "Kataib Hezbollah called Prime Minister Ali al-Zaidi's order dissolving three PMF brigades emotional but urged its fighters to show restraint; the PMF Commission named three reception camps.",
-      "Drone attacks hit two oil tankers loading near Basra, setting one ablaze; both crews were evacuated and no one has claimed the attacks.",
-      "The IDF said one of its artillery shells mistakenly hit a UN outpost on Mount Hermon in southern Syria on Wednesday, killing four Nepalese peacekeepers; the UN chief condemned the killings and Syria demanded Israel leave the buffer zone."
-     ],
-     "region": "levant",
-     "sources": [
-      {
-       "name": "Shafaq News (Jurf al-Sakhr)",
-       "url": "https://shafaq.com/en/Security/Kataib-Hezbollah-fighters-leave-Jurf-Al-Sakhr"
-      },
-      {
-       "name": "Hath Al-Yawm (CTS enters)",
-       "url": "https://en.hathalyoum.net/articles/312005"
-      },
-      {
-       "name": "Gulf News (Basra tankers)",
-       "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-houthi-missile-as-drone-attacks-hit-tankers-off-iraq-1.500786798"
-      },
-      {
-       "name": "Times of Israel (UN peacekeepers)",
-       "url": "https://timesofisrael.com/liveblog_entry/un-chief-strongly-condemns-killing-of-four-nepalese-peacekeepers-in-syria"
-      },
-      {
-       "name": "Jerusalem Post (live, 17 Dec)",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/2026-12-17/live-updates-918476"
-      }
-     ]
-    },
-    {
-     "headline": "Coalition reports Houthi missiles and drones downed after Jazan power plant hit",
-     "points": [
-      "Coalition spokesman Turki Al-Malki said a Houthi projectile struck a power plant in Jazan on Wednesday; the Energy Ministry said a limited number of customers lost power and there were no casualties.",
-      "Al-Malki said air defences destroyed two Houthi ballistic missiles aimed at the Eastern Province early Thursday, and two Houthi drones launched toward the Riyadh region later in the day, the Saudi Press Agency reported.",
-      "On Wednesday the coalition said it destroyed a Houthi cruise missile fired toward Riyadh; Houthi-run Al-Masirah blamed Saudi Arabia for strikes inside Yemen.",
-      "Splash247 reported the supertanker Mulberry was hit about 96 nautical miles east of Ras Al Khafji, causing an engine-room fire, with three crew reported missing; no one claimed it."
-     ],
-     "region": "saudi",
-     "sources": [
-      {
-       "name": "Nukta (Jazan, Eastern Province)",
-       "url": "https://nukta.com/saudi-intercepts-two-houthi-missiles"
-      },
-      {
-       "name": "Defcon Level (SPA, Riyadh drones)",
-       "url": "https://www.defconlevel.com/alert/2026-12-17-saudi-press-agency-saudi-led-coalition-air-defenses-intercept-two-uavs-launched-by-houthi-militia-toward-riyadh-region"
-      },
-      {
-       "name": "Local10 (AP, 17 Dec)",
-       "url": "https://www.local10.com/news/world/2026/12/17/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/"
-      },
-      {
-       "name": "Splash247 (Mulberry)",
-       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/"
-      }
-     ]
-    },
-    {
-     "headline": "Liberman orders outposts razed and detention list for violent settlers; Eisenkot condemns riots",
-     "points": [
-      "Defence Minister Avigdor Liberman ordered the evacuation of illegal outposts in Areas A and B of the West Bank and asked the Shin Bet for a list of suspected violent settlers for possible administrative detention, the Times of Israel reported.",
-      "Prime Minister Gadi Eisenkot said attacks on Arab citizens during protests crossed a red line; Benjamin Netanyahu condemned the violence for the first time while calling supporters to rally in Tel Aviv on Saturday, and police readied for further protests.",
-      "Police arrested 18 suspects after protesters blocked roads and attacked motorists; the Jerusalem Post reported rioters tried to torch a West Bank mosque.",
-      "The Knesset voted 58–42 to repeal the previous coalition's broadcast media law, completing Yashar's repeal of three such laws.",
-      "Human Rights Watch said Israeli forces keep killing civilians, including children, near Gaza's Yellow Line; Gaza's Health Ministry warned four main hospitals were running out of generator fuel."
-     ],
-     "region": "israel",
-     "sources": [
-      {
-       "name": "Times of Israel (Liberman)",
-       "url": "https://www.timesofisrael.com/liveblog_entry/liberman-orders-demolition-of-illegal-outposts-seeks-list-of-suspected-violent-settlers-to-detain/"
-      },
-      {
-       "name": "Times of Israel (Eisenkot)",
-       "url": "https://www.timesofisrael.com/liveblog_entry/eisenkot-attacks-on-arabs-during-protest-last-night-crossed-red-line-we-will-not-allow-anarchy-in-the-streets/"
-      },
-      {
-       "name": "Times of Israel (Netanyahu statement)",
-       "url": "https://www.timesofisrael.com/liveblog_entry/netanyahu-condemns-protest-violence-for-first-time-calls-for-backers-to-return-to-streets-saturday"
-      },
-      {
-       "name": "Jerusalem Post (live, 17 Dec)",
-       "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/2026-12-17/live-updates-918476"
-      },
-      {
-       "name": "HRW (Gaza, 17 Dec)",
-       "url": "https://www.hrw.org/news/2026/12/17/gaza-israeli-forces-kill-wound-children"
-      },
-      {
-       "name": "Anadolu (hospital fuel)",
-       "url": "https://u.aa.com.tr/en/middle-east/gaza-health-ministry-warns-4-hospitals-face-imminent-shutdown-as-fuel-runs-out/4159077"
-      }
-     ]
-    },
-    {
-     "headline": "Drone hits supertanker at Fujairah anchorage",
-     "points": [
-      "Splash247 reported the Sinokor-linked supertanker Ocean Loyalty was hit by one of four drones at the Fujairah anchorage, causing a fire and injuring a crew member; the VLCC Plata Singapore suffered bow damage in a separate attack.",
-      "UKMTO confirmed debris damage to unnamed vessels in the area; no group has claimed the attacks.",
-      "An Iranian lawmaker earlier this week named UAE-bound ships as potential targets of a counter-blockade."
-     ],
-     "region": "gulf",
-     "sources": [
-      {
-       "name": "Splash247 (Fujairah)",
-       "url": "https://splash247.com/middle-east-shipping-crisis-deepens-with-tanker-sinking-and-missing-crews/"
-      },
-      {
-       "name": "Seoul Economic Daily (FT tally)",
-       "url": "https://en.sedaily.com/world/2026/12/17/iran-steps-up-hormuz-attacks-hitting-at-least-9-ships-in"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "escalating",
-     "line": "Record 8 tankers hit in a day; IRGC tightens control",
-     "region": "iran"
-    },
-    {
-     "level": "escalating",
-     "line": "Army claims Taiz gains; 7 still missing from Lilac",
-     "region": "yemen"
-    },
-    {
-     "level": "escalating",
-     "line": "Missiles and Riyadh-bound drones downed",
-     "region": "saudi"
-    },
-    {
-     "level": "escalating",
-     "line": "Iraqi forces enter Jurf al-Sakhr; UN troops killed",
-     "region": "levant"
-    },
-    {
-     "level": "tense",
-     "line": "Liberman moves on settler violence; riots condemned",
-     "region": "israel"
-    },
-    {
-     "level": "tense",
-     "line": "Drone hits supertanker at Fujairah anchorage",
-     "region": "gulf"
-    }
-   ],
-   "title": "Record day of tanker strikes across the region as Iraq moves on Kataib Hezbollah's base",
-   "type": "daily",
-   "watch": [
-    "Whether Iran acts on threats of pre-emptive strikes on US blockade ships, and the US response to the tanker campaign.",
-    "Whether anyone claims the Lilac sinking and whether Houthi attacks on Red Sea shipping resume.",
-    "Kataib Hezbollah's response as Iraqi forces take over Jurf al-Sakhr and the 72-hour window closes.",
-    "Saturday's pro-Netanyahu rally in Tel Aviv and further anti-Arab violence."
-   ],
-   "id": "daily-2026-12-17"
   },
   {
    "date": "2026-12-13",
@@ -756,6 +703,60 @@
    "url": "https://www.thenationalnews.com/news/mena/2026/12/18/al-zaidi-arrives-in-jurf-al-sakhar-on-first-visit-by-an-iraqi-pm-since-2014/"
   },
   {
+   "date": "2026-12-18",
+   "lat": 16.95,
+   "lon": 42.95,
+   "region": "saudi",
+   "source": "Geo TV (AFP)",
+   "title": "Coalition says Houthi projectile hit Al-Madaya power substation in Jazan; brief outage, no injuries",
+   "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 24.63,
+   "lon": 46.78,
+   "region": "saudi",
+   "source": "Geo TV (AFP)",
+   "title": "Houthis claim strikes on Riyadh refinery and a Riyadh power station; not independently confirmed",
+   "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 24.3,
+   "lon": 49.3,
+   "region": "saudi",
+   "source": "Geo TV (AFP)",
+   "title": "Houthis claim strike on Hawiyah gas facility, Eastern Province; not independently confirmed",
+   "url": "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 25.9,
+   "lon": 56.9,
+   "region": "iran",
+   "source": "Telangana Today (IANS)",
+   "title": "Iran's army navy says two 'violating' tankers hit mines and caught fire east of Hormuz; ships not named",
+   "url": "https://telanganatoday.com/iran-says-tankers-hit-naval-mines-2"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 13.62,
+   "lon": 43.95,
+   "region": "yemen",
+   "source": "KSAT (AP)",
+   "title": "Houthi-run health ministry says air strike in Taiz province killed two children; Saudi Arabia did not comment",
+   "url": "https://www.ksat.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 33.55,
+   "lon": 60.15,
+   "region": "iran",
+   "source": "KSAT (AP)",
+   "title": "Gunman kills two worshippers after Friday prayers in Zirkuh, South Khorasan, Iranian state media say",
+   "url": "https://www.ksat.com/business/2026/12/18/iran-backed-houthi-rebels-say-airstrike-in-yemen-kills-2-children-and-other-mideast-news/"
+  },
+  {
    "date": "2026-12-17",
    "lat": 26.4,
    "lon": 50.1,
@@ -844,6 +845,15 @@
    "source": "Arab News",
    "title": "Coalition says it downed two Houthi drones launched toward the Riyadh region",
    "url": "https://www.arabnews.com/saudi-arabia/houthi-drones-missiles-launched-toward-saudi-arabia-intercepted-coalition-says-3016877"
+  },
+  {
+   "date": "2026-12-17",
+   "lat": 31.79,
+   "lon": 35.21,
+   "region": "israel",
+   "source": "Al Jazeera",
+   "title": "Police arrest 11 after Jerusalem protest against Eisenkot government turns violent; Kan says journalists assaulted",
+   "url": "https://www.aljazeera.com/news/2026/12/18/israel-arrests-11-as-right-wing-protests-turn-violent"
   },
   {
    "date": "2026-12-16",
@@ -1204,93 +1214,12 @@
    "source": "Jerusalem Post",
    "title": "IRGC alleges failed US air strike on telecom tower on Hengam Island",
    "url": "http://www.jpost.com/middle-east/iran-news/article-918087"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 24.71,
-   "lon": 46.68,
-   "region": "saudi",
-   "source": "Yahoo News (AP)",
-   "title": "Coalition says it intercepted two Houthi ballistic missiles fired at Riyadh",
-   "url": "https://www.yahoo.com/news/world/articles/saudi-led-coalition-intercepts-two-000240318.html"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 26.35,
-   "lon": 56.45,
-   "region": "iran",
-   "source": "WSLS (AP)",
-   "title": "Tanker hit by unknown projectile ~15 nm northeast of Khasab in Strait of Hormuz; crew safe, UKMTO says",
-   "url": "https://www.wsls.com/news/world/2026/12/12/death-toll-from-strike-on-houthi-run-prison-climbs-to-41-and-more-mideast-news/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 12.785,
-   "lon": 44.97,
-   "region": "yemen",
-   "source": "Al Jazeera",
-   "title": "Drone attack on coastguard HQ in Aden's al-Tawahi kills four, two missing; army blames Houthi drones",
-   "url": "https://www.aljazeera.com/news/2026/12/12/four-killed-in-drone-attack-on-coastguard-hq-in-yemens-aden-authorities"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 21.48,
-   "lon": 39.17,
-   "region": "saudi",
-   "source": "WHTC (Reuters)",
-   "title": "Houthis claim attacks on Jeddah port and an East-West pipeline pumping station; no Saudi comment",
-   "url": "https://whtc.com/2026/12/12/yemens-houthis-claim-attacks-on-jeddah-port-saudi-oil-pipeline/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 31.35,
-   "lon": 34.27,
-   "region": "israel",
-   "source": "Arab News (AFP)",
-   "title": "Strike on tent west of Khan Younis kills a couple, Gaza civil defence says; IDF says it hit operatives",
-   "url": "https://www.arabnews.pk/middle-east/israeli-strikes-kill-four-in-gaza-emergency-workers-3009775"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 32.07,
-   "lon": 34.79,
-   "region": "israel",
-   "source": "Al Jazeera",
-   "title": "Rival Tel Aviv rallies over Eisenkot government: police say 24 arrested, five officers hurt",
-   "url": "https://www.aljazeera.com/news/2026/12/13/israelis-hold-rival-rallies-for-and-against-eisenkots-new-government"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 15.33,
-   "lon": 44.2,
-   "region": "yemen",
-   "source": "Dawn (AFP)",
-   "title": "Saudi strike on poultry slaughterhouse in Sanaa kills one, Houthi-run Al-Masirah says",
-   "url": "https://dawn.com/news/2050887/dozens-die-as-saudi-led-air-strikes-escalate-across-yemen"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 13.99,
-   "lon": 45.57,
-   "region": "yemen",
-   "source": "Dawn (AFP)",
-   "title": "Attack in Houthi-held al-Bayda kills four, Houthi health ministry says",
-   "url": "https://dawn.com/news/2050887/dozens-die-as-saudi-led-air-strikes-escalate-across-yemen"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 33.896,
-   "lon": 35.483,
-   "region": "levant",
-   "source": "Arab News (AFP)",
-   "title": "Several hundred Hezbollah supporters rally in Beirut's Hamra on 12th day of protests (AFP)",
-   "url": "https://www.arabnews.com/middle-east/hezbollah-supporters-hold-fresh-anti-government-rally-in-central-beirut-3016269"
   }
  ],
  "mapdata": {
   "chokepoints": {
-   "bab": "Houthis hold shore · Lilac afire per UKMTO; India: sank",
-   "hormuz": "JMIC severe · record 8 tankers hit 17 Dec · US blockade",
+   "bab": "JMIC substantial · Houthis hold shore · Lilac lost",
+   "hormuz": "JMIC severe · UKMTO: traffic ~80% below pre-war",
    "suez": "JMIC moderate · traffic steady (13 Dec)"
   },
   "cityNotes": [
@@ -1394,25 +1323,52 @@
     "url": "https://www.ukmto.org/-/media/ukmto/products/update-122-jmic-advisory-13-dec.pdf"
    },
    {
-    "name": "Al Jazeera (Taiz, 17 Dec)",
-    "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia"
-   },
-   {
     "name": "Arab News (Taiz, 18 Dec)",
     "url": "https://www.arabnews.com/middle-east/yemeni-army-reports-heavy-fighting-and-houthi-attacks-on-civilians-in-taiz-3016988"
    },
    {
-    "name": "Gulf News (Lilac, 18 Dec)",
-    "url": "https://gulfnews.com/world/americas/tanker-hit-by-unidentified-projectile-off-djibouti-7-missing-as-ship-remains-on-fire-1.500787999"
-   },
-   {
     "name": "Xinhua (Houthi claims, 18 Dec)",
     "url": "https://english.news.cn/20261218/2e8232e0dc2444669adf5af9827043bd/c.html"
+   },
+   {
+    "name": "The New Arab (live, 18 Dec)",
+    "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+   },
+   {
+    "name": "Palaemon (JMIC 13 Dec summary)",
+    "url": "https://palaemonmaritime.com/post/maritime-security-report-7th-13th-december-2026"
    }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  },
  "markets": [
+  {
+   "brent": 90.01,
+   "brentNote": "Settlement Fri 18 Dec (Reuters via EnergyNow)",
+   "date": "2026-12-19",
+   "hormuz": {
+    "note": "No newer daily count; JMIC ~32/day 10–12 Dec; UKMTO: 174 crossings past week, ~80% below pre-war",
+    "transits": 32
+   },
+   "redSea": {
+    "note": "No newer daily count; S&P via JMIC ~24/day Bab al-Mandab 10–12 Dec",
+    "transits": 24
+   },
+   "sources": [
+    {
+     "name": "EnergyNow (Brent close)",
+     "url": "https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/"
+    },
+    {
+     "name": "The New Arab (UKMTO, 18 Dec)",
+     "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+    },
+    {
+     "name": "Palaemon (JMIC 13 Dec summary)",
+     "url": "https://palaemonmaritime.com/post/maritime-security-report-7th-13th-december-2026"
+    }
+   ]
+  },
   {
    "brent": 88.47,
    "brentNote": "09:29 GMT Fri 18 Dec (Reuters via Unbiased Headlines)",
@@ -1474,33 +1430,6 @@
      "url": "https://www.brecorder.com/news/40454104/iran-hits-at-least-eight-oil-tankers-in-a-day-sources-say"
     }
    ]
-  },
-  {
-   "brent": 85.54,
-   "brentNote": "Intraday Wed 16 Dec, 13:23 GMT (+2.8%)",
-   "date": "2026-12-16",
-   "hormuz": {
-    "note": "JMIC: ~32/day US-facilitated, 10–12 Dec; Kpler: 5 cargo ships Sat, none Sun",
-    "transits": 32
-   },
-   "redSea": {
-    "note": "JMIC: 71 Bab al-Mandab transits 10–12 Dec (~24/day, vs ~61/day in 2023)",
-    "transits": 24
-   },
-   "sources": [
-    {
-     "name": "FinanceFeeds (Brent, 16 Dec)",
-     "url": "https://financefeeds.com/oil-price-today-brent-85-wednesday-rebounds-after-surprise-us-stock-draw-bull-90-bear-82/"
-    },
-    {
-     "name": "JMIC Advisory 13 Dec (UKMTO)",
-     "url": "https://www.ukmto.org/-/media/ukmto/products/update-122-jmic-advisory-13-dec.pdf"
-    },
-    {
-     "name": "Newscord (Kpler)",
-     "url": "https://newscord.org/article/recorded-strait-of-hormuz-traffic-falls-to-five-ships-then-none--Story_20261216_Americasdeadlockinthae750d5b"
-    }
-   ]
   }
  ],
  "dates": {
@@ -1513,15 +1442,9 @@
     "region": "saudi"
    },
    {
-    "date": "2026-12-18",
-    "label": "Iraq's deadline for Kataib Hezbollah brigades to disband",
-    "note": "PM al-Zaidi visited Jurf al-Sakhr on deadline day",
-    "region": "levant"
-   },
-   {
     "date": "2026-12-19",
     "label": "Pro-Netanyahu rally in Tel Aviv",
-    "note": "called by Netanyahu after protest violence",
+    "note": "Netanyahu to be main speaker",
     "region": "israel"
    },
    {
@@ -1533,8 +1456,14 @@
    },
    {
     "date": "2026-12-31",
-    "label": "UNIFIL mandate in southern Lebanon expires",
-    "note": "withdrawal expected in 2027",
+    "label": "Iran's deadline for uncoordinated Hormuz ships to regularise",
+    "note": "Persian Gulf Strait Authority; fines or seizure after",
+    "region": "iran"
+   },
+   {
+    "date": "2026-12-31",
+    "label": "UNIFIL mandate in southern Lebanon ends",
+    "note": "UNSC allows phased withdrawal through 2027",
     "region": "levant"
    },
    {
@@ -1542,13 +1471,22 @@
     "label": "Iran's Hormuz ban on ships calling at Israeli ports takes effect",
     "note": "bars vessels for up to 24 months",
     "region": "iran"
+   },
+   {
+    "date": "2027-02-15",
+    "label": "Eight-nation Hormuz and Red Sea navigation meeting in Egypt",
+    "note": "follow-up to Berlin talks incl. Saudi Arabia",
+    "region": "saudi",
+    "when": "EARLY 2027"
+   },
+   {
+    "date": "2027-03-31",
+    "label": "UNSC deadline on support for Lebanon after UNIFIL",
+    "note": "set in 18 Dec resolution",
+    "region": "levant"
    }
   ],
   "sources": [
-   {
-    "name": "Ynet (security cabinet, 15 Dec)",
-    "url": "https://www.ynetnews.com/article/ifyy0kjsm"
-   },
    {
     "name": "Asharq Al-Awsat (GSTS)",
     "url": "https://english.aawsat.com/gulf/5282866-riyadh-host-global-security-and-technology-summit-december-2026"
@@ -1558,14 +1496,22 @@
     "url": "https://www.aljazeera.com/news/2026/12/11/irans-24-month-hormuz-ban-on-ships-visiting-israeli-ports-what-we-know"
    },
    {
-    "name": "The National (al-Zaidi visit)",
-    "url": "https://www.thenationalnews.com/news/mena/2026/12/18/al-zaidi-arrives-in-jurf-al-sakhar-on-first-visit-by-an-iraqi-pm-since-2014/"
+    "name": "Al Jazeera (Netanyahu rally)",
+    "url": "https://www.aljazeera.com/news/2026/12/18/israel-arrests-11-as-right-wing-protests-turn-violent"
    },
    {
-    "name": "Times of Israel (Netanyahu rally)",
-    "url": "https://www.timesofisrael.com/liveblog_entry/netanyahu-condemns-protest-violence-for-first-time-calls-for-backers-to-return-to-streets-saturday"
+    "name": "The New Arab (UNIFIL vote)",
+    "url": "https://www.newarab.com/news/un-backs-unifil-lebanon-withdrawal-iran-steps-tanker-attacks"
+   },
+   {
+    "name": "Gulf News (Berlin meeting)",
+    "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"
+   },
+   {
+    "name": "Telangana Today (PGSA deadline)",
+    "url": "https://telanganatoday.com/iran-says-tankers-hit-naval-mines-2"
    }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  }
 }

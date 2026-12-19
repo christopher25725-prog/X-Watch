@@ -1,6 +1,297 @@
 {
- "syncedAt": "2026-12-18T19:11:09Z",
+ "syncedAt": "2026-12-19T05:11:06Z",
  "briefings": [
+  {
+   "date": "2026-12-19",
+   "generatedAt": "2026-12-19T05:52:00+01:00",
+   "lede": "Ukraine's National Guard commander said on Dec 18 that Russian infiltrators had been cleared from Dobropillia, while the General Staff counted 100 clashes by evening, most near Kostiantynivka. Zelensky called the three holiday truces a very good chance for a lasting ceasefire if Russia wants it and proposed a new Abu Dhabi round after the holidays; the Kremlin said it knew nothing of new US proposals passed to Kyiv. Footage showed a fire at Russia's Ilsky refinery late on Dec 18, and an overnight strike on Zaporizhzhia killed one person.",
+   "sections": [
+    {
+     "headline": "Zelensky calls holiday truces a chance for a lasting ceasefire",
+     "points": [
+      "Zelensky told reporters on Dec 18 that the three US-brokered holiday truces offer a very good chance to enter a ceasefire and stay in it, but only if Russia wants it too, AFP reported.",
+      "He proposed another trilateral round with the US and Russia in Abu Dhabi after the holidays; Kyiv has sent the proposal to Washington, which is to discuss it with Moscow, United24 reported. The last round was held there on Nov 10–11.",
+      "Kremlin spokesman Peskov said on Dec 18 the Kremlin knows nothing about new US proposals that envoys Witkoff and Kushner may have passed to Kyiv and that they were not coordinated with Moscow, UA News reported.",
+      "Peskov said on Dec 17, reversing an earlier remark, that the truces will extend to the Black Sea provided Ukraine carries out no strikes there; the first pause starts at 00:01 Moscow time on Dec 24.",
+      "EU naval forces boarded the tanker MD Miranda in the Gulf of Aden on Dec 16 over suspected links to Russia's shadow fleet and found it was flying no flag, United24 reported."
+     ],
+     "region": "talks",
+     "sources": [
+      {
+       "name": "France 24 / AFP (Zelensky)",
+       "url": "https://www.france24.com/en/europe/20261218-live-ukraine-attacks-russia-bridge-crimea-moscow-installed-official-says"
+      },
+      {
+       "name": "TRT World (Zelensky, truces)",
+       "url": "https://www.trtworld.com/article/c16e1c59780c"
+      },
+      {
+       "name": "United24 (Abu Dhabi proposal)",
+       "url": "https://united24media.com/latest-news/ukraine-proposes-new-round-of-peace-talks-in-abu-dhabi-after-winter-holidays-25372"
+      },
+      {
+       "name": "UA News (Peskov, US proposals)",
+       "url": "https://ua.news/en/war-vs-rf/kreml-zrobiv-zaiavu-pro-novi-mirni-propozitsiyi-ssha-peredani-ukrayini"
+      },
+      {
+       "name": "The Moscow Times (Black Sea)",
+       "url": "https://www.themoscowtimes.com/2026/12/17/reversing-course-kremlin-says-holiday-ceasefire-includes-black-sea-a812550"
+      },
+      {
+       "name": "United24 (MD Miranda)",
+       "url": "https://united24media.com/world/eu-boards-suspected-russian-shadow-fleet-tanker-in-gulf-of-aden-finds-it-has-no-flag-25380"
+      }
+     ]
+    },
+    {
+     "headline": "National Guard says Dobropillia cleared; Kostiantynivka axis busiest",
+     "points": [
+      "National Guard commander Oleksandr Pivnenko said on Dec 18 his forces had cleared Dobropillia of Russian troops; he estimated 30–50 had infiltrated, mostly on the outskirts, and said some were captured, United24 reported, citing Ukrinform. ISW has not yet assessed the claim.",
+      "Pivnenko also said Russian forces will not break through in Donetsk Oblast in 2027.",
+      "Ukraine's General Staff counted 100 clashes by the evening of Dec 18, including 11 near Kostiantynivka and Vilne and toward Mykolaipillia, and seven on the Pokrovsk axis toward Hannivka, Serhiivka and Novopavlivka; it reported 158 guided bombs.",
+      "It listed four attacks near Yampil and Kryva Luka on the Sloviansk axis, two near Zarichne and Lyman, and no Russian offensive actions at Kupiansk or Kramatorsk.",
+      "ISW said Defence Minister Belousov's claim that Russia seized 8,352 km² in 2026 compares with about 113 km² ISW has assessed, Mezha reported."
+     ],
+     "region": "east",
+     "sources": [
+      {
+       "name": "United24 (Dobropillia)",
+       "url": "https://united24media.com/war-in-ukraine/russias-infiltration-of-dobropillia-ends-with-ukrainian-forces-clearing-the-city-25367"
+      },
+      {
+       "name": "United24 (Pivnenko, 2027)",
+       "url": "https://united24media.com/war-in-ukraine/russia-will-not-break-through-in-donetsk-region-in-2027-says-ukraines-national-guard-commander-25373"
+      },
+      {
+       "name": "LB.ua (General Staff, 18 Dec evening)",
+       "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+      },
+      {
+       "name": "Mezha (ISW on Belousov)",
+       "url": "https://mezha.net/eng/news/mezha-3b295dbe80e1ff3ab6d36831_isw-_russia-s_claimed"
+      }
+     ]
+    },
+    {
+     "headline": "Fire reported at Ilsky refinery; occupation head reports deadly strike in Luhansk",
+     "points": [
+      "Footage published by the Exilenova+ channel showed at least one storage tank burning at the Ilsky oil refinery in Krasnodar Krai late on Dec 18 during a reported Ukrainian drone attack; Ukraine's General Staff had not confirmed the strike, United24 reported.",
+      "The refinery processes about 6.6 million tonnes of crude a year and supplies fuel to Russian forces, including in occupied Crimea; 112.ua counts at least eight strikes on it in 2026.",
+      "Russian-installed Luhansk head Pasechnik said a strike hit a minibus during the morning rush hour on Dec 18, killing three and wounding eight; Euronews reported no Ukrainian comment.",
+      "Rail traffic over the Crimean Bridge resumed after a halt of more than five hours following the Dec 18 attack, Russia's Transport Ministry said."
+     ],
+     "region": "russia",
+     "sources": [
+      {
+       "name": "United24 (Ilsky)",
+       "url": "https://united24media.com/war-in-ukraine/ukraine-strikes-russian-refinery-supplying-fuel-to-forces-in-temporarily-occupied-crimea-25381"
+      },
+      {
+       "name": "112.ua (Ilsky, eighth strike)",
+       "url": "https://112.ua/en/ilskij-naftopererobnij-zavod-znovu-pid-udarami-u-2026-roci-pozeza-na-pidpriemstvi-pidtverdzena-205727"
+      },
+      {
+       "name": "Euronews (Luhansk)",
+       "url": "https://www.euronews.com/2026/12/18/three-killed-in-ukrainian-strike-on-occupied-territory-as-explosions-heard-near-crimean-br"
+      },
+      {
+       "name": "Kyiv Independent (Crimean Bridge)",
+       "url": "https://kyivindependent.com/explosions-heard-near-crimean-bridge-as-ukraine-reportedly-targets-key-crossing-again/"
+      }
+     ]
+    },
+    {
+     "headline": "Overnight strike kills one in Zaporizhzhia; Khortytsia church burned",
+     "points": [
+      "Governor Semikin said an overnight attack on Zaporizhzhia's Voznesenivskyi district on Dec 19 killed a 44-year-old man and injured three, including a 5-year-old girl, damaging a residential building and three houses, the Kyiv Independent reported.",
+      "A Russian drone attack on Dec 18 set fire to the wooden Intercession Church at the Zaporizhzhian Sich complex on Khortytsia Island; clergy said rescuers could not save it.",
+      "The House of the Actor said ballerina Nataliia Korobochka was killed in a Russian attack on Zaporizhzhia on Dec 16.",
+      "Ukraine's General Staff reported six Russian attacks on the Huliaipole axis on Dec 18, near Verkhniotoretske and Charivne and toward Rybne, Dolynka and Yehorivka, one toward Novoserhiivka, and none at Orikhiv."
+     ],
+     "region": "south",
+     "sources": [
+      {
+       "name": "Kyiv Independent (Zaporizhzhia, 19 Dec)",
+       "url": "https://kyivindependent.com/russian-attack-on-zaporizhzhia-kills-1-injures-3-including-5-year-old-child/"
+      },
+      {
+       "name": "Kyiv Independent (Khortytsia church)",
+       "url": "https://kyivindependent.com/church-on-historic-khortytsia-island-catches-fire-just-days-after-russia-destroys-cossack-era-ships"
+      },
+      {
+       "name": "Mezha (Khortytsia clergy)",
+       "url": "https://mezha.net/eng/news/mezha-8c6a94c669698f788e9252fa_russian_strike_destroys"
+      },
+      {
+       "name": "Kyiv Independent (Korobochka)",
+       "url": "https://kyivindependent.com/ballerina-nataliia-korobochka-killed-in-russian-attack-on-zaporizhzhia/"
+      },
+      {
+       "name": "LB.ua (General Staff, 18 Dec evening)",
+       "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+      }
+     ]
+    },
+    {
+     "headline": "Hourly outages continue; school gym hit in Vinnytsia region",
+     "points": [
+      "Ukrenergo said hourly outages and power limits for industry apply in most regions on Dec 19 because of damage from Russian attacks.",
+      "A Russian attack damaged a school gym in Vinnytsia region on Dec 18, injuring two people aged 18 and 19, United24 reported.",
+      "Governor Syniehubov said attacks on Kharkiv and eight settlements in the oblast killed an 86-year-old man in Ploske and injured two over the past day, with five guided bombs and Geran-type drones used.",
+      "Ukraine's Air Force had not yet published its report on the night into Dec 19 at the time of writing; on the previous night it counted 192 drones, 153 downed or suppressed."
+     ],
+     "region": "rear",
+     "sources": [
+      {
+       "name": "LB.ua (Ukrenergo)",
+       "url": "https://en.lb.ua/news/2026/12/17/55088_scheduled_power_cuts_run_around.html"
+      },
+      {
+       "name": "United24 (Vinnytsia school)",
+       "url": "https://united24media.com/war-in-ukraine/russian-attack-damages-ukrainian-school-gym-injuring-18-and-19-year-olds-25375"
+      },
+      {
+       "name": "Ukrinform (Kharkiv Oblast)",
+       "url": "https://www.ukrinform.net/rubric-ato/4196599-one-killed-two-injured-in-russian-attacks-on-kharkiv-region-over-past-day.html"
+      },
+      {
+       "name": "Ukrainska Pravda (Air Force, 18 Dec)",
+       "url": "https://www.pravda.com.ua/eng/news/2026/12/18/8068300/"
+      }
+     ]
+    },
+    {
+     "headline": "Drone sets fire in Sumy; Russian attacks near Vovchansk",
+     "points": [
+      "A Russian drone struck civilian infrastructure in Sumy overnight into Dec 18, causing a fire, the State Emergency Service said; the regional administration reported more than 40 attacks on 21 settlements over a day, killing one person.",
+      "Ukraine's General Staff reported two Russian attacks and 86 shelling attacks on the Northern Slobozhanskyi axis on Dec 18.",
+      "On the Southern Slobozhanskyi axis it reported five Russian attacks toward Okhrimivka and Mala Vovcha and near Kozacha Lopan, Vovchansk and Nestene.",
+      "ISW said Ukrainian forces recently advanced in northern Kharkiv Oblast."
+     ],
+     "region": "north",
+     "sources": [
+      {
+       "name": "Ukrinform (Sumy)",
+       "url": "https://www.ukrinform.net/rubric-ato/4196584-russian-forces-attack-civilian-infrastructure-in-sumy-overnight-fire-breaks-out.html"
+      },
+      {
+       "name": "LB.ua (General Staff, 18 Dec evening)",
+       "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+      },
+      {
+       "name": "Kyiv Post (ISW, 17 Dec)",
+       "url": "https://www.kyivpost.com/post/93313"
+      }
+     ]
+    },
+    {
+     "headline": "Germany loosens intelligence limits; EU vets Russian visa applicants",
+     "points": [
+      "Germany has removed postwar restrictions on its intelligence agencies, citing the growing Russian threat, United24 reported on Dec 18.",
+      "The EU introduced checks on military service for Russian applicants for Schengen visas, United24 reported.",
+      "Lithuania's foreign minister Budrys said on Dec 16 that Russian intelligence had tried to stage false-flag operations from Kaliningrad and blame them on Ukraine.",
+      "Valerii Zaluzhnyi, Ukraine's ambassador to the UK and former commander-in-chief, has written a resignation letter, United24 reported."
+     ],
+     "region": "nato",
+     "sources": [
+      {
+       "name": "United24 (Germany)",
+       "url": "https://united24media.com/war-in-ukraine/germany-tears-up-postwar-limits-on-intelligence-agencies-as-russian-threat-grows-25377"
+      },
+      {
+       "name": "United24 (Schengen checks)",
+       "url": "https://united24media.com/world/eu-introduces-military-service-checks-for-russian-schengen-visa-applicants-25374"
+      },
+      {
+       "name": "YAC News (Budrys)",
+       "url": "https://www.yacnews.com/lithuania-russia-false-flag-kaliningrad-blame-ukraine/"
+      },
+      {
+       "name": "United24 (Zaluzhnyi)",
+       "url": "https://united24media.com/world/former-ukrainian-commander-in-chief-zaluzhnyi-writes-resignation-letter-as-uk-ambassador-25378"
+      }
+     ]
+    }
+   ],
+   "status": [
+    {
+     "level": "tense",
+     "line": "NGU: Dobropillia cleared; 100 clashes 18 Dec (GS)",
+     "region": "east"
+    },
+    {
+     "level": "escalating",
+     "line": "Zaporizhzhia: 1 killed overnight; Khortytsia church burned",
+     "region": "south"
+    },
+    {
+     "level": "tense",
+     "line": "Sumy hit overnight; 5 RU attacks near Vovchansk (GS)",
+     "region": "north"
+    },
+    {
+     "level": "escalating",
+     "line": "Hourly outages in most regions; Vinnytsia school hit",
+     "region": "rear"
+    },
+    {
+     "level": "tense",
+     "line": "Footage: Ilsky refinery tank on fire; GS yet to confirm",
+     "region": "russia"
+    },
+    {
+     "level": "tense",
+     "line": "Zelensky: truces a 'good chance'; Abu Dhabi round proposed",
+     "region": "talks"
+    },
+    {
+     "level": "tense",
+     "line": "Germany loosens intelligence limits; EU vets Russian visas",
+     "region": "nato"
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-12-17",
+     "region": "talks",
+     "text": "Peskov reverses himself: holiday truces will cover the Black Sea if Ukraine refrains from strikes"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "south",
+     "text": "Aksyonov confirms new attack on Crimean Bridge; rail traffic halted for more than five hours"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "east",
+     "text": "National Guard's Pivnenko says Dobropillia cleared of 30–50 Russian infiltrators"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "talks",
+     "text": "Zelensky calls truces a 'good chance' and proposes Abu Dhabi round after the holidays"
+    },
+    {
+     "date": "2026-12-18",
+     "region": "russia",
+     "text": "Footage shows storage tank burning at Ilsky refinery in Krasnodar Krai (Exilenova+)"
+    },
+    {
+     "date": "2026-12-19",
+     "region": "south",
+     "text": "Overnight strike on Zaporizhzhia kills 1, injures 3 incl. 5-year-old girl (Semikin)"
+    }
+   ],
+   "title": "Kyiv says Dobropillia cleared; Zelensky sees holiday truces as chance for lasting ceasefire",
+   "type": "daily",
+   "watch": [
+    "Air Force's overnight report and any large strike before the Dec 24 truce",
+    "Whether Washington and Moscow take up an Abu Dhabi round after the holidays",
+    "General Staff confirmation of the Ilsky refinery strike",
+    "Russian pressure on the Kostiantynivka and Huliaipole axes"
+   ],
+   "id": "daily-2026-12-19"
+  },
   {
    "date": "2026-12-18",
    "generatedAt": "2026-12-18T20:05:00+01:00",
@@ -292,312 +583,6 @@
     "Russian pressure on the Pokrovsk/Dobropillia and Huliaipole axes"
    ],
    "id": "daily-2026-12-18"
-  },
-  {
-   "date": "2026-12-17",
-   "generatedAt": "2026-12-17T20:10:00+01:00",
-   "lede": "All 27 EU states formally agreed on Dec 17 to open the last two accession clusters for Ukraine and Moldova, after Hungary and Slovakia dropped objections; the Irish presidency will open them at a conference on Dec 18, the same day the EU adopted its 22nd sanctions package. Ukraine's General Staff said it hit two primary units at the Ryazan refinery, while Russian strikes killed 12 and injured 73 across Ukraine over a day, local authorities said, and a daytime strike hit a kindergarten in Zaporizhzhia. The Kremlin said the holiday truces will not apply to the Black Sea.",
-   "sections": [
-    {
-     "headline": "EU states agree to open Ukraine's last two accession clusters",
-     "points": [
-      "EU ambassadors formally agreed on the morning of Dec 17 to open clusters four and five for Ukraine and Moldova, Ireland's EU affairs minister Thomas Byrne said; he will chair an intergovernmental conference to open them on Dec 18.",
-      "Hungary and Slovakia dropped their objections at the Dec 16 European Council, whose conclusions backed opening the remaining clusters by year-end, IntelliNews and the Kyiv Independent reported.",
-      "With all six clusters open, Ukraine and Moldova will have all 33 policy chapters of their accession talks under way.",
-      "The EU's common position on agriculture says Ukraine must fully align with EU farm rules but leaves open how it would join the Common Agricultural Policy, the Kyiv Independent reported.",
-      "Romanian President Nicusor Dan said in Brussels that Russia does not currently want the conflict to end, Radio Romania International reported."
-     ],
-     "region": "nato",
-     "sources": [
-      {
-       "name": "Ukrainska Pravda (Byrne, 18 Dec date)",
-       "url": "https://www.pravda.com.ua/eng/news/2026/12/17/8068173/"
-      },
-      {
-       "name": "Kyiv Independent (EU envoys agree)",
-       "url": "https://kyivindependent.com/eu-envoys-formally-agree-to-unlock-2-remaining-membership-clusters-for-ukraine-moldova/"
-      },
-      {
-       "name": "IntelliNews via Yahoo (Hungary, Slovakia)",
-       "url": "https://www.yahoo.com/news/world/articles/eu-clears-ukraine-moldova-open-112112109.html"
-      },
-      {
-       "name": "Kyiv Independent (EU Council conclusions)",
-       "url": "https://kyivindependent.com/european-leaders-agree-to-open-ukraines-final-accession-clusters-by-end-of-year-eu-council-says/"
-      },
-      {
-       "name": "Radio Romania International (Dan)",
-       "url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/december-17-2026-update-id1095766.html"
-      }
-     ]
-    },
-    {
-     "headline": "General Staff says Ryazan refinery's primary units hit",
-     "points": [
-      "Ukraine's General Staff said its forces struck the Ryazan Oil Refinery overnight into Dec 17, damaging and setting fire to the AVT-1 and AVT-4 primary processing units; it puts the plant's capacity at 17.1 million tonnes a year.",
-      "Ryazan Governor Malkov said 117 drones were downed over the region, a fire broke out at an unnamed industrial site, and a strike on an apartment block injured five people, including two children.",
-      "Astra, citing eyewitness footage, identified a strike near a railway traction facility in eastern Ryazan and a flash near the refinery, The Moscow Times reported.",
-      "Russia's Defence Ministry claimed 408 Ukrainian drones were downed overnight over Russia and Crimea; injuries and damage were also reported in Belgorod, Stavropol and Voronezh regions.",
-      "The General Staff also confirmed damage to a primary processing unit at Lukoil's Perm refinery from a Dec 14 strike."
-     ],
-     "region": "russia",
-     "sources": [
-      {
-       "name": "UNN (General Staff, Ryazan)",
-       "url": "https://unn.ua/en/news/the-general-staff-confirmed-the-strike-on-the-ryazan-oil-refinery"
-      },
-      {
-       "name": "NV (General Staff, Malkov)",
-       "url": "https://english.nv.ua/russian-war/ukraine-s-general-staff-confirms-dec-17-strike-on-russia-s-ryazan-refinery-50668901.html"
-      },
-      {
-       "name": "The Moscow Times (Ryazan)",
-       "url": "https://www.themoscowtimes.com/2026/12/17/drone-attack-injures-5-in-ryazan-as-russian-attacks-kill-8-in-ukraine-a812549"
-      },
-      {
-       "name": "Meduza (RU MoD claim)",
-       "url": "https://meduza.io/en/news/2026/12/17/russia-reports-more-than-400-ukrainian-drones-overnight-in-the-ryazan-region-several-apartments-were-damaged"
-      },
-      {
-       "name": "LB.ua (Perm confirmed)",
-       "url": "https://en.lb.ua/news/2026/12/17/55032_ukraines_defence_forces_strike.html"
-      }
-     ]
-    },
-    {
-     "headline": "Kindergarten hit as strikes on Zaporizhzhia continue through the day",
-     "points": [
-      "Acting regional head Semikin said overnight strikes on Zaporizhzhia killed one person and injured 23, including two children, damaging a five-storey block; more than 14,800 consumers lost power.",
-      "During the day, strikes on the Voznesenivskyi district damaged homes and a kindergarten whose children and staff were in a shelter; the injured count there rose to six, Semikin said, and United24 counted at least 14 hurt across the city.",
-      "Semikin later reported one injured in a strike on high-rise buildings in the Dniprovskyi district and two passengers hurt when an FPV drone hit a minibus.",
-      "Local authorities counted four killed, including a child, and 34 injured in Zaporizhzhia Oblast over the past day, the Kyiv Independent reported.",
-      "A Ukrainian brigade spokesman said Russia has massed 50,000–70,000 troops on the Huliaipole axis but is making no gains; ISW said both sides advanced in the Oleksandrivka direction on Dec 16."
-     ],
-     "region": "south",
-     "sources": [
-      {
-       "name": "Reuters via FMT (overnight)",
-       "url": "https://www.freemalaysiatoday.com/category/world/2026/12/17/more-than-20-injured-as-russian-strikes-batter-southeastern-ukraine"
-      },
-      {
-       "name": "LB.ua (kindergarten)",
-       "url": "https://en.lb.ua/news/2026/12/17/55042_enemy_strike_zaporizhzhia.html"
-      },
-      {
-       "name": "Interfax-Ukraine (toll rises to 6)",
-       "url": "https://en.interfax.com.ua/news/general/1253968.html"
-      },
-      {
-       "name": "United24 (14 wounded)",
-       "url": "https://united24media.com/war-in-ukraine/russia-hits-zaporizhzhia-kindergarten-as-children-shelter-wounds-at-least-14-civilians-across-city-25328"
-      },
-      {
-       "name": "UA News (minibus)",
-       "url": "https://ua.news/en/war-vs-rf/rosiiani-vdarili-fpv-dronom-po-marshruttsi-u-zaporizhzhi"
-      },
-      {
-       "name": "Ukrinform (Huliaipole troops)",
-       "url": "https://www.ukrinform.net/rubric-ato/4196164-russia-accumulates-up-to-70000-troops-in-huliaipole-sector-military.html"
-      }
-     ]
-    },
-    {
-     "headline": "12 killed, 73 injured in a day; 152 drones hit energy sites",
-     "points": [
-      "Local authorities said Russian attacks killed 12 people, including a child, and injured at least 73 across Ukraine over Dec 16–17, the Kyiv Independent reported.",
-      "Kharkiv Oblast counted four killed and 25 injured, including a four-month-old baby; one person was killed in Sloviansk, a drone killed two people in a car in Poltava Oblast, and one person was killed in Kherson Oblast.",
-      "Ukraine's Air Force said Russia launched 152 drones from 18:00 on Dec 16, 90 of them jet-powered, and downed or jammed 105 by 08:30; hits were recorded at 19 locations.",
-      "Vinnytsia's regional head reported a massive attack on energy infrastructure; First Deputy Energy Minister Nekrasov said consumers in seven oblasts were still without power on the morning of Dec 17.",
-      "Ukrenergo kept hourly outages of one to 3.5 groups around the clock in most regions on Dec 17."
-     ],
-     "region": "rear",
-     "sources": [
-      {
-       "name": "Kyiv Independent (daily toll)",
-       "url": "https://kyivindependent.com/russian-attacks-kill-12-injure-73-across-ukraine-over-past-day-as-moscow-continues-targeting-energy-sector/"
-      },
-      {
-       "name": "Ukrinform (Air Force, 17 Dec)",
-       "url": "https://www.ukrinform.net/rubric-ato/4196152-air-defenses-neutralize-105-drones-used-by-russia-to-attack-ukraine-overnight.html"
-      },
-      {
-       "name": "Kyiv Post (Vinnytsia energy)",
-       "url": "https://www.kyivpost.com/post/93222"
-      },
-      {
-       "name": "UNN (seven regions without power)",
-       "url": "https://unn.ua/en/news/part-of-seven-regions-without-power-after-russian-attacks-where-outages-are-occurring-on-december-17"
-      }
-     ]
-    },
-    {
-     "headline": "22nd package adopted; Kremlin says truces exclude the Black Sea",
-     "points": [
-      "The EU Council formally adopted the 22nd sanctions package on Dec 17: 163 new listings, 74 more shadow-fleet vessels for 735 in total, six more Russian banks frozen, and economic sanctions extended to the end of December 2029.",
-      "Kremlin spokesman Peskov said the holiday truces of Dec 24–25, Dec 31–Jan 1 and Jan 6–7 do not cover the Black Sea, and that Moscow holds no substantive talks with the US or EU on Black Sea navigation, United24 reported, citing Meduza.",
-      "Zelensky called Trump's claim that he does not want a deal nonsense; in a Dec 15 Reuters interview he said he would step down if that led Russia to end the war, provided Ukraine got security guarantees.",
-      "Russia's ambassador to Belarus has said about 700 more prisoners per side are to be exchanged by year-end after 1,002 each were swapped on Dec 15–16.",
-      "ISW assessed that recent reports of Kremlin flexibility repackage Russia's existing demands as concessions."
-     ],
-     "region": "talks",
-     "sources": [
-      {
-       "name": "Interfax-Ukraine (22nd package)",
-       "url": "https://en.interfax.com.ua/news/general/1253876.html"
-      },
-      {
-       "name": "United24 (Peskov, Black Sea)",
-       "url": "https://united24media.com/war-in-ukraine/russia-says-christmas-and-new-year-ceasefires-will-not-apply-to-black-sea-25331"
-      },
-      {
-       "name": "CBS News / AFP (Zelensky)",
-       "url": "https://cbsnews.com/news/zelenskyy-trump-russia-ukraine-war-putin-peace"
-      },
-      {
-       "name": "Nation Thailand / Reuters (step down)",
-       "url": "https://www.nationthailand.com/news/world/40074735"
-      },
-      {
-       "name": "ISW, Dec 16 (via Kyiv Post)",
-       "url": "https://www.kyivpost.com/post/93195"
-      }
-     ]
-    },
-    {
-     "headline": "105 clashes on Dec 16; ISW notes Ukrainian gains near Sloviansk, Kostiantynivka",
-     "points": [
-      "Ukraine's General Staff put its final Dec 16 count at 105 clashes, with 20 Russian attacks on the Pokrovsk axis toward Novopavlivka, Kucheriv Yar, Dobropillia and Hulove.",
-      "It reported seven attacks near Kostiantynivka and Druzhkivka, four near Lyman and four on the Sloviansk axis near Kryva Luka, Mykolaivka and Yampil, and none at Kupiansk or Kramatorsk; Russian aircraft dropped 32 guided bombs.",
-      "ISW said Ukrainian forces advanced in the Sloviansk, Kostiantynivka and Oleksandrivka directions on Dec 16, while Russian forces advanced in the Novopavlivka and Oleksandrivka directions.",
-      "On Dec 15 ISW assessed a recent Russian advance south of Matiasheve, south of Dobropillia, amid increasing mechanized assaults.",
-      "Local authorities said a Russian attack on Sloviansk killed one person and injured one, and strikes elsewhere in Donetsk Oblast wounded eight."
-     ],
-     "region": "east",
-     "sources": [
-      {
-       "name": "LB.ua (General Staff, 17 Dec)",
-       "url": "https://en.lb.ua/news/2026/12/17/55004_general_staff_reports_105.html"
-      },
-      {
-       "name": "Ukrinform (General Staff, 17 Dec)",
-       "url": "https://www.ukrinform.net/rubric-ato/4196156-war-update-105-clashes-reported-on-front-line-over-past-day-fiercest-fighting-in-pokrovsk-sector.html"
-      },
-      {
-       "name": "ISW, Dec 16 (via Kyiv Post)",
-       "url": "https://www.kyivpost.com/post/93195"
-      },
-      {
-       "name": "Euromaidan Press (ISW, Dobropillia)",
-       "url": "https://euromaidanpress.com/2026/12/16/russias-armor-keeps-burning-near-dobropillia-putin-reportedly-still-expects-the-donbas-to-be-his-by-june/"
-      },
-      {
-       "name": "Kyiv Independent (Sloviansk)",
-       "url": "https://kyivindependent.com/russian-attacks-kill-12-injure-73-across-ukraine-over-past-day-as-moscow-continues-targeting-energy-sector/"
-      }
-     ]
-    },
-    {
-     "headline": "Small-scale border clashes in Sumy and northern Kharkiv",
-     "points": [
-      "Ukraine's General Staff reported two clashes near Mala Slobidka and Sopych on the Northern Slobozhanskyi axis and two Russian assaults near Okhrimivka on the Southern Slobozhanskyi axis on Dec 16.",
-      "Sumy regional officials said a drone killed a 68-year-old cyclist in the Velyka Pysarivka community on Dec 15.",
-      "ISW said Russian attacks in northern Sumy Oblast on Dec 14–15 made no confirmed gains, while Ukrainian forces counterattacked northeast of Sumy."
-     ],
-     "region": "north",
-     "sources": [
-      {
-       "name": "LB.ua (General Staff, 17 Dec)",
-       "url": "https://en.lb.ua/news/2026/12/17/55004_general_staff_reports_105.html"
-      },
-      {
-       "name": "Odessa Journal (Sumy)",
-       "url": "https://odessa-journal.com/public/russian-attacks-kill-1-civilian-in-sumy-and-injure-residents-across-kharkiv-donetsk-kherson-and-zaporizhzhia"
-      },
-      {
-       "name": "ISW, Dec 15 (via Mezha)",
-       "url": "https://mezha.net/eng/news/mezha-7796e4a9742f678210bf3aba_russian_offensive_campaign"
-      }
-     ]
-    }
-   ],
-   "status": [
-    {
-     "level": "tense",
-     "line": "105 clashes 16 Dec; ISW: UA gains near Sloviansk",
-     "region": "east"
-    },
-    {
-     "level": "escalating",
-     "line": "Zaporizhzhia: kindergarten hit; 4 killed in oblast",
-     "region": "south"
-    },
-    {
-     "level": "tense",
-     "line": "Clashes near Sopych, Mala Slobidka, Okhrimivka (GS)",
-     "region": "north"
-    },
-    {
-     "level": "escalating",
-     "line": "12 killed, 73 hurt in a day; energy hit in 7 oblasts",
-     "region": "rear"
-    },
-    {
-     "level": "tense",
-     "line": "GS: Ryazan refinery units hit; RU MoD claims 408 drones",
-     "region": "russia"
-    },
-    {
-     "level": "tense",
-     "line": "22nd package adopted; Kremlin: truces exclude Black Sea",
-     "region": "talks"
-    },
-    {
-     "level": "tense",
-     "line": "All 27 EU states agree to open final clusters 18 Dec",
-     "region": "nato"
-    }
-   ],
-   "timeline": [
-    {
-     "date": "2026-12-16",
-     "region": "talks",
-     "text": "502 prisoners exchanged each way at Nova Huta with Witkoff and Kushner present"
-    },
-    {
-     "date": "2026-12-16",
-     "region": "nato",
-     "text": "EU summit: Hungary and Slovakia drop objections to Ukraine's final accession clusters"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "russia",
-     "text": "General Staff: Ryazan refinery's AVT-1 and AVT-4 units hit; RU MoD claims 408 drones downed"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "talks",
-     "text": "EU Council formally adopts 22nd sanctions package; 74 more shadow-fleet vessels listed"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "nato",
-     "text": "All 27 EU states formally agree to open clusters 4 and 5 for Ukraine and Moldova (Byrne)"
-    },
-    {
-     "date": "2026-12-17",
-     "region": "south",
-     "text": "Strike on Zaporizhzhia's Voznesenivskyi district hits kindergarten; children sheltered (Semikin)"
-    }
-   ],
-   "title": "EU clears last accession clusters for Kyiv; Kyiv says it hit Ryazan refinery units",
-   "type": "daily",
-   "watch": [
-    "Dec 18 intergovernmental conference opening clusters 4 and 5",
-    "Date of the final swap stage of about 700 per side",
-    "Whether the holiday truces from Dec 23 hold, with the Black Sea excluded",
-    "Russian pressure on the Huliaipole axis after the reported troop build-up"
-   ],
-   "id": "daily-2026-12-17"
   },
   {
    "date": "2026-12-13",
@@ -941,6 +926,15 @@
  ],
  "events": [
   {
+   "date": "2026-12-19",
+   "lat": 47.845,
+   "lon": 35.14,
+   "region": "south",
+   "source": "Kyiv Independent",
+   "title": "Overnight strike on Zaporizhzhia's Voznesenivskyi district kills 1, injures 3 incl. 5-year-old (Semikin)",
+   "url": "https://kyivindependent.com/russian-attack-on-zaporizhzhia-kills-1-injures-3-including-5-year-old-child/"
+  },
+  {
    "date": "2026-12-18",
    "lat": 45.31,
    "lon": 36.51,
@@ -966,6 +960,78 @@
    "source": "Kyiv Post",
    "title": "Explosions reported near Feodosia oil depots and port before dawn (monitoring channels, unverified)",
    "url": "https://www.kyivpost.com/post/93304"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 44.85,
+   "lon": 38.57,
+   "region": "russia",
+   "source": "United24 (Exilenova+ footage)",
+   "title": "Footage shows storage tank burning at Ilsky refinery during reported Ukrainian drone attack; GS yet to confirm",
+   "url": "https://united24media.com/war-in-ukraine/ukraine-strikes-russian-refinery-supplying-fuel-to-forces-in-temporarily-occupied-crimea-25381"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 48.47,
+   "lon": 37.08,
+   "region": "east",
+   "source": "United24 (citing Ukrinform)",
+   "title": "National Guard commander Pivnenko says Dobropillia cleared of 30–50 Russian infiltrators",
+   "url": "https://united24media.com/war-in-ukraine/russias-infiltration-of-dobropillia-ends-with-ukrainian-forces-clearing-the-city-25367"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 47.857,
+   "lon": 35.06,
+   "region": "south",
+   "source": "Kyiv Independent",
+   "title": "Russian drone sets fire to wooden Intercession Church on Khortytsia Island; rescuers unable to save it (clergy)",
+   "url": "https://kyivindependent.com/church-on-historic-khortytsia-island-catches-fire-just-days-after-russia-destroys-cossack-era-ships"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 48.57,
+   "lon": 39.31,
+   "region": "east",
+   "source": "Euronews",
+   "title": "Russian-installed head Pasechnik says strike on minibus in occupied Luhansk Oblast kills 3, wounds 8",
+   "url": "https://www.euronews.com/2026/12/18/three-killed-in-ukrainian-strike-on-occupied-territory-as-explosions-heard-near-crimean-br"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 48.53,
+   "lon": 37.71,
+   "region": "east",
+   "source": "LB.ua (General Staff)",
+   "title": "11 clashes near Kostiantynivka and Vilne and toward Mykolaipillia by evening (General Staff)",
+   "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 47.66,
+   "lon": 36.26,
+   "region": "south",
+   "source": "LB.ua (General Staff)",
+   "title": "6 Russian attacks on Huliaipole axis near Verkhniotoretske, Charivne, toward Rybne and Yehorivka (General Staff)",
+   "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 50.91,
+   "lon": 34.8,
+   "region": "north",
+   "source": "Ukrinform",
+   "title": "Drone strikes civilian infrastructure in Sumy overnight, causing fire (State Emergency Service)",
+   "url": "https://www.ukrinform.net/rubric-ato/4196584-russian-forces-attack-civilian-infrastructure-in-sumy-overnight-fire-breaks-out.html"
+  },
+  {
+   "date": "2026-12-18",
+   "lat": 50.29,
+   "lon": 36.94,
+   "region": "north",
+   "source": "LB.ua (General Staff)",
+   "title": "5 Russian attacks near Vovchansk, Kozacha Lopan and toward Mala Vovcha in northern Kharkiv (General Staff)",
+   "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
   },
   {
    "date": "2026-12-17",
@@ -1497,141 +1563,6 @@
    "source": "LB.ua",
    "title": "Russian attacks injure 10 in Kherson Oblast (Gov. Prokudin)",
    "url": "https://en.lb.ua/news/2026/12/13/54240_ten_injured_russian_shelling.html"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 58.54,
-   "lon": 31.27,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Planeta microelectronics plant in Veliky Novgorod reportedly struck (Astra); governor reports drone attack",
-   "url": "https://kyivindependent.com/ukraine-reportedly-strikes-russian-chemical-semiconductor-plants-in-attack-on-several-regions/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 54.03,
-   "lon": 38.29,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Azot chemical plant in Novomoskovsk, Tula Oblast, reportedly struck (monitoring channels)",
-   "url": "https://kyivindependent.com/ukraine-reportedly-strikes-russian-chemical-semiconductor-plants-in-attack-on-several-regions/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 53.44,
-   "lon": 36,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Bolkhov semiconductor plant, Oryol Oblast, reportedly hit (monitoring channel)",
-   "url": "https://kyivindependent.com/ukraine-reportedly-strikes-russian-chemical-semiconductor-plants-in-attack-on-several-regions/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 56.13,
-   "lon": 40.41,
-   "region": "russia",
-   "source": "Kyiv Independent",
-   "title": "Explosions and fire near thermal power plant in Vladimir (monitoring channels)",
-   "url": "https://kyivindependent.com/ukraine-reportedly-strikes-russian-chemical-semiconductor-plants-in-attack-on-several-regions/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 48.53,
-   "lon": 37.71,
-   "region": "east",
-   "source": "UNN (General Staff)",
-   "title": "12 Russian attacks on Kostiantynivka axis, most on the front (General Staff)",
-   "url": "https://unn.ua/en/news/over-the-past-day-116-combat-engagements-took-place-on-the-front-line-the-general-staff-spoke-about-the-hottest-areas"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 48.47,
-   "lon": 37.12,
-   "region": "east",
-   "source": "ISW via Mezha",
-   "title": "ISW: Ukrainian forces advanced or held positions just east of Dobropillia; Hannivka held (UA observer)",
-   "url": "https://mezha.net/eng/news/mezha-ad888c2c13f6362bba25bc4a_russian_offensive_campaign"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 47.57,
-   "lon": 35.78,
-   "region": "south",
-   "source": "ISW via Mezha",
-   "title": "Ukrainian forces cleared Russian infiltrators in Orikhiv, Mashovets says (cited by ISW)",
-   "url": "https://mezha.net/eng/news/mezha-ad888c2c13f6362bba25bc4a_russian_offensive_campaign"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 46.85,
-   "lon": 35.37,
-   "region": "south",
-   "source": "ISW via Mezha",
-   "title": "Occupation head Balitsky orders nightly curfew in occupied Zaporizhzhia Oblast from Dec 15 (ISW)",
-   "url": "https://mezha.net/eng/news/mezha-ad888c2c13f6362bba25bc4a_russian_offensive_campaign"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 47.66,
-   "lon": 36.26,
-   "region": "south",
-   "source": "UNN (General Staff)",
-   "title": "8 Russian attacks on Huliaipole axis without advance (General Staff, ISW)",
-   "url": "https://unn.ua/en/news/over-the-past-day-116-combat-engagements-took-place-on-the-front-line-the-general-staff-spoke-about-the-hottest-areas"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 48.46,
-   "lon": 35.05,
-   "region": "rear",
-   "source": "Ukraine desk note",
-   "title": "Morning drone strike on Dnipro injures 2, sets office building and lorries on fire (State Emergency Service)",
-   "url": "https://oskarhallgrimsson.substack.com/p/ukraine-desk-note-12-december-2026"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 49.59,
-   "lon": 34.55,
-   "region": "rear",
-   "source": "Ukraine desk note",
-   "title": "Overnight attack sets hypermarket in Poltava on fire; no casualties (State Emergency Service)",
-   "url": "https://oskarhallgrimsson.substack.com/p/ukraine-desk-note-12-december-2026"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 47.65,
-   "lon": 34.62,
-   "region": "rear",
-   "source": "Ukrainian Women's Guard",
-   "title": "Man killed in Marhanets, woman injured in Nikopol by Russian attacks (regional officials)",
-   "url": "https://uavarta.org/en/war-in-ukraine-today-latest-news-12-december-2026-photo/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 50.96,
-   "lon": 34.68,
-   "region": "north",
-   "source": "Ukrainian Women's Guard",
-   "title": "Fibre-optic FPV drone seriously injures woman in car near Sumy (city military admin)",
-   "url": "https://uavarta.org/en/war-in-ukraine-today-latest-news-12-december-2026-photo/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 50.21,
-   "lon": 38.1,
-   "region": "north",
-   "source": "Times Union / TASS",
-   "title": "Drone attack on Valuyki district injures 12 incl. 5 children, Belgorod governor says",
-   "url": "https://www.thetimesunion.com/twelve-injured-including-five-children-in-drone-attack-on-russias-belgorod-region/"
-  },
-  {
-   "date": "2026-12-12",
-   "lat": 46.64,
-   "lon": 32.61,
-   "region": "south",
-   "source": "Kyiv Independent",
-   "title": "Zelensky says Russian attacks around Kherson rose 25–30% after October Oleshky pause",
-   "url": "https://kyivindependent.com/russian-forces-increased-kherson-attacks-by-up-to-30-after-oleshky-humanitarian-ceasefire-zelensky-says/"
   }
  ],
  "mapdata": {
@@ -1640,7 +1571,7 @@
     "lat": 48.53,
     "lon": 37.71,
     "name": "Kostiantynivka",
-    "note": "Contested; 6 RU attacks near city 17 Dec (GS)",
+    "note": "Contested; 11 clashes near city 18 Dec (GS)",
     "side": "contested"
    },
    {
@@ -1661,21 +1592,21 @@
     "lat": 48.47,
     "lon": 37.08,
     "name": "Dobropillia",
-    "note": "UA-held; 16 RU attacks on axis 17 Dec (GS)",
+    "note": "UA-held; NGU says infiltrators cleared 18 Dec",
     "side": "ukraine"
    },
    {
     "lat": 49.71,
     "lon": 37.62,
     "name": "Kupiansk",
-    "note": "Contested; no RU activity 17 Dec (GS, ISW)",
+    "note": "Contested; no RU assaults 18 Dec (GS)",
     "side": "contested"
    },
    {
     "lat": 47.57,
     "lon": 35.78,
     "name": "Orikhiv",
-    "note": "UA-held; no RU assaults 17 Dec (GS)",
+    "note": "UA-held; no RU assaults 18 Dec (GS)",
     "side": "ukraine"
    }
   ],
@@ -1726,11 +1657,19 @@
   },
   "sources": [
    {
-    "name": "Ukrinform (General Staff, 18 Dec)",
-    "url": "https://www.ukrinform.net/rubric-ato/4196579-war-update-113-clashes-on-front-lines-over-past-day-pokrovsk-sector-hottest.html"
+    "name": "LB.ua (General Staff, 18 Dec evening)",
+    "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
    },
    {
-    "name": "ISW, Dec 17 (via Mezha)",
+    "name": "United24 (Dobropillia, NGU)",
+    "url": "https://united24media.com/war-in-ukraine/russias-infiltration-of-dobropillia-ends-with-ukrainian-forces-clearing-the-city-25367"
+   },
+   {
+    "name": "Kyiv Post (ISW, 17 Dec)",
+    "url": "https://www.kyivpost.com/post/93313"
+   },
+   {
+    "name": "Mezha (ISW, 17 Dec)",
     "url": "https://mezha.net/eng/news/mezha-043a51ca3b2ab8650763aa35_putin_reiterates_commitment"
    },
    {
@@ -1738,19 +1677,11 @@
     "url": "https://ukranews.com/en/news/1194322-ukrainian-armed-forces-liberate-village-of-sotnytskyi-kozachok-in-northern-kharkiv-region-deepstate"
    },
    {
-    "name": "ISW, Dec 16 (via Kyiv Post)",
-    "url": "https://www.kyivpost.com/post/93195"
-   },
-   {
-    "name": "Euromaidan Press (ISW, 15 Dec)",
-    "url": "https://euromaidanpress.com/2026/12/16/russias-armor-keeps-burning-near-dobropillia-putin-reportedly-still-expects-the-donbas-to-be-his-by-june/"
-   },
-   {
     "name": "DeepState",
     "url": "https://deepstatemap.live/en"
    }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  },
  "trackers": {
   "dates": {
@@ -1798,8 +1729,8 @@
    ]
   },
   "grid": {
-   "date": "2026-12-18",
-   "headline": "Ukrenergo: hourly outages of 1 to 3.5 groups around the clock in most regions on 18 Dec, with power limits for industry, due to damage from Russian attacks; schedules also set for 19 Dec.",
+   "date": "2026-12-19",
+   "headline": "Ukrenergo: hourly outages and power limits for industry apply in most regions on 19 Dec due to damage from Russian attacks; no emergency cuts reported.",
    "lastStrike": {
     "date": "2026-12-11",
     "source": "UNN; Ukrainska Pravda",
@@ -1848,43 +1779,43 @@
    "directions": [
     {
      "name": "Kostiantynivka",
-     "note": "6 RU attacks near city, Dovha Balka, toward Pavlivka, Torske 17 Dec (GS); ISW: UA advance 16 Dec",
+     "note": "11 clashes near city, Vilne, toward Mykolaipillia 18 Dec (GS); ISW: UA advance 16 Dec",
      "pace": "slow",
      "side": "both"
     },
     {
      "name": "Pokrovsk / Dobropillia",
-     "note": "16 RU attacks 17 Dec (GS); ISW: RU gain SE of Novopavlivka 17 Dec; DeepState: Kucheriv Yar",
-     "pace": "fast",
+     "note": "NGU: Dobropillia cleared 18 Dec; 7 RU attacks (GS); ISW: RU gain SE of Novopavlivka",
+     "pace": "moderate",
      "side": "russia"
     },
     {
      "name": "Lyman / Siversk / Sloviansk",
-     "note": "4 attacks near Zarichne, Lyman; 3 near Yampil, Ozerne 17 Dec (GS); ISW: no RU advance at Lyman",
+     "note": "2 attacks near Zarichne, Lyman; 4 near Yampil, Kryva Luka 18 Dec (GS); no ISW change",
      "pace": "slow",
      "side": "both"
     },
     {
      "name": "Kupiansk",
-     "note": "No RU assaults 17 Dec (GS); ISW: no RU advance, Belousov's claim false",
+     "note": "No RU assaults 18 Dec (GS); ISW: no RU advance, Belousov's claim false",
      "pace": "static",
      "side": "none"
     },
     {
      "name": "Northern Kharkiv",
-     "note": "DeepState: UA retook Sotnytskyi Kozachok 15 Dec; 3 RU attacks near Chuhunivka 17 Dec (GS)",
+     "note": "ISW: UA advance 17 Dec; DeepState: Sotnytskyi Kozachok retaken; 5 RU attacks 18 Dec",
      "pace": "fast",
      "side": "ukraine"
     },
     {
      "name": "Orikhiv / Huliaipole / Oleksandrivka",
-     "note": "3 RU attacks toward Charivne, Kopani 17 Dec (GS); ISW: no RU gains W/SW of Huliaipole",
+     "note": "6 RU attacks near Verkhniotoretske, Charivne 18 Dec; none at Orikhiv (GS)",
      "pace": "slow",
      "side": "both"
     },
     {
      "name": "Sumy border",
-     "note": "2 RU attacks, 71 shellings 17 Dec (GS); ISW: no RU gains, UA counterattack NE of Sumy",
+     "note": "2 RU attacks, 86 shellings 18 Dec (GS); ISW: no RU gains, UA counterattack NE of Sumy",
      "pace": "slow",
      "side": "both"
     }
@@ -1915,6 +1846,18 @@
    ],
    "sources": [
     {
+     "name": "LB.ua (General Staff, 18 Dec evening)",
+     "url": "https://en.lb.ua/news/2026/12/18/55246_general_staff_100_clashes.html"
+    },
+    {
+     "name": "United24 (Dobropillia, NGU)",
+     "url": "https://united24media.com/war-in-ukraine/russias-infiltration-of-dobropillia-ends-with-ukrainian-forces-clearing-the-city-25367"
+    },
+    {
+     "name": "Kyiv Post (ISW, 17 Dec)",
+     "url": "https://www.kyivpost.com/post/93313"
+    },
+    {
      "name": "Ukrinform (General Staff, 18 Dec)",
      "url": "https://www.ukrinform.net/rubric-ato/4196579-war-update-113-clashes-on-front-lines-over-past-day-pokrovsk-sector-hottest.html"
     },
@@ -1929,30 +1872,6 @@
     {
      "name": "ISW, 16 Dec (via Kyiv Post)",
      "url": "https://www.kyivpost.com/post/93195"
-    },
-    {
-     "name": "LB.ua (General Staff, 17 Dec evening)",
-     "url": "https://en.lb.ua/news/2026/12/17/55100_general_staff_92_clashes_front.html"
-    },
-    {
-     "name": "Ukrinform (Huliaipole build-up, 17 Dec)",
-     "url": "https://www.ukrinform.net/rubric-ato/4196164-russia-accumulates-up-to-70000-troops-in-huliaipole-sector-military.html"
-    },
-    {
-     "name": "ISW, 15 Dec (via Mezha)",
-     "url": "https://mezha.net/eng/news/mezha-7796e4a9742f678210bf3aba_russian_offensive_campaign"
-    },
-    {
-     "name": "Euromaidan Press (ISW, 15 Dec)",
-     "url": "https://euromaidanpress.com/2026/12/16/russias-armor-keeps-burning-near-dobropillia-putin-reportedly-still-expects-the-donbas-to-be-his-by-june/"
-    },
-    {
-     "name": "Censor.net (DeepState, 14 Dec)",
-     "url": "https://censor.net/en/news/4038649/enemy-has-advanced-near-kucherevy-yar-in-donetsk-region-deepstate"
-    },
-    {
-     "name": "Censor.net (DeepState, 12 Dec)",
-     "url": "https://censor.net/en/news/4038325/occupiers-have-advanced-near-kozacha-lopana-and-grey-zone-has-expanded-in-pokrovsk-district-of"
     },
     {
      "name": "Censor.net (DeepState, 11 Dec)",
@@ -2203,13 +2122,13 @@
    "items": [
     {
      "date": "2026-12-18",
-     "headline": "Kyiv proposes extending holiday truces past 8 Jan",
+     "headline": "Kyiv proposes Abu Dhabi round after the holidays",
      "key": "talks",
      "label": "Peace talks",
-     "source": "Kyiv Independent",
+     "source": "United24; AFP via TRT World",
      "status": "Truces set",
-     "text": "Zelensky said 18 Dec Ukraine proposed extending the holiday ceasefires beyond 8 Jan and raised it with Trump on 11 Dec; Moscow's answer is unclear. Putin said 17 Dec Russia will reach its aims militarily. No date for a new Abu Dhabi round.",
-     "url": "https://kyivindependent.com/ukraine-proposes-extending-holiday-ceasefires-with-russia-to-prevent-war-from-resuming-zelensky-says/"
+     "text": "Zelensky proposed 18 Dec a new trilateral round in Abu Dhabi after the holidays; the US is to raise it with Moscow. He called the truces a 'good chance' for a lasting ceasefire if Russia wants it. Peskov said the Kremlin knows nothing of new US proposals to Kyiv.",
+     "url": "https://united24media.com/latest-news/ukraine-proposes-new-round-of-peace-talks-in-abu-dhabi-after-winter-holidays-25372"
     },
     {
      "date": "2026-12-17",
@@ -2233,6 +2152,6 @@
     }
    ]
   },
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  }
 }
