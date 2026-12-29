@@ -1,24 +1,29 @@
 {
- "syncedAt": "2026-12-29T12:10:49Z",
+ "syncedAt": "2026-12-29T19:10:47Z",
  "briefings": [
   {
    "date": "2026-12-29",
-   "generatedAt": "2026-12-29T11:55:00Z",
-   "lede": "Houthi-run health officials said a strike on the Red Sea port of Mokha on Monday evening killed at least 28 people and blamed Saudi Arabia, after the government said Giants Brigades commander Hamdi Shukri was killed leading the push to break the Taiz siege. In Hormuz, a Qatari LNG carrier and an oil tanker were hit, the IRGC claimed three more mine strikes, and Brent rose above $91 as Tehran held to its conditions for direct talks with Washington. Gaza's Health Ministry put its war toll above 75,000.",
+   "generatedAt": "2026-12-29T19:00:00Z",
+   "lede": "Houthi-run health officials said a strike on the Red Sea port of Mokha on Monday evening killed at least 28 people and blamed Saudi Arabia, a day after the government said Giants Brigades commander Hamdi Shukri was killed leading the Taiz push. Lebanese media reported Israeli strikes near Mhaibib and Mays al-Jabal on Tuesday afternoon after a 53-hour lull, as UNIFIL's mandate nears its end. In the Gulf, a Qatari LNG carrier was hit in Hormuz and a projectile exploded near a tanker off Iraq's Al Faw, while Tehran held to its conditions for talks and Brent stayed above $90.",
    "sections": [
     {
      "headline": "Houthis say Saudi strike on Mokha killed 28 as government mourns a top commander",
      "points": [
-      "The Houthi-run health ministry said a strike on a district of Mokha on Monday evening killed at least 28 people and damaged the General Hospital; spokesman Anees al-Asbahi blamed Saudi Arabia. AP could not verify the toll and Saudi Arabia did not immediately comment. The Houthis have held Mokha since September.",
-      "The presidency said Major-General Hamdi Shukri, commander of the Fourth Military Region and the Giants Brigades' Second Division, was killed leading the battle to break the Taiz siege; Houthi spokesman Yahya Saree claimed a targeted operation, Al Jazeera reported.",
-      "The government said its forces took positions in Taiz and in Lahij's Maqatirah and Qabbaytah areas and hit Houthi armour near Jabal Sabr; MSF urged protection of civilians and health facilities in Lahij.",
-      "Taiz's government-affiliated Siege Affairs Office said Houthi shelling killed at least two civilians on Monday; Saree claimed 204 coalition strikes in 24 hours. Taiz city, Marib city and Aden remain government-held."
+      "The Houthi-run health ministry said a strike on Mokha on Monday evening killed at least 28 people and damaged the General Hospital, blaming Saudi Arabia; Houthi-run Saba earlier gave a preliminary toll of 26 workers and rescuers on the coast. AP and Xinhua could not verify the figures, and Saudi Arabia has not commented.",
+      "The Houthis said they carried out retaliatory attacks on key infrastructure inside Saudi Arabia, Xinhua reported; Riyadh has not confirmed any new hits.",
+      "The presidency said Major-General Hamdi Shukri, commander of the Fourth Military Region and the Giants Brigades' Second Division, was killed leading the battle to break the Taiz siege; Houthi spokesman Yahya Saree claimed a targeted operation.",
+      "The government said its forces took positions in Taiz and in Lahij's Maqatirah and Qabbaytah areas; Taiz's government-affiliated Siege Affairs Office said Houthi shelling killed at least two civilians on Monday.",
+      "Taiz city, Marib city and Aden remain government-held."
      ],
      "region": "yemen",
      "sources": [
       {
        "name": "AP via Audacy (Mokha, 29 Dec)",
        "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
+      },
+      {
+       "name": "Xinhua (Mokha, 29 Dec)",
+       "url": "https://english.news.cn/20261229/c397960f8b4e4c53b4117e634ccc055b/c.html"
       },
       {
        "name": "Al Jazeera (Shukri, 28 Dec)",
@@ -31,100 +36,19 @@
      ]
     },
     {
-     "headline": "IRGC claims three more mine strikes as Tehran holds to its conditions for talks",
+     "headline": "Israeli strikes resume in south Lebanon as UNIFIL's mandate runs out",
      "points": [
-      "The IRGC Navy, cited by IRNA and Tasnim, said three oil tankers hit mines after using unauthorised routes, one north of Oman's Khasab and two west of the strait; the claims are unverified, and US officials have called earlier mine claims false.",
-      "Foreign Ministry spokesman Esmaeil Baghaei said Iran will not negotiate unless sanctions and the US naval blockade are lifted and fighting ends; US Central Command said it destroyed an IRGC sea drone suspected of laying mines on 28 December.",
-      "Reformist politician Hossein Marashi denied a Tasnim report that he secretly met US envoy Steve Witkoff in Türkiye over an oil deal and threatened legal action, Gulf News reported.",
-      "Foreign Minister Abbas Araghchi and Speaker Mohammad Bagher Ghalibaf condemned the US strikes on Cuba, with Araghchi calling the US an urgent threat to peace.",
-      "Brent rose 1.2% to $91.21 on Tuesday morning on the Hormuz attacks and stalled diplomacy, Arab News reported."
-     ],
-     "region": "iran",
-     "sources": [
-      {
-       "name": "AP via Audacy (mine claims, 29 Dec)",
-       "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
-      },
-      {
-       "name": "Gulf News (9 things, 29 Dec)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113"
-      },
-      {
-       "name": "Al Jazeera (Iran on Cuba, 29 Dec)",
-       "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace"
-      },
-      {
-       "name": "Arab News (Brent, 29 Dec)",
-       "url": "https://www.arabnews.pk/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern-3011343"
-      },
-      {
-       "name": "Jerusalem Post (Baghaei, 28 Dec)",
-       "url": "https://www.jpost.com/middle-east/iran-news/article-919585"
-      }
-     ]
-    },
-    {
-     "headline": "Qatari LNG carrier hit in Hormuz; Indian seafarer killed on tanker off Oman",
-     "points": [
-      "Qatar's Nakilat said its LNG carrier Bu Samra was struck by several unidentified objects while transiting the Strait of Hormuz on Monday, with no crew hurt; it is the fourth attack on a Qatari gas carrier this month, Al Jazeera reported. No one claimed it.",
-      "Gulf News said a drone hit the Antigua and Barbuda-flagged MV Ocean Freedom near Oman, killing Indian crew member Tudar Bellarmine Fernando; the ship diverted to Khor Fakkan in the UAE.",
-      "UKMTO had reported an outbound tanker hit on the bridge about 9 nautical miles east of Kumzar in Musandam, with one crew member injured.",
-      "The JMIC keeps the Hormuz threat level at severe; it said US forces facilitated about 35 transits a day from 24 to 26 December."
-     ],
-     "region": "gulf",
-     "sources": [
-      {
-       "name": "Al Jazeera (Bu Samra, 29 Dec)",
-       "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz"
-      },
-      {
-       "name": "Gulf News (9 things, 29 Dec)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113"
-      },
-      {
-       "name": "DefconLevel (UKMTO, 28 Dec)",
-       "url": "https://www.defconlevel.com/alert/2026-12-28-ukmto-tanker-struck-by-projectile-east-of-kumzar-oman"
-      }
-     ]
-    },
-    {
-     "headline": "Riyadh blamed for Mokha strike as its Jeddah response is awaited",
-     "points": [
-      "Houthi health officials blamed Saudi Arabia for the deadly Mokha strike; Saudi Arabia's information ministry did not immediately comment, AP reported.",
-      "Coalition spokesman Turki al-Maliki said air defences intercepted three Houthi drones on Monday, one heading for the Riyadh region, and repeated that Sunday's attack on a Jeddah power station would meet a firm response.",
-      "The coalition released footage of strikes on what it called important Houthi military assets without giving the extent of damage, Gulf News reported.",
-      "Jeddah's airport briefly halted traffic early on Monday over what Emirates called a security situation; no Saudi authority gave a reason."
-     ],
-     "region": "saudi",
-     "sources": [
-      {
-       "name": "AP via Audacy (29 Dec)",
-       "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
-      },
-      {
-       "name": "Gulf News (9 things, 29 Dec)",
-       "url": "https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113"
-      },
-      {
-       "name": "Saudi Gazette (drones, 28 Dec)",
-       "url": "https://saudigazette.com.sa/article/667261/saudi-arabia/coalition-intercepts-three-houthi-drones-destroys-resources-supporting-militia-operations"
-      },
-      {
-       "name": "Swisher Post (Jeddah airport, 28 Dec)",
-       "url": "https://www.swisherpost.com/international/jeddah-airport-reopens-after-security-closure-stalls-flights/"
-      }
-     ]
-    },
-    {
-     "headline": "Lebanon awaits Hezbollah's next move as UNIFIL's mandate runs out",
-     "points": [
-      "Hezbollah said the killing of its military commander Mohammad Ali Sharaf (Bilal Abu Issa) would have dangerous consequences; Prime Minister Nawaf Salam said Lebanon remains committed to diplomacy, the Taipei Times reported.",
-      "President Joseph Aoun called the strike an unacceptable departure from the US-brokered June agreement, whose disarmament steps have stalled without an agreed verifier; UNIFIL's mandate expires on Thursday, Alhurra reported.",
-      "Two people familiar with the matter told the Jerusalem Post that Syria renewed an offer to deploy forces into Lebanon against Hezbollah; Syria also agreed to prepare Damascus airport as a backup for Beirut, SANA reported.",
-      "The IDF said it carried out no strikes in Beirut overnight into Monday; Iraq has named new navy and air-defence chiefs amid Kataib Hezbollah's threats in Baghdad."
+      "Lebanese outlets and Al Jazeera reported Israeli strikes near Mhaibib and Mays al-Jabal on Tuesday afternoon after a 53-hour lull, with later reports of dozens of strikes; the IDF had not commented and no casualties were reported.",
+      "Hezbollah has warned that the killing of its military commander Mohammad Ali Sharaf (Bilal Abu Issa) will have dangerous consequences; President Joseph Aoun called it a departure from the June agreement, and UNIFIL's mandate expires on Thursday.",
+      "Two people familiar with the matter told the Jerusalem Post that Syria renewed an offer to deploy forces into Lebanon against Hezbollah.",
+      "UKMTO said a projectile exploded near a tanker about 42 nautical miles south of Iraq's Al Faw on Tuesday, causing no damage; Foreign Minister Abbas Araghchi urged Iraqi parties to settle differences through dialogue as Baghdad presses armed groups to disarm."
      ],
      "region": "levant",
      "sources": [
+      {
+       "name": "Israel.com (south Lebanon, 29 Dec)",
+       "url": "https://www.israel.com/news/israeli-strikes-hit-mhaibib-and-mays-al-jabal-after-a-53-hour-lull"
+      },
       {
        "name": "Taipei Times / AFP (29 Dec)",
        "url": "https://www.taipeitimes.com/News/world/archives/2026/12/29/2003870280"
@@ -138,18 +62,107 @@
        "url": "https://www.jpost.com/middle-east/article-919519"
       },
       {
-       "name": "Naharnet (IDF denial, 28 Dec)",
-       "url": "https://naharnet.com/stories/en/324681-israeli-army-says-did-not-conduct-any-strikes-overnight-in-beirut"
+       "name": "Gulf News (live, 29 Dec)",
+       "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
       }
      ]
     },
     {
-     "headline": "Gaza toll passes 75,000 as Israel's legal chiefs warn on incitement and settler violence",
+     "headline": "Tehran holds to its conditions for talks as Trump says Iran is 'desperate' for a deal",
      "points": [
-      "Gaza's Health Ministry said more than 75,000 people have been killed since the war began, including 1,851 since the October 2025 ceasefire; WAFA named a 10-year-old girl killed by Israeli fire in Beit Lahiya as Rawan al-Marnakh, and the IDF said it was not aware of the death.",
+      "Foreign Ministry spokesman Esmaeil Baghaei said Iran will not negotiate unless sanctions and the US naval blockade are lifted and fighting ends on all fronts; Iranian state TV quoted a security official listing seven conditions for talks and reopening Hormuz shipping, Quartz reported.",
+      "Trump wrote on Truth Social that Iran is desperate for a deal and blamed US partisan divisions for delays, Gulf News reported.",
+      "The IRGC Navy, cited by IRNA and Tasnim, claimed three more tankers hit mines on unauthorised routes; the claims are unverified, and US Central Command said it destroyed an IRGC sea drone suspected of laying mines on 28 December.",
+      "Araghchi and former IRGC chief Mohsen Rezaei condemned the US strikes on Cuba, Rezaei calling them illegal and theatrical.",
+      "Brent rose 1.2% to $91.21 on Tuesday morning after settling at $90.15 on Monday."
+     ],
+     "region": "iran",
+     "sources": [
+      {
+       "name": "Quartz (Brent, conditions, 29 Dec)",
+       "url": "https://qz.com/oil-prices-iran-rejects-us-direct-talks-122926"
+      },
+      {
+       "name": "Gulf News (live, 29 Dec)",
+       "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
+      },
+      {
+       "name": "AP via Audacy (mine claims, 29 Dec)",
+       "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
+      },
+      {
+       "name": "Al Jazeera (Iran on Cuba, 29 Dec)",
+       "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace"
+      },
+      {
+       "name": "Arab News (Brent, 29 Dec)",
+       "url": "https://www.arabnews.pk/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern-3011343"
+      }
+     ]
+    },
+    {
+     "headline": "Qatari LNG carrier hit in Hormuz; India condemns killing of seafarer off Oman",
+     "points": [
+      "Qatar's Nakilat said its LNG carrier Bu Samra was struck by several unidentified objects in the Strait of Hormuz on Monday, with no crew hurt; it is the fourth attack on a Qatari gas carrier this month, Al Jazeera reported.",
+      "India's foreign ministry condemned the drone attack on the MV Ocean Freedom that killed Indian crew member Tudar Bellarmine Fernando, said its other 16 Indian crew were safe and called for attacks on shipping to stop.",
+      "UKMTO also reported a tanker hit by a projectile in Hormuz on Monday evening, causing a fire that was put out, and an outbound tanker hit east of Kumzar in Musandam that injured one crew member.",
+      "The JMIC keeps the Hormuz threat level at severe; it said US forces facilitated about 35 transits a day from 24 to 26 December."
+     ],
+     "region": "gulf",
+     "sources": [
+      {
+       "name": "Al Jazeera (Bu Samra, 29 Dec)",
+       "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz"
+      },
+      {
+       "name": "Gulf News (live, 29 Dec)",
+       "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-total-control-of-strait-of-hormuz-as-two-tankers-hit-off-oman-1.500798954"
+      },
+      {
+       "name": "DefconLevel (UKMTO, 28 Dec)",
+       "url": "https://www.defconlevel.com/alert/2026-12-28-ukmto-tanker-struck-by-projectile-east-of-kumzar-oman"
+      },
+      {
+       "name": "Gulf News (JMIC transits, 28 Dec)",
+       "url": "https://gulfnews.com/world/mena/us-facilitated-105-vessel-transits-through-hormuz-between-december-24-and-26-report-1.500797725"
+      }
+     ]
+    },
+    {
+     "headline": "Riyadh blamed for Mokha strike as its Jeddah response is awaited",
+     "points": [
+      "Houthi health officials blamed Saudi Arabia for the deadly Mokha strike; Saudi Arabia's information ministry did not immediately comment, AP reported.",
+      "Coalition spokesman Turki al-Maliki said air defences intercepted three Houthi drones on Monday, one heading for the Riyadh region, and repeated that Sunday's attack on a Jeddah power station would meet a firm response.",
+      "The coalition released footage of strikes on what it called important Houthi military assets without giving the extent of damage.",
+      "Jeddah's airport briefly halted traffic early on Monday over what Emirates called a security situation; no Saudi authority gave a reason."
+     ],
+     "region": "saudi",
+     "sources": [
+      {
+       "name": "AP via Audacy (29 Dec)",
+       "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
+      },
+      {
+       "name": "Saudi Gazette (drones, 28 Dec)",
+       "url": "https://saudigazette.com.sa/article/667261/saudi-arabia/coalition-intercepts-three-houthi-drones-destroys-resources-supporting-militia-operations"
+      },
+      {
+       "name": "Gulf News (9 things, 29 Dec)",
+       "url": "https://gulfnews.com/uae/usisrael-iran-war-9-things-uae-residents-need-to-know-today-dec-29-2026-1.500799113"
+      },
+      {
+       "name": "Swisher Post (Jeddah airport, 28 Dec)",
+       "url": "https://www.swisherpost.com/international/jeddah-airport-reopens-after-security-closure-stalls-flights/"
+      }
+     ]
+    },
+    {
+     "headline": "Gaza toll passes 75,000; teenager killed in West Bank raid on Tubas",
+     "points": [
+      "Gaza's Health Ministry said more than 75,000 people have been killed since the war began, including 1,851 since the October 2025 ceasefire; WAFA named a 10-year-old girl killed by Israeli fire in Beit Lahiya, and the IDF said it was not aware of the death.",
+      "WAFA and Middle East Eye said Israeli forces killed 16-year-old Mohammad Mustafa Masaid during a raid on Tubas on Monday evening and later handed over his body; no IDF comment was reported.",
       "Attorney General Gali Baharav-Miara said chanting 'Death to Arabs' is unlawful incitement, and Military Advocate General Itai Ofir called settler violence a grave phenomenon, the Times of Israel reported.",
-      "Channel 12 reported that Shas will back the government's Haredi draft exemption bill; Gadi Eisenkot's government is also seeking a two-year state budget.",
-      "Hamas told Egyptian mediators it rejects reopening or splitting up the ceasefire agreement, Al-Quds reported."
+      "Channel 12 reported that Shas will back the government's Haredi draft exemption bill; Gadi Eisenkot's government is also seeking a two-year state budget, while Hamas told Egyptian mediators it rejects reopening the ceasefire agreement."
      ],
      "region": "israel",
      "sources": [
@@ -158,16 +171,16 @@
        "url": "https://www.audacy.com/wbbm780/news/world/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"
       },
       {
+       "name": "WarHistory (Tubas, 29 Dec)",
+       "url": "https://warhistory.org/maps/israel-palestine/2026-12-28/israeli-soldiers-kill-16-year-old-palestinian-during-raid-on-tubas-and-withhold-body-local-media-report"
+      },
+      {
        "name": "Times of Israel (live, 29 Dec)",
        "url": "https://timesofisrael.com/liveblog-december-29-2026"
       },
       {
        "name": "Haaretz (budget, 28 Dec)",
        "url": "https://www.haaretz.com/israel-news/business/economy-finance/2026-12-28/ty-article/.premium/israel-finance-minister-seeks-two-year-budget-in-key-test-for-eisenkot-coalition/000001a2-bc71-dba8-a5f6-bdfb39e90000"
-      },
-      {
-       "name": "Al-Quds (Hamas in Cairo, 27 Dec)",
-       "url": "https://alquds.com/en/posts/533200-hamas-delegation-conveys-three-nos-to-the-peace-council-via-egypt"
       }
      ]
     }
@@ -180,7 +193,7 @@
     },
     {
      "level": "escalating",
-     "line": "IRGC claims 3 mine hits; Tehran holds to talks terms",
+     "line": "Tehran holds to talks terms; Trump says Iran 'desperate'",
      "region": "iran"
     },
     {
@@ -190,27 +203,27 @@
     },
     {
      "level": "escalating",
-     "line": "Hezbollah warns of consequences; UNIFIL ends Thursday",
+     "line": "Strikes resume in south Lebanon; UNIFIL ends Thursday",
      "region": "levant"
     },
     {
      "level": "tense",
-     "line": "Gaza toll tops 75,000; AG warns on 'Death to Arabs'",
+     "line": "Gaza toll tops 75,000; teen killed in Tubas raid",
      "region": "israel"
     },
     {
      "level": "tense",
-     "line": "Qatari LNG carrier hit; Indian seafarer killed off Oman",
+     "line": "Qatari LNG carrier hit; India condemns seafarer's death",
      "region": "gulf"
     }
    ],
-   "title": "Houthis say Saudi strike on Mokha killed 28; Iran's terms for talks keep Brent above $91",
+   "title": "Houthis say Saudi strike on Mokha killed 28; Israeli strikes resume in south Lebanon",
    "type": "daily",
    "watch": [
     "31 December: Iran's Hormuz deadline for uncoordinated ships and the end of UNIFIL's mandate; Iran's ban on ships calling at Israeli ports from 1 January.",
-    "Whether Riyadh responds to the Mokha casualty claims, and the coalition's promised response to the Jeddah attack.",
-    "Whether the Taiz and Lahij push continues after Hamdi Shukri's death.",
-    "Whether Washington answers Tehran's conditions for direct talks, and more attacks on Qatari gas carriers."
+    "Whether the renewed Israeli strikes in south Lebanon widen, and Hezbollah's response.",
+    "Whether Riyadh answers the Mokha casualty claims, and the coalition's promised response to the Jeddah attack.",
+    "Whether Washington answers Tehran's conditions for talks, and more attacks on Gulf shipping."
    ],
    "id": "daily-2026-12-29"
   },

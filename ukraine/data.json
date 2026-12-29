@@ -1,19 +1,19 @@
 {
- "syncedAt": "2026-12-29T12:10:49Z",
+ "syncedAt": "2026-12-29T19:10:47Z",
  "briefings": [
   {
    "date": "2026-12-29",
-   "generatedAt": "2026-12-29T12:55:00+01:00",
-   "lede": "Zelensky said a promised package of NASAMS interceptors has still not been delivered as Ukraine's General Staff warned of a strike with about 70 missiles within 48 hours, before the second 48-hour pause starts at 23:01 Kyiv on Dec 30. A Ukrainian official told AP the exchange of 700 prisoners is planned for that day. Russian drones overnight hit 23 locations, the Air Force said; police said a morning strike killed three in Zaporizhzhia, and ISW said Putin's comment that the Kh-101 that entered Finland can carry a 'special warhead' was a veiled nuclear threat.",
+   "generatedAt": "2026-12-29T19:55:00+01:00",
+   "lede": "Trump said the final 1,400 prisoners under the Abu Dhabi deal, 700 from each side, will be exchanged in Belarus on Dec 30 and 31, just as the second 48-hour pause begins at 23:01 Kyiv on Dec 30. Ukraine's General Staff still expects a strike of about 70 missiles before then, and Zelensky says a promised NASAMS interceptor package has not arrived. The Air Force counted 169 drones overnight and 130 more by day; police said a morning strike killed three in Zaporizhzhia, and ISW called Putin's 'special warhead' remark on the Kh-101 that entered Finland a veiled nuclear threat.",
    "sections": [
     {
-     "headline": "Strike warning grows as NASAMS interceptors stall; drones hit 23 sites",
+     "headline": "Strike warning stands as NASAMS interceptors stall; ~300 drones in a day",
      "points": [
       "Ukraine's General Staff warned on Dec 28 that Russia was preparing a strike of about 70 missiles within 48 hours, mainly on energy, water and transport; Zelensky said a large approved NASAMS missile package has still not been delivered and ordered officials to press US and European partners.",
-      "The Air Force said Russia launched 169 drones from 18:00 on Dec 28, 129 of them jet-powered; 130 were downed or suppressed by 07:30, with hits at 23 locations and debris at 14.",
-      "Local authorities put the past day's toll at no fewer than 8 killed and 25 injured; First Deputy Energy Minister Nekrasov said attacks on Dec 28–29 disrupted power in nine oblasts and killed and injured energy workers in Sumy Oblast.",
-      "DTEK said emergency outages continue in Kyiv and Kyiv Oblast and that grid damage makes more hours of power technically impossible for now; hourly schedules apply in most other regions.",
-      "Odesa regional head Kiper said overnight strikes damaged warehouses, an administrative building and an energy facility, and Cherkasy's Taburets said a blast wave shattered hospital windows in Uman; no casualties were reported in either."
+      "The Air Force said Russia launched 169 drones from 18:00 on Dec 28 (130 downed or suppressed, 23 hits) and another 130 between 07:30 and 18:30 on Dec 29, 103 of them jet-powered, of which 96 were neutralised; it recorded 17 more hits, with about 15 drones still airborne.",
+      "In a Telegraph interview Zelensky said Putin will lose the war once Ukraine's skies are closed and called for allied fighter jets to help intercept Russian missiles.",
+      "Local authorities put the past day's toll at no fewer than 8 killed and 25 injured; Kharkiv regional head Syniehubov said evening drone strikes on Dec 29 injured three in Kharkiv's Kyivskyi district and set a house roof on fire in Liubotyn.",
+      "DTEK said emergency outages continue in Kyiv and Kyiv Oblast and that grid damage makes more hours of power technically impossible for now; hourly schedules apply in most other regions."
      ],
      "region": "rear",
      "sources": [
@@ -22,52 +22,52 @@
        "url": "https://www.kyivpost.com/post/94129"
       },
       {
-       "name": "Kyiv Post (strike warning, tolls)",
-       "url": "https://www.kyivpost.com/post/94155"
-      },
-      {
-       "name": "Ukrinform (Air Force, 29 Dec)",
+       "name": "Ukrinform (Air Force, overnight)",
        "url": "https://www.ukrinform.net/rubric-ato/4199796-ukraines-air-defenses-shoot-down-or-jam-130-russian-drones-overnight.html"
       },
       {
-       "name": "Kyiv Independent (nationwide toll, Nekrasov)",
+       "name": "Interfax-Ukraine (Air Force, daytime)",
+       "url": "https://en.interfax.com.ua/news/general/1259492.html"
+      },
+      {
+       "name": "Kyiv Post (Zelensky to The Telegraph)",
+       "url": "https://www.kyivpost.com/post/94187"
+      },
+      {
+       "name": "LB.ua (Kharkiv, Liubotyn)",
+       "url": "https://en.lb.ua/news/2026/12/29/56772_russian_drone_attacks_kharkiv.html"
+      },
+      {
+       "name": "Kyiv Independent (nationwide toll)",
        "url": "https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/"
       },
       {
        "name": "UA.News (DTEK)",
        "url": "https://ua.news/en/capital/u-kiievi-ta-oblasti-trivaiut-ekstreni-vidkliuchennia-grafiki-ne-diiut-dtek"
-      },
-      {
-       "name": "Ukrinform (Odesa)",
-       "url": "https://www.ukrinform.net/rubric-ato/4199864-russian-attack-damages-warehouses-energy-facility-in-odesa-region.html"
-      },
-      {
-       "name": "Ukrinform (Uman)",
-       "url": "https://ukrinform.net/rubric-ato/4199828-uman-hospital-damaged-in-russian-attack.html"
       }
      ]
     },
     {
-     "headline": "700-prisoner exchange set for Dec 30, the day the second pause begins",
+     "headline": "Trump: final 1,400 POWs to be swapped in Belarus on Dec 30–31",
      "points": [
-      "A Ukrainian official told AP the exchange of 700 prisoners is planned for Wednesday, Dec 30, after negotiator Arakhamia said the lists had been agreed; it follows the mid-December swaps of just over 2,000 prisoners in total.",
-      "The second 48-hour pause runs from 23:01 Kyiv on Dec 30, which Russia gives as 00:01 Moscow on Dec 31 to 00:01 on Jan 2.",
-      "ISW said Lavrov's TASS interview, in which he called negotiations a means of achieving Russia's goals and rejected a permanent ceasefire, signals a demand for Ukraine's capitulation.",
-      "Russian officials condemned US military strikes on Cuba on Dec 28; Kremlin aide Ushakov said Moscow would decide on a response once the details were clear, ISW reported. No date for a further trilateral round has been announced."
+      "Trump wrote on Truth Social that the last 1,400 prisoners covered by the Abu Dhabi agreement, 700 from each side, will be exchanged in Belarus on Dec 30 and 31 and should be home for New Year; he thanked Lukashenko, Putin and Zelensky.",
+      "The swap would complete the 1,702-for-1,702 exchange after 1,002 Ukrainians were freed on Dec 15–16; negotiator Arakhamia had said the lists were agreed.",
+      "Trump called the holiday ceasefires a positive step and said he expects both sides to honour them; the second 48-hour pause runs from 23:01 Kyiv on Dec 30, which Russia gives as 00:01 Moscow on Dec 31.",
+      "ISW said Lavrov's TASS interview, in which he called negotiations a means of achieving Russia's goals and rejected a permanent ceasefire, signals a demand for Ukraine's capitulation. No date for a further trilateral round has been announced."
      ],
      "region": "talks",
      "sources": [
       {
-       "name": "CP24 / AP (POW swap)",
-       "url": "https://www.cp24.com/news/world/2026/12/29/russia-and-ukraine-set-to-swap-700-pows-as-kyiv-braces-for-a-major-missile-strike/"
+       "name": "Kyiv Independent (Trump post)",
+       "url": "https://kyivindependent.com/ukraine-russia-to-exchange-1-400-pows-on-last-december-days-trump-says/"
       },
       {
-       "name": "NewsBreak / dpa (Arakhamia)",
-       "url": "https://www.newsbreak.com/dpa-2102879/5095445547488-moscow-and-kiev-agree-new-prisoner-swap-amid-missile-threat-warning"
+       "name": "Interfax-Ukraine (Trump post)",
+       "url": "https://en.interfax.com.ua/news/general/1259411.html"
       },
       {
-       "name": "Wisevoter (Peskov, truce times)",
-       "url": "https://wisevoter.com/world/2026/12/28/kremlin-new-year-ceasefire-preparations"
+       "name": "Kyiv Post (truce timing)",
+       "url": "https://www.kyivpost.com/post/94185"
       },
       {
        "name": "ISW, 28 Dec",
@@ -107,7 +107,7 @@
      "headline": "179 clashes on Dec 28; ISW reports no advances on any axis",
      "points": [
       "Ukraine's General Staff said 179 clashes took place on Dec 28, with 39 Russian attacks on the Pokrovsk axis, 9 on the Lyman axis, 7 on the Kostiantynivka axis and 6 on the Sloviansk axis, plus 56 air strikes with 169 guided bombs and 3,538 kamikaze drones.",
-      "ISW said neither side advanced on Dec 28; Russia claimed the capture of Bokove and Vesna in the Dobropillia direction, which a Ukrainian source denied, and attacks within and west of Kostiantynivka made no gains.",
+      "ISW said neither side advanced on Dec 28; Russia's Defence Ministry claimed the capture of Bokove and Vesna in the Dobropillia direction, which a Ukrainian source denied, and attacks within and west of Kostiantynivka made no gains.",
       "Kharkiv regional head Syniehubov said strikes on six settlements killed three people, two in Barvinkove and a 46-year-old woman in Izium; prosecutors had earlier put the Barvinkove toll at four.",
       "ISW said Ukrainian forces have struck bridges and embankments over the Bakhmutka River near Siversk at least nine times since early December; Donetsk Governor Filashkin reported three injured over the past day."
      ],
@@ -141,7 +141,7 @@
       "Police said a Russian attack on Zaporizhzhia on the morning of Dec 29 killed three people, a woman pulled from a house's rubble and two men at a business; Euromaidan Press said a separate strike destroyed two floors of a dormitory.",
       "Regional head Semikin reported four men injured in Dniprovskyi district; local authorities counted 596 strikes on 50 settlements in the oblast over the past day.",
       "Ukraine's 253rd Regiment said it blocked a Russian advance through a tunnel dug along gas pipelines near Komyshuvakha and captured 30 soldiers; ISW said such tactics are unlikely to carry Russian forces to Zaporizhzhia City.",
-      "Kherson city has been without power since the evening of Dec 27 with no restoration reported by Dec 29 morning; Kherson's city administration said two people were injured. Ukraine's 7th Air Assault Corps says Novokasianivka remains Ukrainian-held despite a Russian capture claim."
+      "Ukraine's 142nd Mechanised Brigade said it raised its flag in Novokasianivka, which Russia's Defence Ministry claimed on Dec 27; Kherson city has been without power since the evening of Dec 27, with no restoration reported."
      ],
      "region": "south",
      "sources": [
@@ -150,7 +150,7 @@
        "url": "https://euromaidanpress.com/2026/12/29/russia-kills-at-least-14-in-a-day-by-one-count-then-sends-jet-drones-at-kyiv/"
       },
       {
-       "name": "Kyiv Post (Semikin, Novokasianivka)",
+       "name": "Kyiv Post (Semikin)",
        "url": "https://www.kyivpost.com/post/94155"
       },
       {
@@ -158,12 +158,12 @@
        "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-28-2026"
       },
       {
-       "name": "IntelliNews via Yahoo (Kherson power)",
-       "url": "https://www.yahoo.com/news/world/articles/missile-war-monitor-russian-drones-090621256.html"
+       "name": "Censor.net (Novokasianivka)",
+       "url": "https://censor.net/en/news/4041030/novokasianivka-in-zaporizhzhia-region-is-under-control-of-afu-military-has-refuted-the-russian"
       },
       {
-       "name": "Kyiv Independent (regional tolls)",
-       "url": "https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/"
+       "name": "IntelliNews via Yahoo (Kherson power)",
+       "url": "https://www.yahoo.com/news/world/articles/missile-war-monitor-russian-drones-090621256.html"
       }
      ]
     },
@@ -171,7 +171,7 @@
      "headline": "Shostka toll at three; energy workers hit in Sumy Oblast",
      "points": [
       "Sumy regional head Hryhorov said rescuers pulled four people from rubble in Shostka and recovered three bodies after drone strikes on a civilian business and outside a shelter on Dec 28; Russia struck the site again during the rescue.",
-      "Local authorities said Russian attacks killed three and injured eight in Sumy Oblast over the past day; Nekrasov said energy workers were among the dead and injured in a strike on an energy facility.",
+      "Local authorities said Russian attacks killed three and injured ten in Sumy Oblast over the past day; Nekrasov said energy workers were among the dead and injured in a strike on an energy facility.",
       "The General Staff counted three clashes on the Northern Slobozhanskyi axis on Dec 28; ISW said Russian attacks in the Sumy direction did not advance and Ukrainian forces counterattacked north-east of Sumy City."
      ],
      "region": "north",
@@ -181,12 +181,12 @@
        "url": "https://www.kyivpost.com/post/94155"
       },
       {
-       "name": "Kyiv Independent (Sumy, Nekrasov)",
-       "url": "https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/"
+       "name": "Censor.net (regional tolls)",
+       "url": "https://censor.net/en/news/4041130/shelling-in-sumy-kharkiv-donetsk-and-dnipropetrovsk-regions-six-dead-20-wounded"
       },
       {
-       "name": "Ukrinform (General Staff, 29 Dec)",
-       "url": "https://ukrinform.net/rubric-ato/4199812-ukraine-reports-179-clashes-with-russian-forces-along-front-line.html"
+       "name": "Kyiv Independent (Nekrasov)",
+       "url": "https://kyivindependent.com/russian-attacks-kill-at-least-8-injure-25-across-ukraine-over-past-day-as-strikes-hit-sumy-oblasts-energy-infrastructure/"
       },
       {
        "name": "ISW, 28 Dec",
@@ -200,7 +200,7 @@
       "Ukraine's Navy said it destroyed a Pantsir-S1 system at Cape Khersones in Sevastopol, and the General Staff said it hit a Pantsir-S2 near Adler; ISW said OSINT footage suggests S-300/S-400 systems near Sochi were also hit. Russian authorities have not confirmed losses.",
       "Ukraine's General Staff said damage at the Smolensk Aviation Plant is still being assessed; ISW said ambulances at the scene suggest casualties, while Smolensk's governor reported only an unnamed industrial facility damaged.",
       "Russia's Defence Ministry claimed 21 Ukrainian drones were downed over Bryansk Oblast and Crimea overnight into Dec 29, which cannot be verified; a monitoring channel reported a sea drone hit a berth in Yevpatoria port.",
-      "IntelliNews said no Ukrainian strike on a Russian refinery was confirmed in the 48 hours to Dec 29 morning, and a satellite image showed one hit on a workshop at Karachev's Elektrodetal plant."
+      "IntelliNews said no Ukrainian strike on a Russian refinery was confirmed in the 48 hours to Dec 29 morning; Deputy PM Novak told TASS damaged refineries are being restored rapidly."
      ],
      "region": "russia",
      "sources": [
@@ -217,8 +217,8 @@
        "url": "https://thedefensepost.com/2026/12/29/ukraine-smolensk-missile-plant/"
       },
       {
-       "name": "IntelliNews via Yahoo (RU MoD, Crimea, refineries)",
-       "url": "https://www.yahoo.com/news/world/articles/missile-war-monitor-russian-drones-090621256.html"
+       "name": "IntelliNews (RU MoD, refineries, Novak)",
+       "url": "https://www.intellinews.com/missile-war-monitor-russian-drones-hit-23-sites-in-ukraine-as-kyiv-braces-for-a-70-missile-strike/"
       }
      ]
     }
@@ -226,12 +226,12 @@
    "status": [
     {
      "level": "escalating",
-     "line": "GS: ~70-missile strike within 48h; 169 drones overnight",
+     "line": "GS: ~70-missile strike due; ~300 drones in 24h",
      "region": "rear"
     },
     {
      "level": "tense",
-     "line": "700-POW swap set for 30 Dec; truce from 23:01 that night",
+     "line": "Trump: 1,400-POW swap 30–31 Dec; truce from 23:01 30 Dec",
      "region": "talks"
     },
     {
@@ -273,11 +273,6 @@
     },
     {
      "date": "2026-12-28",
-     "region": "east",
-     "text": "Prosecutors: jet drones hit two cars in Barvinkove, killing 4"
-    },
-    {
-     "date": "2026-12-28",
      "region": "russia",
      "text": "Ukraine says it hit a Pantsir-S2 near Adler and a Pantsir-S1 in Sevastopol"
     },
@@ -290,15 +285,20 @@
      "date": "2026-12-29",
      "region": "south",
      "text": "Police: morning Russian strike on Zaporizhzhia kills 3"
+    },
+    {
+     "date": "2026-12-29",
+     "region": "talks",
+     "text": "Trump: final 1,400 POWs, 700 per side, to be swapped in Belarus on Dec 30–31"
     }
    ],
-   "title": "Kyiv braces for a 70-missile strike as NASAMS deliveries stall; 700 POWs due home Dec 30",
+   "title": "Trump sets 1,400-POW swap for Dec 30–31 as Kyiv braces for a 70-missile strike",
    "type": "daily",
    "watch": [
     "Whether the ~70-missile strike comes before the pause begins at 23:01 Kyiv on Dec 30",
-    "The Dec 30 exchange of 700 prisoners",
-    "Delivery of the delayed NASAMS interceptors and repairs to Kyiv's grid",
-    "Finland's investigation and any Russian account of the Kh-101 incursion"
+    "The two-day exchange of 1,400 prisoners in Belarus on Dec 30–31",
+    "Whether both sides observe the New Year pause to Jan 2",
+    "Delivery of the delayed NASAMS interceptors and repairs to Kyiv's grid"
    ],
    "id": "daily-2026-12-29"
   },
@@ -1706,10 +1706,11 @@
     },
     {
      "date": "2026-12-30",
-     "label": "Prisoner exchange: 700 Ukrainians to return",
-     "note": "Arakhamia; Budanov to take part",
+     "end": "2026-12-31",
+     "label": "Prisoner exchange: 700 for 700 in Belarus",
+     "note": "Final stage of Abu Dhabi deal (Trump)",
      "region": "talks",
-     "url": "https://kyivindependent.com/700-ukrainian-pows-to-return-home-in-dec-30-exchange-top-negotiator-says/"
+     "url": "https://kyivindependent.com/ukraine-russia-to-exchange-1-400-pows-on-last-december-days-trump-says/"
     },
     {
      "date": "2027-01-05",
@@ -2203,14 +2204,18 @@
     },
     {
      "date": "2026-12-29",
-     "drones": 169,
-     "dronesDown": 130,
+     "drones": 299,
+     "dronesDown": 226,
      "missiles": 0,
-     "note": "169 drones from 18:00 28 Dec, 129 jet-powered (130 downed or suppressed by 07:30, 94 of them jet); hits at 23 locations, debris at 14.",
+     "note": "169 drones from 18:00 28 Dec, 129 jet (130 down by 07:30, 23 hits); 07:30–18:30 29 Dec: 130 more, 103 jet (96 down), 17 hits, ~15 still airborne.",
      "partial": true
     }
    ],
    "sources": [
+    {
+     "name": "Interfax-Ukraine (Air Force, daytime 29 Dec)",
+     "url": "https://en.interfax.com.ua/news/general/1259492.html"
+    },
     {
      "name": "Ukrinform (Air Force, 29 Dec)",
      "url": "https://www.ukrinform.net/rubric-ato/4199796-ukraines-air-defenses-shoot-down-or-jam-130-russian-drones-overnight.html"
@@ -2218,10 +2223,6 @@
     {
      "name": "Ukrinform (Air Force, 28 Dec)",
      "url": "https://www.ukrinform.net/rubric-ato/4199465-ukraine-shoots-down-165-russian-drones-in-overnight-attack.html"
-    },
-    {
-     "name": "Ukrinform (Air Force, daytime 27 Dec)",
-     "url": "https://www.ukrinform.net/rubric-ato/4199423-ukraines-air-defenses-neutralize-127-of-161-russian-drones-over-ukraine.html"
     }
    ]
   },
@@ -2229,13 +2230,13 @@
    "items": [
     {
      "date": "2026-12-29",
-     "headline": "700-POW swap set for 30 Dec; Lavrov rejects lasting truce",
+     "headline": "Trump: final 1,400 POWs swapped in Belarus 30–31 Dec",
      "key": "talks",
      "label": "Peace talks",
-     "source": "CP24 / AP",
-     "status": "Swap set 30 Dec",
-     "text": "A Ukrainian official told AP the 700-prisoner exchange is planned for 30 Dec after Arakhamia said lists were agreed. Lavrov told TASS Russia will not accept a permanent ceasefire. Next 48h pause from 23:01 Kyiv on 30 Dec; no new trilateral round dated.",
-     "url": "https://www.cp24.com/news/world/2026/12/29/russia-and-ukraine-set-to-swap-700-pows-as-kyiv-braces-for-a-major-missile-strike/"
+     "source": "Kyiv Independent",
+     "status": "Swap set 30–31 Dec",
+     "text": "Trump said the last 1,400 prisoners under the Abu Dhabi deal, 700 per side, will be exchanged in Belarus on 30–31 Dec, completing the 1,702-for-1,702 swap. Lavrov told TASS Russia will not accept a permanent ceasefire. Next 48h pause from 23:01 Kyiv on 30 Dec.",
+     "url": "https://kyivindependent.com/ukraine-russia-to-exchange-1-400-pows-on-last-december-days-trump-says/"
     },
     {
      "date": "2026-12-17",

@@ -1,25 +1,29 @@
 {
- "syncedAt": "2026-12-29T12:10:49Z",
+ "syncedAt": "2026-12-29T19:10:47Z",
  "briefings": [
   {
    "date": "2026-12-29",
-   "generatedAt": "2026-12-29T13:05:00+01:00",
-   "lede": "President Lai Ching-te said 'Taiwan is Taiwan' on Tuesday while receiving US Rep. Young Kim, after Axios reported texts in which Trump told Republican lawmakers Taiwan is China; Taiwan's opposition parties urged the government to protest to Washington or seek assurances. The US chip export bill is set to become law unsigned around Jan 1, and Beijing has still named no countermeasure. On the first day of the anniversary of last year's 'Justice Mission' drills, Taiwan's defence ministry reported 7 PLA sorties and 6 navy ships, with no large exercise announced.",
+   "generatedAt": "2026-12-29T19:58:00+01:00",
+   "lede": "President Lai said 'Taiwan is Taiwan' while receiving US Rep. Young Kim, after Axios reported Trump texted Republican lawmakers that Taiwan is China; no White House clarification had been reported by Tuesday evening. In Beijing, Foreign Minister Wang Yi called 2026 a 'historic' year for China–US ties, condemned the US strike on Cuba and vowed to counter Taiwan 'independence' forces, without mentioning the chip bill due to become law around Jan 1. Japan's Joint Staff tracked two Chinese destroyer groups and a coast guard ship through the Okinawa–Miyako gap on Monday.",
    "sections": [
     {
      "headline": "Lai says 'Taiwan is Taiwan' as opposition presses for protest over Trump's texts",
      "points": [
-      "President Lai said on Dec 29, while receiving US Rep. Young Kim, that 'Taiwan is Taiwan', that Taiwan seeks to keep the cross-strait status quo and pursues 'peace through strength', Focus Taiwan reported; Premier Cho Jung-tai said Taiwan's future should not be decided by its geography.",
-      "Foreign ministry spokesperson Hsiao Kuang-wei called Trump's comments 'wrongful remarks' that do not help a democratic chip supply chain, AP reported; the ministry said it has kept in close contact with Washington about them.",
-      "The opposition TPP said it would lodge a protest with the American Institute in Taiwan, and KMT figures including Chen I-hsin and Lu Shiow-yen urged the government to explain the apparent shift and seek US guarantees, Taiwan News reported.",
-      "Taiwan's defence ministry detected 7 PLA sorties, 5 of which crossed the median line into the ADIZ, and 6 PLA navy ships in the 24 hours to 6 a.m. on Dec 29, ANI reported, citing the ministry; no new large-scale exercise had been announced on the first day of the anniversary of 'Justice Mission-2025'.",
-      "Taiwan's National Security Bureau said all 47 GEODNET positioning antennas it linked to China's BeiDou have been removed; a State Department spokesperson called China's recent maritime operation east of Taiwan 'intentionally coercive and destabilizing'."
+      "President Lai said on Dec 29, while receiving US Rep. Young Kim, that 'Taiwan is Taiwan' and that Taiwan seeks to keep the cross-strait status quo through 'peace through strength', Focus Taiwan reported; he later conferred the Order of Brilliant Star on Kim, who chairs a House subcommittee on East Asia.",
+      "Foreign ministry spokesperson Hsiao Kuang-wei called Trump's comments 'wrongful remarks', AP reported; the TPP said it would protest to the American Institute in Taiwan and KMT figures urged the government to seek US assurances, Taiwan News reported.",
+      "Reuters reported that, unlike after Trump's Dec 18 remark, no US clarification had been reported by Dec 29 for his latest description of Taiwan as part of China.",
+      "Foreign Minister Wang Yi said in Beijing that China will counter 'provocations' by Taiwan independence forces and pursue 'national reunification', Al Jazeera reported.",
+      "Taiwan's defence ministry detected 7 PLA sorties, 5 of which crossed the median line into the ADIZ, and 6 PLA navy ships in the 24 hours to 6 a.m. on Dec 29, ANI reported; no large exercise was announced on the first day of the anniversary of 'Justice Mission-2025'."
      ],
      "region": "taiwan",
      "sources": [
       {
        "name": "Focus Taiwan (Lai, Cho: 'Taiwan is Taiwan')",
        "url": "https://focustaiwan.tw/politics/202612290005"
+      },
+      {
+       "name": "Focus Taiwan (Order of Brilliant Star)",
+       "url": "https://focustaiwan.tw/politics/202612290011"
       },
       {
        "name": "Taiwan News (opposition urges action)",
@@ -30,45 +34,45 @@
        "url": "https://www.news4jax.com/business/2026/12/29/taiwan-pushes-back-against-trumps-repeated-suggestions-the-island-is-part-of-china/"
       },
       {
+       "name": "Yahoo / Reuters (no clarification)",
+       "url": "https://www.yahoo.com/news/politics/articles/trump-again-implies-taiwan-part-040613798.html"
+      },
+      {
        "name": "ANI (Taiwan MND, 29 Dec)",
        "url": "https://www.aninews.in/news/world/asia/taiwan-detects-7-sorties-of-chinese-military-aircraft-6-naval-vessels-around-island20261229104319/"
-      },
-      {
-       "name": "Taipei Times (MOFA rejects Trump claim; NSB)",
-       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/29/2003870251"
-      },
-      {
-       "name": "Taipei Times (US: 'coercive and destabilizing')",
-       "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/29/2003870260"
       }
      ]
     },
     {
-     "headline": "Chip bill heads into law around Jan 1 as Beijing keeps its response unnamed",
+     "headline": "Wang Yi hails a 'historic' year with Washington, condemns the US strike on Cuba",
      "points": [
-      "Trump said on Dec 27 he will let the Export Controls Modernization Act become law without his signature and will not veto it; reports put the automatic enactment around Jan 1.",
-      "Axios reported that Trump texted Republican lawmakers over the holidays that the bill could lead to World War III, make a Chinese attack on Taiwan 'inevitable', and that Taiwan is considered by everyone to be part of China.",
-      "China's foreign ministry spokesperson Mao Ning said on Dec 28 the law departs from understandings reached by the two presidents and vowed 'resolute countermeasures'; no step had been named by Tuesday afternoon. Reuters reported on Dec 23 that Beijing is weighing broad rare-earth export curbs, possibly a ban.",
-      "No White House clarification of Trump's Taiwan remarks had been reported by Tuesday; a US official said on background there was no change in US policy.",
+      "At Beijing's year-end diplomacy symposium on Dec 29, Wang Yi called 2026 a 'historic and landmark' year for China–US ties, citing four Trump–Xi meetings in six months, and said relations have stabilised, Al Jazeera reported.",
+      "Wang said China opposes the 'arbitrary use of force' by the US against Cuba after US strikes on Havana on Dec 28; Mao Ning repeated the position at the foreign ministry's briefing.",
+      "Wang's speech did not mention the Export Controls Modernization Act, which Trump said he will let become law unsigned around Jan 1; Beijing has vowed 'resolute countermeasures' but named no step. Reuters reported on Dec 23 that broad rare-earth curbs are being weighed.",
+      "China's export controls on certain legged robots, components and related software, announced on Nov 30 by the Commerce Ministry and customs, took effect on Dec 29.",
       "The trade truce, extended to July 10, 2027, keeps tariff caps in place; a senior US official has said it does not cover export controls."
      ],
      "region": "uschina",
      "sources": [
       {
-       "name": "Taipei Times (MOFA rejects Trump claim, 29 Dec)",
-       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/29/2003870251"
+       "name": "Al Jazeera (Wang Yi speech)",
+       "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties"
       },
       {
-       "name": "Quartz (Axios: attack 'inevitable')",
-       "url": "https://qz.com/trump-chip-export-bill-taiwan-attack-warning-122826"
+       "name": "China MFA (Wang Yi keynote)",
+       "url": "https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202612/t20261229_12088173.html"
+      },
+      {
+       "name": "China MFA (Mao Ning, 29 Dec)",
+       "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261229_12088082.html"
       },
       {
        "name": "NBC News (becomes law by Jan 1)",
        "url": "https://www.nbcnews.com/world/asia/trump-calls-taiwan-part-china-ai-chips-export-controls-rcna616707"
       },
       {
-       "name": "Manila Times / AFP (Mao Ning)",
-       "url": "https://www.manilatimes.net/2026/12/29/world/asia-oceania/taiwan-slams-trumps-remarks-on-china-invasion/2498139"
+       "name": "China.org.cn / Xinhua (robot export controls)",
+       "url": "http://www.china.org.cn/2026-12/01/content_118796269.shtml"
       },
       {
        "name": "Taipei Times (rare-earth curbs weighed)",
@@ -77,11 +81,39 @@
      ]
     },
     {
-     "headline": "Chinese ship count at disputed features halves over Christmas week",
+     "headline": "Chinese destroyer groups pass the Miyako gap; Senkakus stay quiet",
      "points": [
-      "The Armed Forces of the Philippines said on Dec 29 it monitored 13 Chinese navy and coast guard ships at four features on Dec 22–28, down from 26 the week before, GMA News reported.",
-      "By feature: 6 at Scarborough Shoal (3 navy, 3 coast guard), 4 at Thitu, 2 at Second Thomas Shoal and 1 coast guard ship at Sabina Shoal, according to spokesperson Rear Adm. Roy Vincent Trinidad.",
-      "A report by the Huayang Center, a Hainan-based Chinese think tank, called the Philippines the main source of instability in the South China Sea, China Daily reported; Philippine civil society groups rejected China's portrayal of itself as a guardian of stability, the Manila Times said.",
+      "Japan's Joint Staff said Renhai-class destroyer 109 and China Coast Guard ship 2303 were seen about 120 km northeast of Miyako Island on Dec 28, followed by destroyer 133 and frigate 530; both pairs sailed between Okinawa and Miyako into the East China Sea, The Defense Post reported.",
+      "Japan also scrambled fighters on Dec 28 when a suspected Chinese drone flew between Yonaguni and Taiwan into the Pacific, and tracked two Russian destroyers and a supply ship through the Tsushima Strait into the Sea of Japan on Dec 26–27, the Joint Staff said.",
+      "Japan's cabinet approved a record defence budget of about ¥13.4 trillion for fiscal 2027 on Dec 25; Chinese customs data showed rare-earth magnet exports to Japan fell 34.5% from October to November, the SCMP reported.",
+      "No Chinese coast guard entry into Senkaku territorial waters has been reported since Dec 8."
+     ],
+     "region": "ecs",
+     "sources": [
+      {
+       "name": "The Defense Post (Joint Staff, 28 Dec)",
+       "url": "https://thedefensepost.com/2026/12/29/japan-chinese-russian-warships/"
+      },
+      {
+       "name": "Euronews (record defence budget)",
+       "url": "https://www.euronews.com/2026/12/25/japan-approves-a-record-773-billion-defence-budget"
+      },
+      {
+       "name": "SCMP (rare-earth exports to Japan)",
+       "url": "https://www.scmp.com/economy/article/3378827/chinas-rare-earth-exports-diverge-amid-icy-japan-relations-talks-us-eu"
+      },
+      {
+       "name": "Nippon.com / Jiji (last Senkaku entry, 8 Dec)",
+       "url": "https://www.nippon.com/en/articles/-/58556"
+      }
+     ]
+    },
+    {
+     "headline": "Chinese ship count halves over Christmas week; Manila rejects spying claim",
+     "points": [
+      "The Armed Forces of the Philippines said it monitored 13 Chinese navy and coast guard ships at four features on Dec 22–28, down from 26 the week before: 6 at Scarborough Shoal, 4 at Thitu, 2 at Second Thomas Shoal and 1 at Sabina Shoal, GMA News reported.",
+      "The Hainan-based Huayang Center said in a Dec 28 report that Filipino fishers in a government livelihood programme gather intelligence and provide cover for government ships, and called the Philippines the main source of instability in the South China Sea.",
+      "Philippine Coast Guard spokesperson Jay Tarriela said the report offers no evidence and accused Beijing of projecting its own maritime militia activity; he cited AMTI data of 241 Chinese militia vessels a day on average in 2025, the Inquirer reported.",
       "No new confrontation between Chinese and Philippine vessels has been reported since the Dec 5 water cannon incident off northern Luzon, which Manila protested and China says was lawful."
      ],
      "region": "scs",
@@ -91,12 +123,12 @@
        "url": "https://www.gmanetwork.com/news/topstories/nation/1014005/chinese-vessels-in-west-ph-sea-down-to-13-during-istmas-week-afp/story/"
       },
       {
-       "name": "China Daily (Huayang Center report)",
-       "url": "https://www.chinadaily.com.cn/a/202612/29/WS6b334bcae4b03ebf851a4fb0.html"
+       "name": "Inquirer (Tarriela rejects spying claim)",
+       "url": "https://www.inquirer.net/500331/hink-tanks-spying-claims-vs-ph-fishers/"
       },
       {
-       "name": "Manila Times (groups reject China's claims)",
-       "url": "https://www.manilatimes.net/2026/12/29/news/national/groups-hit-chinas-sea-claims-defend-ph-maritime-rights/2498239"
+       "name": "China Daily (Huayang Center report)",
+       "url": "https://www.chinadaily.com.cn/a/202612/29/WS6b334bcae4b03ebf851a4fb0.html"
       },
       {
        "name": "Inquirer (NTF-WPS on Dec 5 incident)",
@@ -105,10 +137,38 @@
      ]
     },
     {
+     "headline": "Mekong summit closes with a Thai–Cambodian pledge to restore normal ties",
+     "points": [
+      "China's foreign ministry said on Dec 29 that Cambodia and Thailand agreed at Li Qiang's three-way meeting in Guilin to consolidate their ceasefire and restore normal relations, and that a consensus document was released.",
+      "The fifth Lancang-Mekong leaders' meeting adopted nine documents, including a Guilin Declaration; China proposed a third five-year action plan and 'Lancang-Mekong Cooperation 2.0', and Vietnam takes over the co-chair role, the Bangkok Post and China's foreign ministry said.",
+      "Thai government spokesperson Ekkapob Pianpises said Thai and Cambodian defence ministers will hold border-security talks; no date was given.",
+      "Xi's rules on joint training with foreign militaries and on military strategic planning take effect on Jan 1, Xinhua reported."
+     ],
+     "region": "china",
+     "sources": [
+      {
+       "name": "China MFA (Mao Ning, 29 Dec)",
+       "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202612/t20261229_12088082.html"
+      },
+      {
+       "name": "Bangkok Post (nine documents)",
+       "url": "https://www.bangkokpost.com/thailand/general/3379327/anutin-hands-mlc-cochair-to-vietnam-as-bloc-adopts-nine-pacts"
+      },
+      {
+       "name": "Khaosod English (defence talks agreed)",
+       "url": "https://khaosodenglish.com/news/2026/12/28/thailand-cambodia-to-hold-defence-talks-following-trilateral-meeting-in-china"
+      },
+      {
+       "name": "Xinhua (joint training rules)",
+       "url": "https://english.news.cn/20261218/40ce744dfe7f4a1bb3289bcc14fdabf1/c.html"
+      }
+     ]
+    },
+    {
      "headline": "Pyongyang hails regional development drive as parliament session nears",
      "points": [
       "KCNA said on Dec 29 that Kim Jong Un's 'Regional Development 20x10' policy met its goals for a third year, with about 220 projects in some 60 cities and counties, the Korea Herald reported.",
-      "South Korea's Unification Ministry said on Dec 28 the Supreme People's Assembly is expected to convene this week and may revise laws and the make-up of state bodies; no opening date had been announced by Tuesday.",
+      "South Korea's Unification Ministry said on Dec 28 the Supreme People's Assembly is expected to convene this week and may revise laws and the make-up of state bodies; no opening date had been announced by Tuesday evening.",
       "The party plenum's 'additional decisive measures' on the nuclear posture remain unspecified (KCNA).",
       "South Korea's JCS and Japan's defence ministry have reported no North Korean launch since Dec 16."
      ],
@@ -127,61 +187,6 @@
        "url": "https://thediplomat.com/2026/12/kim-says-north-korea-has-strengthened-its-nuclear-posture/"
       }
      ]
-    },
-    {
-     "headline": "Chinese warships spread their routes around Japan; Senkakus stay quiet",
-     "points": [
-      "Chinese warship passages through eight straits around Japan rose from 25 in 2020 to 161 in 2024 and stood at 113 this year as of Dec 2, according to figures reported by Yonhap and JKN.",
-      "Japan's cabinet approved a record defence budget of about ¥13.4 trillion for fiscal 2027 on Dec 25, citing China's naval activity, Euronews reported.",
-      "Chinese customs data showed rare-earth magnet exports to Japan fell 34.5% from October to November, the SCMP reported; Beijing bars dual-use exports to Japanese military users.",
-      "No Chinese coast guard entry into Senkaku territorial waters has been reported since Dec 8."
-     ],
-     "region": "ecs",
-     "sources": [
-      {
-       "name": "JKN / Yonhap (strait passages)",
-       "url": "https://news.jkn.co.kr/editions/english/post/1201133"
-      },
-      {
-       "name": "Euronews (record defence budget)",
-       "url": "https://www.euronews.com/2026/12/25/japan-approves-a-record-773-billion-defence-budget"
-      },
-      {
-       "name": "SCMP (rare-earth exports to Japan)",
-       "url": "https://www.scmp.com/economy/article/3378827/chinas-rare-earth-exports-diverge-amid-icy-japan-relations-talks-us-eu"
-      },
-      {
-       "name": "Nippon.com / Jiji (last Senkaku entry, 8 Dec)",
-       "url": "https://www.nippon.com/en/articles/-/58556"
-      }
-     ]
-    },
-    {
-     "headline": "Mekong summit closes in Guilin; new PLA rules take effect Jan 1",
-     "points": [
-      "The Lancang-Mekong leaders' meeting in Guilin, co-chaired by Premier Li Qiang and Thai PM Anutin, ends on Dec 29 according to China's foreign ministry; it adopted nine documents and passed the co-chair role to Vietnam, the Bangkok Post reported.",
-      "After Li hosted three-way talks on Dec 28, Thai government spokesperson Ekkapob Pianpises said Thai and Cambodian defence ministers will hold border-security talks; no date was given.",
-      "Xi's rules on joint training with foreign militaries and on military strategic planning take effect on Jan 1, Xinhua reported."
-     ],
-     "region": "china",
-     "sources": [
-      {
-       "name": "China MFA (meeting Dec 27–29)",
-       "url": "https://www.mfa.gov.cn/mfa_eng/xw/wsrc/202612/t20261223_12084942.html"
-      },
-      {
-       "name": "Bangkok Post (nine documents)",
-       "url": "https://www.bangkokpost.com/thailand/general/3379327/anutin-hands-mlc-cochair-to-vietnam-as-bloc-adopts-nine-pacts"
-      },
-      {
-       "name": "Khaosod English (defence talks agreed)",
-       "url": "https://khaosodenglish.com/news/2026/12/28/thailand-cambodia-to-hold-defence-talks-following-trilateral-meeting-in-china"
-      },
-      {
-       "name": "Xinhua (joint training rules)",
-       "url": "https://english.news.cn/20261218/40ce744dfe7f4a1bb3289bcc14fdabf1/c.html"
-      }
-     ]
     }
    ],
    "status": [
@@ -197,7 +202,7 @@
     },
     {
      "level": "tense",
-     "line": "Chinese naval transits widen; Senkakus quiet since Dec 8",
+     "line": "Chinese warships pass Miyako gap; Senkakus quiet since Dec 8",
      "region": "ecs"
     },
     {
@@ -207,7 +212,7 @@
     },
     {
      "level": "escalating",
-     "line": "Chip bill becomes law ~Jan 1; Beijing's response unnamed",
+     "line": "Wang hails 'historic' year; chip bill law ~Jan 1",
      "region": "uschina"
     },
     {
@@ -224,13 +229,13 @@
     },
     {
      "date": "2026-12-28",
-     "region": "taiwan",
-     "text": "Taiwan's foreign ministry rejects Trump's claim; Mao Ning vows 'resolute countermeasures'"
+     "region": "ecs",
+     "text": "Japan's Joint Staff: two Chinese destroyer groups and CCG 2303 pass Okinawa–Miyako gap"
     },
     {
      "date": "2026-12-28",
      "region": "china",
-     "text": "Guilin talks: Thai and Cambodian defence ministers to hold border-security talks"
+     "text": "Guilin talks: Cambodia and Thailand agree to consolidate ceasefire, restore normal ties"
     },
     {
      "date": "2026-12-29",
@@ -240,15 +245,15 @@
     {
      "date": "2026-12-29",
      "region": "taiwan",
-     "text": "Taiwan MND: 7 PLA sorties, 5 into ADIZ, and 6 navy ships on drills anniversary"
+     "text": "Lai tells visiting Rep. Young Kim 'Taiwan is Taiwan'; TPP to protest at AIT"
     },
     {
      "date": "2026-12-29",
-     "region": "taiwan",
-     "text": "Lai tells visiting Rep. Young Kim 'Taiwan is Taiwan'; TPP to protest at AIT"
+     "region": "uschina",
+     "text": "Wang Yi calls 2026 'historic' for China–US ties, condemns US strike on Cuba"
     }
    ],
-   "title": "'Taiwan is Taiwan,' Lai says as Trump's texts stir Taipei; chip bill law by Jan 1",
+   "title": "Wang Yi hails 'historic' US ties as Taipei rejects Trump's 'Taiwan is China' texts",
    "type": "daily",
    "watch": [
     "The chip bill becoming law around Jan 1 and whether Beijing names rare-earth or other countermeasures",
@@ -861,6 +866,24 @@
    "url": "https://www.koreaherald.com/article/10982472"
   },
   {
+   "date": "2026-12-29",
+   "lat": 39.92,
+   "lon": 116.31,
+   "region": "uschina",
+   "source": "Al Jazeera",
+   "title": "Wang Yi calls 2026 a 'historic' year for China–US ties, condemns US strike on Cuba (Al Jazeera)",
+   "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties"
+  },
+  {
+   "date": "2026-12-29",
+   "lat": 14.59,
+   "lon": 120.97,
+   "region": "scs",
+   "source": "Inquirer",
+   "title": "PCG's Tarriela rejects Chinese think tank claim that Filipino fishers spy, says it offers no evidence",
+   "url": "https://www.inquirer.net/500331/hink-tanks-spying-claims-vs-ph-fishers/"
+  },
+  {
    "date": "2026-12-28",
    "lat": 23.7,
    "lon": 119.9,
@@ -967,6 +990,15 @@
    "source": "Taipei Times",
    "title": "Taiwan MND: Lt. Gen. Li Tien-lung becomes army commander, Lu Kun-hsiu deputy minister for armaments",
    "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/29/2003870274"
+  },
+  {
+   "date": "2026-12-28",
+   "lat": 25.5,
+   "lon": 126.3,
+   "region": "ecs",
+   "source": "The Defense Post (Japan Joint Staff)",
+   "title": "Japan's Joint Staff: Chinese destroyers 109 and 133, frigate 530 and CCG 2303 pass Okinawa–Miyako gap",
+   "url": "https://thedefensepost.com/2026/12/29/japan-chinese-russian-warships/"
   },
   {
    "date": "2026-12-27",
@@ -1485,6 +1517,10 @@
    {
     "name": "GMA News (AFP weekly count, Dec 22–28)",
     "url": "https://www.gmanetwork.com/news/topstories/nation/1014005/chinese-vessels-in-west-ph-sea-down-to-13-during-istmas-week-afp/story/"
+   },
+   {
+    "name": "The Defense Post (Japan Joint Staff, 28 Dec)",
+    "url": "https://thedefensepost.com/2026/12/29/japan-chinese-russian-warships/"
    },
    {
     "name": "ANI (Taiwan MND, 29 Dec)",
@@ -2306,6 +2342,11 @@
   "trade": {
    "controls": [
     {
+     "date": "2026-12-29",
+     "side": "china",
+     "text": "China's export controls on certain legged robots, components, software and technologies (Announcement No. 63, announced Nov 30) take effect."
+    },
+    {
      "date": "2026-12-28",
      "side": "china",
      "text": "China's foreign ministry (Mao Ning) repeats it will take 'resolute countermeasures' if the US chip law takes effect; no step named."
@@ -2349,14 +2390,13 @@
      "date": "2026-12-22",
      "side": "us",
      "text": "Commerce Secretary Lutnick says a rule barring Chinese firms from remote AI compute in US data centres is being finalised; draft at OMB since 16 Dec (Bloomberg)."
-    },
-    {
-     "date": "2026-12-22",
-     "side": "china",
-     "text": "China's Commerce Ministry vows 'resolute countermeasures' if the US presses ahead with the chip export bill, citing 'long-arm jurisdiction'; no step named."
     }
    ],
    "sources": [
+    {
+     "name": "China.org.cn / Xinhua (robot export controls from 29 Dec)",
+     "url": "http://www.china.org.cn/2026-12/01/content_118796269.shtml"
+    },
     {
      "name": "Jerusalem Post / Reuters (Trump won't sign, 27 Dec)",
      "url": "https://www.jpost.com/american-politics/article-919536"
@@ -2390,10 +2430,6 @@
      "url": "https://qz.com/commerce-bar-chinese-firms-ai-data-centers-rule-122226"
     },
     {
-     "name": "Business Times / Bloomberg (MOFCOM, 22 Dec)",
-     "url": "https://wpnews.pro/news/china-slams-us-frenzy-of-chip-curbs-vows-countermeasures"
-    },
-    {
      "name": "CRS: US-China tariff actions",
      "url": "https://www.everycrsreport.com/reports/IF12990.html"
     }
@@ -2419,7 +2455,7 @@
     "note": "Both sides now confirm the October 2025 Busan/Kuala Lumpur truce, which caps certain extra US tariffs and pauses China's extra 24% tariff and rare-earth curbs, is extended six months to 10 Jul 2027 (US on 23 Dec, China's Commerce Ministry on 24 Dec).",
     "until": "2027-07-10"
    },
-   "updated": "2026-12-28"
+   "updated": "2026-12-29"
   }
  }
 }
